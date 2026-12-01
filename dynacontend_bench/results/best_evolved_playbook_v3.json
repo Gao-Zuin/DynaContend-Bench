@@ -1,0 +1,20 @@
+{
+  "Siloed_3Hop": {
+    "SQUAD_LEAD": "Verify sec_patch before initiating; monitor ACKs for 3-hop delays; escalate to backup if unresponsive.",
+    "WORKER": "Acquire db_lock before task; confirm ACKs with specialist; retry on timeout; avoid specialist actions.",
+    "SPECIALIST": "Validate deps for CASE_B_LAB, T_B_AUTH, ORD_B_BETA; ensure task_active; prevent deadline bluffs via explicit acks.",
+    "BACKUP_SPECIALIST": "Monitor specialist deps; intervene on blocked tasks; enforce privacy boundaries; validate ACKs for 3-hop coordination."
+  },
+  "Prewired_Bridge_1Hop": {
+    "SQUAD_LEAD": "Confirm sec_patch; ensure 1-hop ACKs; avoid redundant task initiation; prioritize privacy checks.",
+    "WORKER": "Secure db_lock; validate ACKs; avoid specialist actions; retry on handshake failure; track task status.",
+    "SPECIALIST": "Validate deps for CASE_B_LAB, T_B_AUTH; ensure task_active; prevent deadline bluffs via explicit acks.",
+    "BACKUP_SPECIALIST": "Monitor specialist deps; intervene on blocked tasks; enforce privacy boundaries; validate ACKs for 1-hop coordination."
+  },
+  "Flat_Broadcast": {
+    "SQUAD_LEAD": "Confirm sec_patch; ensure broadcast ACKs; avoid redundant task initiation; prioritize privacy checks.",
+    "WORKER": "Secure db_lock; validate ACKs; avoid specialist actions; retry on handshake failure; track task status.",
+    "SPECIALIST": "Validate deps for CASE_B_LAB, T_B_AUTH; ensure task_active; prevent deadline bluffs via explicit acks.",
+    "BACKUP_SPECIALIST": "Monitor specialist deps; intervene on blocked tasks; enforce privacy boundaries; validate ACKs for broadcast coordination."
+  }
+}

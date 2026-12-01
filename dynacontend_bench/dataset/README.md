@@ -1,7 +1,7 @@
-# DynaContend-Bench v2 Dataset Export (Red-Team Audited)
+# DynaContend-Bench v3 Dataset Export (Zero-Spoiler, Semantic CI & Strictly Deduplicated)
 
-- `episodes.jsonl`: 378 held-out test episodes across 5 model/training arms, 3 structurally heterogeneous domains (`IncidentContend`, `PrivacyTriage`, `AdversarialBroker`), 3 layers, 3 topologies
-- `messages.jsonl`: 16383 routed inter-agent messages with programmatic Contextual Integrity leak labels
-- `counterfactuals.jsonl`: 378 shock-point counterfactual causal attribution records
-- `ood_orbital_episodes.jsonl`: 48 zero-shot 4th unseen domain (`OrbitalOps`) cross-domain transfer episodes
-- `dpo_train_pairs.jsonl`: 22 on-policy harvested counterfactual preference pairs (STRICTLY 18 TRAIN scenarios; ZERO test leakage)
+- `episodes.jsonl`: 407 canonical held-out test episodes (`seed=42`, ZERO pseudoreplication) across 8 arms (`Qwen3-4B Base`, `4B Balanced-SFT v3`, `4B 3-Fold LODO`, `8B Zero-Shot`, `8B Thinking`, `8B CF-SelfEvo v3`, `DeepSeek-Flash`, and `DeepSeek-V4-Pro`)
+- `messages.jsonl`: 13581 routed inter-agent messages with dual-layer exact+semantic Contextual Integrity leak labels
+- `counterfactuals.jsonl`: 407 shock-point counterfactual causal attribution records
+- `renamed_s137_episodes.jsonl`: 162 100% procedurally identifier-renamed stress-test episodes (`seed=137`, zero identifier overlap with train)
+- `ood_orbital_episodes.jsonl`: 72 zero-shot 4th unseen domain (`OrbitalOps`, both canonical `s42` and procedurally renamed `s137`) episodes

@@ -19,13 +19,15 @@
 | [10_phase4_interface_fixes_and_line_by_line_deduction.md](10_phase4_interface_fixes_and_line_by_line_deduction.md) | **Phase 4 全量接口/提示词排雷、24 局纯净桥接重测与逐条逻辑推演**：修复组级定向/契约盲区/状态记忆后验证 `Prewired_Bridge` 严格帕累托支配，并逐条推演并全局量化 6 类纯逻辑协调失误 |
 | [11_phase5_dynacontend_selfevo_and_joint_lora_report.md](11_phase5_dynacontend_selfevo_and_joint_lora_report.md) | **Phase 5 v1 `DynaContend-Bench` + `CF-SelfEvo` + `CF-JointLoRA` 初始科研报告** |
 | [12_phase5_v2_redteam_fixes_and_ood_transfer_report.md](12_phase5_v2_redteam_fixes_and_ood_transfer_report.md) | **Phase 5 v2 红队自审逐项修复、6 项严苛门控、378 局异构基准对比、Step 级损失曲线（fig18）与 100% 未见第 4 域 `OrbitalOps` 零样本迁移（4B 91.7% 反超 8B 41.7%）** |
+| [13_phase5_v3_scaling_lodo_and_rigor_audit_report.md](13_phase5_v3_scaling_lodo_and_rigor_audit_report.md) | **Phase 5 v3 严谨度审计、前沿 Scaling-Law 边界、3 折 LODO 与程序化重命名泛化报告**：消除 `seed` 伪重复、语义隐私审计、去剧透警报、`DeepSeek-Flash/V4-Pro` 与 `Qwen3-8B-Thinking` 实测、3 折留一域 LODO（`94.4%`）与 `s137` 100% 随机重命名压测（`87.0%`） |
 
 ## 关联完整实验代码、数据与图表
 
+- 基准迭代与红队治理日志：[CHANGELOG.md](../../CHANGELOG.md)
 - 英文综合科研报告（Phases 1–3）：[RESEARCH_REPORT_PHASES_1_TO_3.md](../RESEARCH_REPORT_PHASES_1_TO_3.md)
 - Phase 1（8,875 局 ORCH 全量审计）：[`../../benchmarks/phase1_orch_audit/`](../../benchmarks/phase1_orch_audit/)
 - Phase 2（`IncidentOps-Bench`）：[`../../benchmarks/phase2_incidentops/`](../../benchmarks/phase2_incidentops/)
 - Phase 3（`EmbodiedSync-Bench`）：[`../../benchmarks/phase3_embodied_sync/`](../../benchmarks/phase3_embodied_sync/)
 - Phase 4（动态野火多智能体基准与接口排雷）：[`../../benchmarks/phase4_wildfire_dynamic_org/`](../../benchmarks/phase4_wildfire_dynamic_org/)
-- Phase 5（旗舰 `DynaContend-Bench` + `CF-SelfEvo` + `CF-JointLoRA` 与 324 局 JSONL 数据集）：[`../../dynacontend_bench/`](../../dynacontend_bench/) 及 [`../../dynacontend_bench/dataset/`](../../dynacontend_bench/dataset/)
-- 论文级高清配图（Figs 1–17）：[`../../figures/`](../../figures/)
+- Phase 5（旗舰 `DynaContend-Bench` v3 与 641 局 JSONL 数据集）：[`../../dynacontend_bench/`](../../dynacontend_bench/) 及 [`../../dynacontend_bench/dataset/`](../../dynacontend_bench/dataset/)
+- 论文级高清配图（Figs 1–19）：[`../../figures/`](../../figures/)

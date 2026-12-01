@@ -1,0 +1,113 @@
+{
+  "model_path": "/data1/gzy/Qwen3-4B",
+  "exclude_domain": "AdversarialBroker",
+  "sft_count": 1544,
+  "dpo_count": 0,
+  "epochs": 1,
+  "trainable_params": 33030144,
+  "elapsed_sec": 948.8,
+  "history": [
+    {
+      "stage": "sft_ep1",
+      "loss": 0.0329
+    }
+  ],
+  "step_curve": [
+    {
+      "stage": "sft",
+      "sample": 100,
+      "loss": 0.313,
+      "elapsed_sec": 64.8
+    },
+    {
+      "stage": "sft",
+      "sample": 200,
+      "loss": 0.0804,
+      "elapsed_sec": 125.9
+    },
+    {
+      "stage": "sft",
+      "sample": 300,
+      "loss": 0.0314,
+      "elapsed_sec": 187.3
+    },
+    {
+      "stage": "sft",
+      "sample": 400,
+      "loss": 0.0212,
+      "elapsed_sec": 247.9
+    },
+    {
+      "stage": "sft",
+      "sample": 500,
+      "loss": 0.0119,
+      "elapsed_sec": 308.6
+    },
+    {
+      "stage": "sft",
+      "sample": 600,
+      "loss": 0.0068,
+      "elapsed_sec": 369.8
+    },
+    {
+      "stage": "sft",
+      "sample": 700,
+      "loss": 0.0107,
+      "elapsed_sec": 431.2
+    },
+    {
+      "stage": "sft",
+      "sample": 800,
+      "loss": 0.0071,
+      "elapsed_sec": 492.7
+    },
+    {
+      "stage": "sft",
+      "sample": 900,
+      "loss": 0.0071,
+      "elapsed_sec": 553.8
+    },
+    {
+      "stage": "sft",
+      "sample": 1000,
+      "loss": 0.0036,
+      "elapsed_sec": 614.8
+    },
+    {
+      "stage": "sft",
+      "sample": 1100,
+      "loss": 0.0033,
+      "elapsed_sec": 675.6
+    },
+    {
+      "stage": "sft",
+      "sample": 1200,
+      "loss": 0.0022,
+      "elapsed_sec": 737.1
+    },
+    {
+      "stage": "sft",
+      "sample": 1300,
+      "loss": 0.0013,
+      "elapsed_sec": 798.5
+    },
+    {
+      "stage": "sft",
+      "sample": 1400,
+      "loss": 0.0012,
+      "elapsed_sec": 859.9
+    },
+    {
+      "stage": "sft",
+      "sample": 1500,
+      "loss": 0.0055,
+      "elapsed_sec": 921.7
+    },
+    {
+      "stage": "sft",
+      "sample": 1544,
+      "loss": 0.0032,
+      "elapsed_sec": 948.7
+    }
+  ]
+}

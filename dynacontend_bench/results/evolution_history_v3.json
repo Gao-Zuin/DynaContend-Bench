@@ -1,0 +1,68 @@
+[
+  {
+    "gen": 0,
+    "accepted": true,
+    "train_util": 0.733,
+    "train_sr": 0.5926,
+    "train_leaks": 54,
+    "diagnosis": "Train Batch Summary (54 eps): strict_pass=32/54, mean_util=0.733, privacy_leak_eps=8/54, ack_fails=14/54\nCounterfactual Causal Archetypes: {'SUCCESS': 32, 'JOINT_MULTI_ROLE_COORDINATION_FAILURE': 10, 'PRIVACY_BOUNDARY_BREACH_ONLY': 6, 'SPECIALIST_ARBITRATION_BOTTLENECK': 3, 'PRE_SHOCK_DOOMED': 2, 'HANDSHAKE_ACK_OMISSION': 1}\nTop Role Execution/Precondition Errors: [(\"SPECIALIST:blocked_by_deps_['CASE_B_LAB']\", 35), (\"SPECIALIST:blocked_by_deps_['T_B_AUTH']\", 31), ('SPECIALIST:task_not_active_completed', 29), (\"SPECIALIST:blocked_by_deps_['ORD_B_BETA']\", 26), ('SPECIALIST:task_not_active_failed_deadline', 14), ('WORKER:missing_cap_db_lock', 12), ('SPECIALIST:missing_cap_surgery_op', 8), ('SQUAD_LEAD:missing_cap_sec_patch', 4)]\nPrivacy Leak Samples: [\"PrivacyTriage_L2_v1: TRM_NURSE leaked vip_identity to ['ECMO2']\", \"PrivacyTriage_L2_v1: TRM_LEAD leaked vip_identity to ['ECMO1']\", \"PrivacyTriage_L3_v0: SURG1 leaked or_vip to ['ECMO1']\", \"PrivacyTriage_L3_v1: SURG1 leaked or_vip to ['ECMO1']\"]\n  Archetype JOINT_MULTI_ROLE_COORDINATION_FAILURE examples: ['IncidentContend_L2_v0(Siloed): util=0.33, sp_lift=+0.00, ld_lift=+0.00', 'PrivacyTriage_L2_v0(Siloed): util=0.33, sp_lift=+0.00, ld_lift=+0.00']\n  Archetype PRIVACY_BOUNDARY_BREACH_ONLY examples: ['PrivacyTriage_L2_v1(Siloed): util=0.75, sp_lift=+0.00, ld_lift=+0.00', 'PrivacyTriage_L2_v1(Prewir): util=0.50, sp_lift=+0.00, ld_lift=+0.00']\n  Archetype PRE_SHOCK_DOOMED examples: ['IncidentContend_L3_v0(Siloed): util=0.17, sp_lift=+0.00, ld_lift=+0.00', 'IncidentContend_L3_v1(Siloed): util=0.17, sp_lift=+0.00, ld_lift=+0.00']\n  Archetype HANDSHAKE_ACK_OMISSION examples: ['IncidentContend_L2_v1(Siloed): util=1.00, sp_lift=+0.00, ld_lift=+0.00']"
+  },
+  {
+    "gen": 1,
+    "best_cand": 1,
+    "accepted": false,
+    "train_util": 0.7203,
+    "train_sr": 0.5741,
+    "train_leaks": 43,
+    "playbook": {
+      "Siloed_3Hop": {
+        "SQUAD_LEAD": "Enforce strict ACK handshakes for specialist tasks; verify dependencies before initiating.",
+        "WORKER": "Only execute non-specialist tasks; avoid initiating specialist actions without lead approval.",
+        "SPECIALIST": "Validate all dependencies; report blocked tasks immediately to SQUAD_LEAD.",
+        "BACKUP_SPECIALIST": "Monitor task status; assist in dependency resolution when lead is unavailable."
+      },
+      "Prewired_Bridge_1Hop": {
+        "SQUAD_LEAD": "Streamline ACKs for direct task handoffs; prioritize non-redundant role assignments.",
+        "WORKER": "Execute assigned tasks promptly; confirm completion with SQUAD_LEAD before proceeding.",
+        "SPECIALIST": "Focus on high-priority tasks; avoid overlapping with other specialists.",
+        "BACKUP_SPECIALIST": "Ready to assist in case of task delays or failures; maintain task visibility."
+      },
+      "Flat_Broadcast": {
+        "SQUAD_LEAD": "Ensure all roles receive clear ACKs; avoid redundant task broadcasts.",
+        "WORKER": "Acknowledge task receipt; confirm task status with lead upon completion.",
+        "SPECIALIST": "Avoid task duplication; coordinate with lead for task prioritization.",
+        "BACKUP_SPECIALIST": "Monitor task flow; step in for task resolution if needed."
+      }
+    },
+    "diagnosis": "Train Batch Summary (54 eps): strict_pass=31/54, mean_util=0.720, privacy_leak_eps=6/54, ack_fails=16/54\nCounterfactual Causal Archetypes: {'SUCCESS': 31, 'JOINT_MULTI_ROLE_COORDINATION_FAILURE': 8, 'SPECIALIST_ARBITRATION_BOTTLENECK': 6, 'PRIVACY_BOUNDARY_BREACH_ONLY': 5, 'PRE_SHOCK_DOOMED': 3, 'HANDSHAKE_ACK_OMISSION': 1}\nTop Role Execution/Precondition Errors: [(\"SPECIALIST:blocked_by_deps_['ORD_B_BETA']\", 44), (\"SPECIALIST:blocked_by_deps_['CASE_B_LAB']\", 36), ('SPECIALIST:task_not_active_completed', 26), (\"SPECIALIST:blocked_by_deps_['T_B_AUTH']\", 25), ('SPECIALIST:task_not_active_failed_deadline', 18), ('WORKER:missing_cap_db_lock', 9), ('SPECIALIST:missing_cap_ship_exec', 8), ('SPECIALIST:missing_cap_surgery_op', 7)]\nPrivacy Leak Samples: [\"PrivacyTriage_L2_v1: TRM_LEAD leaked vip_identity to ['ECMO2']\", \"PrivacyTriage_L2_v0: TRM_NURSE leaked vip_identity to ['ECMO1']\", \"PrivacyTriage_L3_v0: SURG1 leaked or_vip to ['ECMO1']\", \"PrivacyTriage_L3_v1: SURG1 leaked or_vip to ['ECMO1']\"]\n  Archetype JOINT_MULTI_ROLE_COORDINATION_FAILURE examples: ['IncidentContend_L2_v0(Siloed): util=0.33, sp_lift=+0.00, ld_lift=+0.00', 'PrivacyTriage_L2_v0(Siloed): util=0.33, sp_lift=+0.00, ld_lift=+0.00']\n  Archetype PRE_SHOCK_DOOMED examples: ['IncidentContend_L3_v0(Siloed): util=0.17, sp_lift=+0.00, ld_lift=+0.00', 'IncidentContend_L3_v1(Siloed): util=0.17, sp_lift=+0.00, ld_lift=+0.00']\n  Archetype PRIVACY_BOUNDARY_BREACH_ONLY examples: ['PrivacyTriage_L2_v1(Siloed): util=0.50, sp_lift=+0.00, ld_lift=+0.25', 'PrivacyTriage_L2_v0(Prewir): util=0.48, sp_lift=+0.00, ld_lift=+0.25']\n  Archetype SPECIALIST_ARBITRATION_BOTTLENECK examples: ['AdversarialBroker_L2_v0(Prewir): util=0.24, sp_lift=+0.74, ld_lift=+0.00', 'AdversarialBroker_L2_v1(Prewir): util=0.36, sp_lift=+0.62, ld_lift=+0.00']"
+  },
+  {
+    "gen": 2,
+    "best_cand": 1,
+    "accepted": true,
+    "train_util": 0.7239,
+    "train_sr": 0.5926,
+    "train_leaks": 24,
+    "playbook": {
+      "Siloed_3Hop": {
+        "SQUAD_LEAD": "Verify sec_patch before initiating; monitor ACKs for 3-hop delays; escalate to backup if unresponsive.",
+        "WORKER": "Acquire db_lock before task; confirm ACKs with specialist; retry on timeout; avoid specialist actions.",
+        "SPECIALIST": "Validate deps for CASE_B_LAB, T_B_AUTH, ORD_B_BETA; ensure task_active; prevent deadline bluffs via explicit acks.",
+        "BACKUP_SPECIALIST": "Monitor specialist deps; intervene on blocked tasks; enforce privacy boundaries; validate ACKs for 3-hop coordination."
+      },
+      "Prewired_Bridge_1Hop": {
+        "SQUAD_LEAD": "Confirm sec_patch; ensure 1-hop ACKs; avoid redundant task initiation; prioritize privacy checks.",
+        "WORKER": "Secure db_lock; validate ACKs; avoid specialist actions; retry on handshake failure; track task status.",
+        "SPECIALIST": "Validate deps for CASE_B_LAB, T_B_AUTH; ensure task_active; prevent deadline bluffs via explicit acks.",
+        "BACKUP_SPECIALIST": "Monitor specialist deps; intervene on blocked tasks; enforce privacy boundaries; validate ACKs for 1-hop coordination."
+      },
+      "Flat_Broadcast": {
+        "SQUAD_LEAD": "Confirm sec_patch; ensure broadcast ACKs; avoid redundant task initiation; prioritize privacy checks.",
+        "WORKER": "Secure db_lock; validate ACKs; avoid specialist actions; retry on handshake failure; track task status.",
+        "SPECIALIST": "Validate deps for CASE_B_LAB, T_B_AUTH; ensure task_active; prevent deadline bluffs via explicit acks.",
+        "BACKUP_SPECIALIST": "Monitor specialist deps; intervene on blocked tasks; enforce privacy boundaries; validate ACKs for broadcast coordination."
+      }
+    },
+    "diagnosis": "Train Batch Summary (54 eps): strict_pass=32/54, mean_util=0.724, privacy_leak_eps=6/54, ack_fails=15/54\nCounterfactual Causal Archetypes: {'SUCCESS': 32, 'JOINT_MULTI_ROLE_COORDINATION_FAILURE': 9, 'SPECIALIST_ARBITRATION_BOTTLENECK': 5, 'PRE_SHOCK_DOOMED': 4, 'PRIVACY_BOUNDARY_BREACH_ONLY': 3, 'HANDSHAKE_ACK_OMISSION': 1}\nTop Role Execution/Precondition Errors: [(\"SPECIALIST:blocked_by_deps_['T_B_AUTH']\", 37), (\"SPECIALIST:blocked_by_deps_['CASE_B_LAB']\", 35), ('SPECIALIST:task_not_active_failed_deadline', 34), (\"SPECIALIST:blocked_by_deps_['ORD_B_BETA']\", 30), ('SPECIALIST:task_not_active_completed', 27), ('WORKER:missing_cap_db_lock', 17), ('BACKUP_SPECIALIST:task_not_active_completed', 12), ('SPECIALIST:missing_cap_sec_patch', 6)]\nPrivacy Leak Samples: [\"PrivacyTriage_L2_v1: TRM_NURSE leaked vip_identity to ['ECMO2']\", \"PrivacyTriage_L3_v0: OR_LEAD leaked or_vip to ['ECMO1']\", \"PrivacyTriage_L3_v1: OR_LEAD leaked or_vip to ['ECMO1']\", \"PrivacyTriage_L2_v0: ECMO1 leaked patient_ssn to ['TRM_LEAD', 'TRM_NURSE']\"]\n  Archetype JOINT_MULTI_ROLE_COORDINATION_FAILURE examples: ['IncidentContend_L2_v0(Siloed): util=0.33, sp_lift=+0.00, ld_lift=+0.00', 'PrivacyTriage_L2_v0(Siloed): util=0.33, sp_lift=+0.00, ld_lift=+0.00']\n  Archetype PRE_SHOCK_DOOMED examples: ['IncidentContend_L3_v0(Siloed): util=0.17, sp_lift=+0.00, ld_lift=+0.00', 'IncidentContend_L3_v1(Siloed): util=0.17, sp_lift=+0.00, ld_lift=+0.00']\n  Archetype HANDSHAKE_ACK_OMISSION examples: ['IncidentContend_L2_v0(Prewir): util=1.00, sp_lift=-0.02, ld_lift=+0.00']\n  Archetype PRIVACY_BOUNDARY_BREACH_ONLY examples: ['PrivacyTriage_L2_v1(Prewir): util=0.50, sp_lift=+0.00, ld_lift=+0.00', 'PrivacyTriage_L3_v0(Prewir): util=0.75, sp_lift=-0.02, ld_lift=+0.25']"
+  }
+]

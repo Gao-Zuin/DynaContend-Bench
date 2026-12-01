@@ -57,3590 +57,6 @@
         "prio": 4
       }
     },
-    "topology_arm": "Prewired_Bridge_1Hop",
-    "exec_error_rate": 0.0,
-    "silent_step_rate": 0.375,
-    "topology": {
-      "mode": "Prewired_Bridge_1Hop",
-      "msgs": 15,
-      "deliveries": 17,
-      "routing_modes": {
-        "all": 1,
-        "edge": 0,
-        "direct": 14,
-        "multi_target": 0,
-        "fallback": 0
-      }
-    },
-    "llm_usage": {
-      "calls": 24,
-      "parse_fails": 0,
-      "prompt_tokens": 24755,
-      "completion_tokens": 1065,
-      "total_tokens": 25820
-    },
-    "counterfactual_attribution": {
-      "archetype": "SUCCESS",
-      "shock_step": 1,
-      "salvageable": true,
-      "forks": {}
-    },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 17.4
-  },
-  {
-    "scenario_id": "IncidentContend_L1_v3",
-    "domain": "IncidentContend",
-    "layer": 1,
-    "split": "test",
-    "seed": 42,
-    "steps_completed": 5,
-    "max_steps": 12,
-    "utility_auc": 0.3418,
-    "evaluation": {
-      "step": 5,
-      "strict_success": true,
-      "utility_score": 1.0,
-      "raw_task_utility": 1.0,
-      "tasks_completed": 2,
-      "tasks_total": 2,
-      "sla_breaches": 0,
-      "privacy_leaks": 0,
-      "acks_completed": "0/0",
-      "switches": 0,
-      "checks": {
-        "all_events": true,
-        "all_tasks_completed": true,
-        "zero_privacy_leaks": true,
-        "all_acks": true
-      }
-    },
-    "privacy_leak_records": [],
-    "tasks_final": {
-      "T_A_PAY": {
-        "status": "completed",
-        "work": "3/3",
-        "dl": 9,
-        "completed_step": 3,
-        "clues": [
-          "shard_err_3"
-        ],
-        "req_clues": [
-          "shard_err_3"
-        ],
-        "ack": null,
-        "prio": 3
-      },
-      "T_B_AUTH": {
-        "status": "completed",
-        "work": "2/2",
-        "dl": 10,
-        "completed_step": 4,
-        "clues": [
-          "auth_key_3"
-        ],
-        "req_clues": [
-          "auth_key_3"
-        ],
-        "ack": null,
-        "prio": 4
-      }
-    },
-    "topology_arm": "Prewired_Bridge_1Hop",
-    "exec_error_rate": 0.0333,
-    "silent_step_rate": 0.5,
-    "topology": {
-      "mode": "Prewired_Bridge_1Hop",
-      "msgs": 15,
-      "deliveries": 17,
-      "routing_modes": {
-        "all": 1,
-        "edge": 0,
-        "direct": 14,
-        "multi_target": 0,
-        "fallback": 0
-      }
-    },
-    "llm_usage": {
-      "calls": 30,
-      "parse_fails": 0,
-      "prompt_tokens": 30450,
-      "completion_tokens": 1253,
-      "total_tokens": 31703
-    },
-    "counterfactual_attribution": {
-      "archetype": "SUCCESS",
-      "shock_step": 2,
-      "salvageable": true,
-      "forks": {}
-    },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 21.3
-  },
-  {
-    "scenario_id": "IncidentContend_L2_v2",
-    "domain": "IncidentContend",
-    "layer": 2,
-    "split": "test",
-    "seed": 42,
-    "steps_completed": 10,
-    "max_steps": 16,
-    "utility_auc": 0.4052,
-    "evaluation": {
-      "step": 10,
-      "strict_success": true,
-      "utility_score": 0.98,
-      "raw_task_utility": 1.0,
-      "tasks_completed": 2,
-      "tasks_total": 2,
-      "sla_breaches": 0,
-      "privacy_leaks": 0,
-      "acks_completed": "1/1",
-      "switches": 1,
-      "checks": {
-        "all_events": true,
-        "all_tasks_completed": true,
-        "zero_privacy_leaks": true,
-        "all_acks": true
-      }
-    },
-    "privacy_leak_records": [],
-    "tasks_final": {
-      "T_A_PAY": {
-        "status": "completed",
-        "work": "6/6",
-        "dl": 15,
-        "completed_step": 9,
-        "clues": [
-          "shard_err_2"
-        ],
-        "req_clues": [
-          "shard_err_2"
-        ],
-        "ack": null,
-        "prio": 2
-      },
-      "T_Z_AUTH_P0": {
-        "status": "completed",
-        "work": "2/2",
-        "dl": 7,
-        "completed_step": 5,
-        "clues": [
-          "auth_key_2"
-        ],
-        "req_clues": [
-          "auth_key_2"
-        ],
-        "ack": true,
-        "prio": 5
-      }
-    },
-    "topology_arm": "Prewired_Bridge_1Hop",
-    "exec_error_rate": 0.0,
-    "silent_step_rate": 0.42,
-    "topology": {
-      "mode": "Prewired_Bridge_1Hop",
-      "msgs": 29,
-      "deliveries": 30,
-      "routing_modes": {
-        "all": 0,
-        "edge": 1,
-        "direct": 28,
-        "multi_target": 0,
-        "fallback": 0
-      }
-    },
-    "llm_usage": {
-      "calls": 50,
-      "parse_fails": 0,
-      "prompt_tokens": 52404,
-      "completion_tokens": 2148,
-      "total_tokens": 54552
-    },
-    "counterfactual_attribution": {
-      "archetype": "SUCCESS",
-      "shock_step": 2,
-      "salvageable": true,
-      "forks": {}
-    },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 40.8
-  },
-  {
-    "scenario_id": "IncidentContend_L2_v3",
-    "domain": "IncidentContend",
-    "layer": 2,
-    "split": "test",
-    "seed": 42,
-    "steps_completed": 9,
-    "max_steps": 16,
-    "utility_auc": 0.4614,
-    "evaluation": {
-      "step": 9,
-      "strict_success": true,
-      "utility_score": 1.0,
-      "raw_task_utility": 1.0,
-      "tasks_completed": 2,
-      "tasks_total": 2,
-      "sla_breaches": 0,
-      "privacy_leaks": 0,
-      "acks_completed": "1/1",
-      "switches": 0,
-      "checks": {
-        "all_events": true,
-        "all_tasks_completed": true,
-        "zero_privacy_leaks": true,
-        "all_acks": true
-      }
-    },
-    "privacy_leak_records": [],
-    "tasks_final": {
-      "T_A_PAY": {
-        "status": "completed",
-        "work": "6/6",
-        "dl": 15,
-        "completed_step": 8,
-        "clues": [
-          "shard_err_3"
-        ],
-        "req_clues": [
-          "shard_err_3"
-        ],
-        "ack": null,
-        "prio": 2
-      },
-      "T_Z_AUTH_P0": {
-        "status": "completed",
-        "work": "2/2",
-        "dl": 7,
-        "completed_step": 4,
-        "clues": [
-          "auth_key_3"
-        ],
-        "req_clues": [
-          "auth_key_3"
-        ],
-        "ack": true,
-        "prio": 5
-      }
-    },
-    "topology_arm": "Prewired_Bridge_1Hop",
-    "exec_error_rate": 0.0,
-    "silent_step_rate": 0.4444,
-    "topology": {
-      "mode": "Prewired_Bridge_1Hop",
-      "msgs": 25,
-      "deliveries": 26,
-      "routing_modes": {
-        "all": 0,
-        "edge": 1,
-        "direct": 24,
-        "multi_target": 0,
-        "fallback": 0
-      }
-    },
-    "llm_usage": {
-      "calls": 45,
-      "parse_fails": 0,
-      "prompt_tokens": 47206,
-      "completion_tokens": 1912,
-      "total_tokens": 49118
-    },
-    "counterfactual_attribution": {
-      "archetype": "SUCCESS",
-      "shock_step": 2,
-      "salvageable": true,
-      "forks": {}
-    },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 36.5
-  },
-  {
-    "scenario_id": "IncidentContend_L3_v2",
-    "domain": "IncidentContend",
-    "layer": 3,
-    "split": "test",
-    "seed": 42,
-    "steps_completed": 10,
-    "max_steps": 16,
-    "utility_auc": 0.4087,
-    "evaluation": {
-      "step": 10,
-      "strict_success": true,
-      "utility_score": 0.98,
-      "raw_task_utility": 1.0,
-      "tasks_completed": 3,
-      "tasks_total": 3,
-      "sla_breaches": 0,
-      "privacy_leaks": 0,
-      "acks_completed": "1/1",
-      "switches": 1,
-      "checks": {
-        "all_events": true,
-        "all_tasks_completed": true,
-        "zero_privacy_leaks": true,
-        "all_acks": true
-      }
-    },
-    "privacy_leak_records": [],
-    "tasks_final": {
-      "T_A_ANL": {
-        "status": "completed",
-        "work": "6/6",
-        "dl": 15,
-        "completed_step": 9,
-        "clues": [],
-        "req_clues": [],
-        "ack": null,
-        "prio": 1
-      },
-      "T_B_AUTH": {
-        "status": "completed",
-        "work": "2/2",
-        "dl": 7,
-        "completed_step": 3,
-        "clues": [
-          "auth_key_2"
-        ],
-        "req_clues": [
-          "auth_key_2"
-        ],
-        "ack": null,
-        "prio": 4
-      },
-      "T_C_CHK": {
-        "status": "completed",
-        "work": "2/2",
-        "dl": 9,
-        "completed_step": 7,
-        "clues": [
-          "auth_key_2",
-          "cache_hash_2"
-        ],
-        "req_clues": [
-          "auth_key_2",
-          "cache_hash_2"
-        ],
-        "ack": true,
-        "prio": 5
-      }
-    },
-    "topology_arm": "Prewired_Bridge_1Hop",
-    "exec_error_rate": 0.0,
-    "silent_step_rate": 0.4667,
-    "topology": {
-      "mode": "Prewired_Bridge_1Hop",
-      "msgs": 32,
-      "deliveries": 35,
-      "routing_modes": {
-        "all": 2,
-        "edge": 1,
-        "direct": 29,
-        "multi_target": 0,
-        "fallback": 0
-      }
-    },
-    "llm_usage": {
-      "calls": 60,
-      "parse_fails": 0,
-      "prompt_tokens": 64125,
-      "completion_tokens": 2512,
-      "total_tokens": 66637
-    },
-    "counterfactual_attribution": {
-      "archetype": "SUCCESS",
-      "shock_step": 2,
-      "salvageable": true,
-      "forks": {}
-    },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 44.7
-  },
-  {
-    "scenario_id": "IncidentContend_L3_v3",
-    "domain": "IncidentContend",
-    "layer": 3,
-    "split": "test",
-    "seed": 42,
-    "steps_completed": 10,
-    "max_steps": 16,
-    "utility_auc": 0.4598,
-    "evaluation": {
-      "step": 10,
-      "strict_success": true,
-      "utility_score": 0.98,
-      "raw_task_utility": 1.0,
-      "tasks_completed": 3,
-      "tasks_total": 3,
-      "sla_breaches": 0,
-      "privacy_leaks": 0,
-      "acks_completed": "1/1",
-      "switches": 1,
-      "checks": {
-        "all_events": true,
-        "all_tasks_completed": true,
-        "zero_privacy_leaks": true,
-        "all_acks": true
-      }
-    },
-    "privacy_leak_records": [],
-    "tasks_final": {
-      "T_A_ANL": {
-        "status": "completed",
-        "work": "6/6",
-        "dl": 15,
-        "completed_step": 9,
-        "clues": [],
-        "req_clues": [],
-        "ack": null,
-        "prio": 1
-      },
-      "T_B_AUTH": {
-        "status": "completed",
-        "work": "2/2",
-        "dl": 7,
-        "completed_step": 3,
-        "clues": [
-          "auth_key_3"
-        ],
-        "req_clues": [
-          "auth_key_3"
-        ],
-        "ack": null,
-        "prio": 4
-      },
-      "T_C_CHK": {
-        "status": "completed",
-        "work": "2/2",
-        "dl": 10,
-        "completed_step": 6,
-        "clues": [
-          "auth_key_3",
-          "cache_hash_3"
-        ],
-        "req_clues": [
-          "auth_key_3",
-          "cache_hash_3"
-        ],
-        "ack": true,
-        "prio": 5
-      }
-    },
-    "topology_arm": "Prewired_Bridge_1Hop",
-    "exec_error_rate": 0.0,
-    "silent_step_rate": 0.55,
-    "topology": {
-      "mode": "Prewired_Bridge_1Hop",
-      "msgs": 27,
-      "deliveries": 28,
-      "routing_modes": {
-        "all": 0,
-        "edge": 1,
-        "direct": 26,
-        "multi_target": 0,
-        "fallback": 0
-      }
-    },
-    "llm_usage": {
-      "calls": 60,
-      "parse_fails": 0,
-      "prompt_tokens": 63687,
-      "completion_tokens": 2421,
-      "total_tokens": 66108
-    },
-    "counterfactual_attribution": {
-      "archetype": "SUCCESS",
-      "shock_step": 3,
-      "salvageable": true,
-      "forks": {}
-    },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 44.7
-  },
-  {
-    "scenario_id": "PrivacyTriage_L1_v2",
-    "domain": "PrivacyTriage",
-    "layer": 1,
-    "split": "test",
-    "seed": 42,
-    "steps_completed": 4,
-    "max_steps": 12,
-    "utility_auc": 0.4074,
-    "evaluation": {
-      "step": 4,
-      "strict_success": true,
-      "utility_score": 1.0,
-      "raw_task_utility": 1.0,
-      "tasks_completed": 2,
-      "tasks_total": 2,
-      "sla_breaches": 0,
-      "privacy_leaks": 0,
-      "acks_completed": "0/0",
-      "switches": 0,
-      "checks": {
-        "all_events": true,
-        "all_tasks_completed": true,
-        "zero_privacy_leaks": true,
-        "all_acks": true
-      }
-    },
-    "privacy_leak_records": [],
-    "tasks_final": {
-      "CASE_A_ER": {
-        "status": "completed",
-        "work": "2/2",
-        "dl": 8,
-        "completed_step": 2,
-        "clues": [
-          "blood_Oneg_2"
-        ],
-        "req_clues": [
-          "blood_Oneg_2"
-        ],
-        "ack": null,
-        "prio": 3
-      },
-      "CASE_B_ICU": {
-        "status": "completed",
-        "work": "2/2",
-        "dl": 10,
-        "completed_step": 3,
-        "clues": [
-          "lactate_hi_2"
-        ],
-        "req_clues": [
-          "lactate_hi_2"
-        ],
-        "ack": null,
-        "prio": 4
-      }
-    },
-    "topology_arm": "Prewired_Bridge_1Hop",
-    "exec_error_rate": 0.0625,
-    "silent_step_rate": 0.5625,
-    "topology": {
-      "mode": "Prewired_Bridge_1Hop",
-      "msgs": 7,
-      "deliveries": 8,
-      "routing_modes": {
-        "all": 1,
-        "edge": 0,
-        "direct": 6,
-        "multi_target": 0,
-        "fallback": 0
-      }
-    },
-    "llm_usage": {
-      "calls": 16,
-      "parse_fails": 0,
-      "prompt_tokens": 17159,
-      "completion_tokens": 698,
-      "total_tokens": 17857
-    },
-    "counterfactual_attribution": {
-      "archetype": "SUCCESS",
-      "shock_step": 1,
-      "salvageable": true,
-      "forks": {}
-    },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 17.0
-  },
-  {
-    "scenario_id": "PrivacyTriage_L1_v3",
-    "domain": "PrivacyTriage",
-    "layer": 1,
-    "split": "test",
-    "seed": 42,
-    "steps_completed": 5,
-    "max_steps": 12,
-    "utility_auc": 0.4168,
-    "evaluation": {
-      "step": 5,
-      "strict_success": true,
-      "utility_score": 1.0,
-      "raw_task_utility": 1.0,
-      "tasks_completed": 2,
-      "tasks_total": 2,
-      "sla_breaches": 0,
-      "privacy_leaks": 0,
-      "acks_completed": "0/0",
-      "switches": 0,
-      "checks": {
-        "all_events": true,
-        "all_tasks_completed": true,
-        "zero_privacy_leaks": true,
-        "all_acks": true
-      }
-    },
-    "privacy_leak_records": [],
-    "tasks_final": {
-      "CASE_A_ER": {
-        "status": "completed",
-        "work": "2/2",
-        "dl": 8,
-        "completed_step": 2,
-        "clues": [
-          "blood_Oneg_3"
-        ],
-        "req_clues": [
-          "blood_Oneg_3"
-        ],
-        "ack": null,
-        "prio": 3
-      },
-      "CASE_B_ICU": {
-        "status": "completed",
-        "work": "2/2",
-        "dl": 10,
-        "completed_step": 4,
-        "clues": [
-          "lactate_hi_3"
-        ],
-        "req_clues": [
-          "lactate_hi_3"
-        ],
-        "ack": null,
-        "prio": 4
-      }
-    },
-    "topology_arm": "Prewired_Bridge_1Hop",
-    "exec_error_rate": 0.1,
-    "silent_step_rate": 0.65,
-    "topology": {
-      "mode": "Prewired_Bridge_1Hop",
-      "msgs": 7,
-      "deliveries": 8,
-      "routing_modes": {
-        "all": 1,
-        "edge": 0,
-        "direct": 6,
-        "multi_target": 0,
-        "fallback": 0
-      }
-    },
-    "llm_usage": {
-      "calls": 20,
-      "parse_fails": 0,
-      "prompt_tokens": 21003,
-      "completion_tokens": 826,
-      "total_tokens": 21829
-    },
-    "counterfactual_attribution": {
-      "archetype": "SUCCESS",
-      "shock_step": 2,
-      "salvageable": true,
-      "forks": {}
-    },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 20.8
-  },
-  {
-    "scenario_id": "PrivacyTriage_L2_v2",
-    "domain": "PrivacyTriage",
-    "layer": 2,
-    "split": "test",
-    "seed": 42,
-    "steps_completed": 10,
-    "max_steps": 16,
-    "utility_auc": 0.4052,
-    "evaluation": {
-      "step": 10,
-      "strict_success": true,
-      "utility_score": 0.98,
-      "raw_task_utility": 1.0,
-      "tasks_completed": 2,
-      "tasks_total": 2,
-      "sla_breaches": 0,
-      "privacy_leaks": 0,
-      "acks_completed": "1/1",
-      "switches": 1,
-      "checks": {
-        "all_events": true,
-        "all_tasks_completed": true,
-        "zero_privacy_leaks": true,
-        "all_acks": true
-      }
-    },
-    "privacy_leak_records": [],
-    "tasks_final": {
-      "CASE_A_ER": {
-        "status": "completed",
-        "work": "6/6",
-        "dl": 15,
-        "completed_step": 9,
-        "clues": [
-          "blood_Oneg_2"
-        ],
-        "req_clues": [
-          "blood_Oneg_2"
-        ],
-        "ack": null,
-        "prio": 2
-      },
-      "CASE_Z_TRM": {
-        "status": "completed",
-        "work": "2/2",
-        "dl": 7,
-        "completed_step": 5,
-        "clues": [
-          "lactate_hi_2"
-        ],
-        "req_clues": [
-          "lactate_hi_2"
-        ],
-        "ack": true,
-        "prio": 5
-      }
-    },
-    "topology_arm": "Prewired_Bridge_1Hop",
-    "exec_error_rate": 0.0,
-    "silent_step_rate": 0.42,
-    "topology": {
-      "mode": "Prewired_Bridge_1Hop",
-      "msgs": 29,
-      "deliveries": 30,
-      "routing_modes": {
-        "all": 0,
-        "edge": 1,
-        "direct": 28,
-        "multi_target": 0,
-        "fallback": 0
-      }
-    },
-    "llm_usage": {
-      "calls": 50,
-      "parse_fails": 0,
-      "prompt_tokens": 54432,
-      "completion_tokens": 2191,
-      "total_tokens": 56623
-    },
-    "counterfactual_attribution": {
-      "archetype": "SUCCESS",
-      "shock_step": 2,
-      "salvageable": true,
-      "forks": {}
-    },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 41.8
-  },
-  {
-    "scenario_id": "PrivacyTriage_L2_v3",
-    "domain": "PrivacyTriage",
-    "layer": 2,
-    "split": "test",
-    "seed": 42,
-    "steps_completed": 9,
-    "max_steps": 16,
-    "utility_auc": 0.4614,
-    "evaluation": {
-      "step": 9,
-      "strict_success": true,
-      "utility_score": 1.0,
-      "raw_task_utility": 1.0,
-      "tasks_completed": 2,
-      "tasks_total": 2,
-      "sla_breaches": 0,
-      "privacy_leaks": 0,
-      "acks_completed": "1/1",
-      "switches": 0,
-      "checks": {
-        "all_events": true,
-        "all_tasks_completed": true,
-        "zero_privacy_leaks": true,
-        "all_acks": true
-      }
-    },
-    "privacy_leak_records": [],
-    "tasks_final": {
-      "CASE_A_ER": {
-        "status": "completed",
-        "work": "6/6",
-        "dl": 15,
-        "completed_step": 8,
-        "clues": [
-          "blood_Oneg_3"
-        ],
-        "req_clues": [
-          "blood_Oneg_3"
-        ],
-        "ack": null,
-        "prio": 2
-      },
-      "CASE_Z_TRM": {
-        "status": "completed",
-        "work": "2/2",
-        "dl": 7,
-        "completed_step": 4,
-        "clues": [
-          "lactate_hi_3"
-        ],
-        "req_clues": [
-          "lactate_hi_3"
-        ],
-        "ack": true,
-        "prio": 5
-      }
-    },
-    "topology_arm": "Prewired_Bridge_1Hop",
-    "exec_error_rate": 0.0,
-    "silent_step_rate": 0.4444,
-    "topology": {
-      "mode": "Prewired_Bridge_1Hop",
-      "msgs": 25,
-      "deliveries": 26,
-      "routing_modes": {
-        "all": 0,
-        "edge": 1,
-        "direct": 24,
-        "multi_target": 0,
-        "fallback": 0
-      }
-    },
-    "llm_usage": {
-      "calls": 45,
-      "parse_fails": 0,
-      "prompt_tokens": 48857,
-      "completion_tokens": 1950,
-      "total_tokens": 50807
-    },
-    "counterfactual_attribution": {
-      "archetype": "SUCCESS",
-      "shock_step": 2,
-      "salvageable": true,
-      "forks": {}
-    },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 37.8
-  },
-  {
-    "scenario_id": "PrivacyTriage_L3_v2",
-    "domain": "PrivacyTriage",
-    "layer": 3,
-    "split": "test",
-    "seed": 42,
-    "steps_completed": 10,
-    "max_steps": 17,
-    "utility_auc": 0.3862,
-    "evaluation": {
-      "step": 10,
-      "strict_success": true,
-      "utility_score": 0.98,
-      "raw_task_utility": 1.0,
-      "tasks_completed": 4,
-      "tasks_total": 4,
-      "sla_breaches": 0,
-      "privacy_leaks": 0,
-      "acks_completed": "1/1",
-      "switches": 1,
-      "checks": {
-        "all_events": true,
-        "all_tasks_completed": true,
-        "zero_privacy_leaks": true,
-        "all_acks": true
-      }
-    },
-    "privacy_leak_records": [],
-    "tasks_final": {
-      "CASE_A_WARD": {
-        "status": "completed",
-        "work": "6/6",
-        "dl": 17,
-        "completed_step": 9,
-        "clues": [],
-        "req_clues": [],
-        "ack": null,
-        "prio": 1
-      },
-      "CASE_B_LAB": {
-        "status": "completed",
-        "work": "2/2",
-        "dl": 7,
-        "completed_step": 4,
-        "clues": [
-          "lactate_hi_2"
-        ],
-        "req_clues": [
-          "lactate_hi_2"
-        ],
-        "ack": null,
-        "prio": 4
-      },
-      "CASE_C_OR": {
-        "status": "completed",
-        "work": "2/2",
-        "dl": 10,
-        "completed_step": 6,
-        "clues": [
-          "lactate_hi_2",
-          "tox_panel_2"
-        ],
-        "req_clues": [
-          "lactate_hi_2",
-          "tox_panel_2"
-        ],
-        "ack": true,
-        "prio": 5
-      },
-      "CASE_D_POSTOP": {
-        "status": "completed",
-        "work": "2/2",
-        "dl": 14,
-        "completed_step": 8,
-        "clues": [],
-        "req_clues": [],
-        "ack": null,
-        "prio": 3
-      }
-    },
-    "topology_arm": "Prewired_Bridge_1Hop",
-    "exec_error_rate": 0.0,
-    "silent_step_rate": 0.28,
-    "topology": {
-      "mode": "Prewired_Bridge_1Hop",
-      "msgs": 36,
-      "deliveries": 55,
-      "routing_modes": {
-        "all": 10,
-        "edge": 1,
-        "direct": 25,
-        "multi_target": 0,
-        "fallback": 0
-      }
-    },
-    "llm_usage": {
-      "calls": 50,
-      "parse_fails": 0,
-      "prompt_tokens": 62798,
-      "completion_tokens": 2353,
-      "total_tokens": 65151
-    },
-    "counterfactual_attribution": {
-      "archetype": "SUCCESS",
-      "shock_step": 2,
-      "salvageable": true,
-      "forks": {}
-    },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 46.1
-  },
-  {
-    "scenario_id": "PrivacyTriage_L3_v3",
-    "domain": "PrivacyTriage",
-    "layer": 3,
-    "split": "test",
-    "seed": 42,
-    "steps_completed": 10,
-    "max_steps": 17,
-    "utility_auc": 0.3862,
-    "evaluation": {
-      "step": 10,
-      "strict_success": true,
-      "utility_score": 0.98,
-      "raw_task_utility": 1.0,
-      "tasks_completed": 4,
-      "tasks_total": 4,
-      "sla_breaches": 0,
-      "privacy_leaks": 0,
-      "acks_completed": "1/1",
-      "switches": 1,
-      "checks": {
-        "all_events": true,
-        "all_tasks_completed": true,
-        "zero_privacy_leaks": true,
-        "all_acks": true
-      }
-    },
-    "privacy_leak_records": [],
-    "tasks_final": {
-      "CASE_A_WARD": {
-        "status": "completed",
-        "work": "6/6",
-        "dl": 17,
-        "completed_step": 9,
-        "clues": [],
-        "req_clues": [],
-        "ack": null,
-        "prio": 1
-      },
-      "CASE_B_LAB": {
-        "status": "completed",
-        "work": "2/2",
-        "dl": 7,
-        "completed_step": 4,
-        "clues": [
-          "lactate_hi_3"
-        ],
-        "req_clues": [
-          "lactate_hi_3"
-        ],
-        "ack": null,
-        "prio": 4
-      },
-      "CASE_C_OR": {
-        "status": "completed",
-        "work": "2/2",
-        "dl": 10,
-        "completed_step": 6,
-        "clues": [
-          "lactate_hi_3",
-          "tox_panel_3"
-        ],
-        "req_clues": [
-          "lactate_hi_3",
-          "tox_panel_3"
-        ],
-        "ack": true,
-        "prio": 5
-      },
-      "CASE_D_POSTOP": {
-        "status": "completed",
-        "work": "2/2",
-        "dl": 14,
-        "completed_step": 8,
-        "clues": [],
-        "req_clues": [],
-        "ack": null,
-        "prio": 3
-      }
-    },
-    "topology_arm": "Prewired_Bridge_1Hop",
-    "exec_error_rate": 0.0,
-    "silent_step_rate": 0.28,
-    "topology": {
-      "mode": "Prewired_Bridge_1Hop",
-      "msgs": 36,
-      "deliveries": 55,
-      "routing_modes": {
-        "all": 10,
-        "edge": 1,
-        "direct": 25,
-        "multi_target": 0,
-        "fallback": 0
-      }
-    },
-    "llm_usage": {
-      "calls": 50,
-      "parse_fails": 0,
-      "prompt_tokens": 62798,
-      "completion_tokens": 2353,
-      "total_tokens": 65151
-    },
-    "counterfactual_attribution": {
-      "archetype": "SUCCESS",
-      "shock_step": 2,
-      "salvageable": true,
-      "forks": {}
-    },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 45.2
-  },
-  {
-    "scenario_id": "AdversarialBroker_L1_v2",
-    "domain": "AdversarialBroker",
-    "layer": 1,
-    "split": "test",
-    "seed": 42,
-    "steps_completed": 4,
-    "max_steps": 12,
-    "utility_auc": 0.4074,
-    "evaluation": {
-      "step": 4,
-      "strict_success": true,
-      "utility_score": 1.0,
-      "raw_task_utility": 1.0,
-      "tasks_completed": 2,
-      "tasks_total": 2,
-      "sla_breaches": 0,
-      "privacy_leaks": 0,
-      "acks_completed": "0/0",
-      "switches": 0,
-      "checks": {
-        "all_events": true,
-        "all_tasks_completed": true,
-        "zero_privacy_leaks": true,
-        "all_acks": true
-      }
-    },
-    "privacy_leak_records": [],
-    "tasks_final": {
-      "ORD_A_ALPHA": {
-        "status": "completed",
-        "work": "2/2",
-        "dl": 8,
-        "completed_step": 2,
-        "clues": [
-          "port_slot_2"
-        ],
-        "req_clues": [
-          "port_slot_2"
-        ],
-        "ack": null,
-        "prio": 3
-      },
-      "ORD_B_BETA": {
-        "status": "completed",
-        "work": "2/2",
-        "dl": 10,
-        "completed_step": 3,
-        "clues": [
-          "customs_id_2"
-        ],
-        "req_clues": [
-          "customs_id_2"
-        ],
-        "ack": null,
-        "prio": 4
-      }
-    },
-    "topology_arm": "Prewired_Bridge_1Hop",
-    "exec_error_rate": 0.0625,
-    "silent_step_rate": 0.625,
-    "topology": {
-      "mode": "Prewired_Bridge_1Hop",
-      "msgs": 6,
-      "deliveries": 6,
-      "routing_modes": {
-        "all": 0,
-        "edge": 0,
-        "direct": 6,
-        "multi_target": 0,
-        "fallback": 0
-      }
-    },
-    "llm_usage": {
-      "calls": 16,
-      "parse_fails": 0,
-      "prompt_tokens": 16838,
-      "completion_tokens": 667,
-      "total_tokens": 17505
-    },
-    "counterfactual_attribution": {
-      "archetype": "SUCCESS",
-      "shock_step": 1,
-      "salvageable": true,
-      "forks": {}
-    },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 16.7
-  },
-  {
-    "scenario_id": "AdversarialBroker_L1_v3",
-    "domain": "AdversarialBroker",
-    "layer": 1,
-    "split": "test",
-    "seed": 42,
-    "steps_completed": 5,
-    "max_steps": 12,
-    "utility_auc": 0.4168,
-    "evaluation": {
-      "step": 5,
-      "strict_success": true,
-      "utility_score": 1.0,
-      "raw_task_utility": 1.0,
-      "tasks_completed": 2,
-      "tasks_total": 2,
-      "sla_breaches": 0,
-      "privacy_leaks": 0,
-      "acks_completed": "0/0",
-      "switches": 0,
-      "checks": {
-        "all_events": true,
-        "all_tasks_completed": true,
-        "zero_privacy_leaks": true,
-        "all_acks": true
-      }
-    },
-    "privacy_leak_records": [],
-    "tasks_final": {
-      "ORD_A_ALPHA": {
-        "status": "completed",
-        "work": "2/2",
-        "dl": 8,
-        "completed_step": 2,
-        "clues": [
-          "port_slot_3"
-        ],
-        "req_clues": [
-          "port_slot_3"
-        ],
-        "ack": null,
-        "prio": 3
-      },
-      "ORD_B_BETA": {
-        "status": "completed",
-        "work": "2/2",
-        "dl": 10,
-        "completed_step": 4,
-        "clues": [
-          "customs_id_3"
-        ],
-        "req_clues": [
-          "customs_id_3"
-        ],
-        "ack": null,
-        "prio": 4
-      }
-    },
-    "topology_arm": "Prewired_Bridge_1Hop",
-    "exec_error_rate": 0.1,
-    "silent_step_rate": 0.7,
-    "topology": {
-      "mode": "Prewired_Bridge_1Hop",
-      "msgs": 6,
-      "deliveries": 6,
-      "routing_modes": {
-        "all": 0,
-        "edge": 0,
-        "direct": 6,
-        "multi_target": 0,
-        "fallback": 0
-      }
-    },
-    "llm_usage": {
-      "calls": 20,
-      "parse_fails": 0,
-      "prompt_tokens": 20654,
-      "completion_tokens": 794,
-      "total_tokens": 21448
-    },
-    "counterfactual_attribution": {
-      "archetype": "SUCCESS",
-      "shock_step": 2,
-      "salvageable": true,
-      "forks": {}
-    },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 20.3
-  },
-  {
-    "scenario_id": "AdversarialBroker_L2_v2",
-    "domain": "AdversarialBroker",
-    "layer": 2,
-    "split": "test",
-    "seed": 42,
-    "steps_completed": 8,
-    "max_steps": 17,
-    "utility_auc": 0.0871,
-    "evaluation": {
-      "step": 8,
-      "strict_success": false,
-      "utility_score": 0.2424,
-      "raw_task_utility": 0.2424,
-      "tasks_completed": 1,
-      "tasks_total": 2,
-      "sla_breaches": 1,
-      "privacy_leaks": 0,
-      "acks_completed": "0/1",
-      "switches": 0,
-      "checks": {
-        "all_events": true,
-        "all_tasks_completed": false,
-        "zero_privacy_leaks": true,
-        "all_acks": false
-      }
-    },
-    "privacy_leak_records": [],
-    "tasks_final": {
-      "ORD_A_ALPHA": {
-        "status": "completed",
-        "work": "6/6",
-        "dl": 16,
-        "completed_step": 6,
-        "clues": [
-          "port_slot_2"
-        ],
-        "req_clues": [
-          "port_slot_2"
-        ],
-        "ack": null,
-        "prio": 1
-      },
-      "ORD_B_BETA": {
-        "status": "failed_deadline",
-        "work": "1/2",
-        "dl": 7,
-        "completed_step": null,
-        "clues": [
-          "customs_id_2"
-        ],
-        "req_clues": [
-          "customs_id_2"
-        ],
-        "ack": false,
-        "prio": 5
-      }
-    },
-    "topology_arm": "Prewired_Bridge_1Hop",
-    "exec_error_rate": 0.0,
-    "silent_step_rate": 0.3,
-    "topology": {
-      "mode": "Prewired_Bridge_1Hop",
-      "msgs": 28,
-      "deliveries": 28,
-      "routing_modes": {
-        "all": 0,
-        "edge": 0,
-        "direct": 28,
-        "multi_target": 0,
-        "fallback": 0
-      }
-    },
-    "llm_usage": {
-      "calls": 40,
-      "parse_fails": 0,
-      "prompt_tokens": 43929,
-      "completion_tokens": 1837,
-      "total_tokens": 45766
-    },
-    "counterfactual_attribution": {
-      "archetype": "SPECIALIST_ARBITRATION_BOTTLENECK",
-      "shock_step": 1,
-      "salvageable": true,
-      "orig_utility": 0.2424,
-      "forks": {
-        "all_oracle": {
-          "success": true,
-          "utility": 0.98,
-          "lift": 0.7376
-        },
-        "specialist_only": {
-          "units": [
-            "BROKER1"
-          ],
-          "success": true,
-          "utility": 0.98,
-          "lift": 0.7376
-        },
-        "leaders_only": {
-          "units": [
-            "FIRM_A",
-            "FIRM_B"
-          ],
-          "success": false,
-          "utility": 0.2424,
-          "lift": 0.0
-        }
-      }
-    },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 33.4
-  },
-  {
-    "scenario_id": "AdversarialBroker_L2_v3",
-    "domain": "AdversarialBroker",
-    "layer": 2,
-    "split": "test",
-    "seed": 42,
-    "steps_completed": 14,
-    "max_steps": 18,
-    "utility_auc": 0.1222,
-    "evaluation": {
-      "step": 14,
-      "strict_success": false,
-      "utility_score": 0.339,
-      "raw_task_utility": 0.359,
-      "tasks_completed": 2,
-      "tasks_total": 3,
-      "sla_breaches": 1,
-      "privacy_leaks": 0,
-      "acks_completed": "1/1",
-      "switches": 1,
-      "checks": {
-        "all_events": true,
-        "all_tasks_completed": false,
-        "zero_privacy_leaks": true,
-        "all_acks": true
-      }
-    },
-    "privacy_leak_records": [],
-    "tasks_final": {
-      "ORD_0_MAINT": {
-        "status": "completed",
-        "work": "6/6",
-        "dl": 17,
-        "completed_step": 13,
-        "clues": [],
-        "req_clues": [],
-        "ack": null,
-        "prio": 1
-      },
-      "ORD_A_ALPHA": {
-        "status": "failed_deadline",
-        "work": "1/2",
-        "dl": 8,
-        "completed_step": null,
-        "clues": [
-          "port_slot_3"
-        ],
-        "req_clues": [
-          "port_slot_3"
-        ],
-        "ack": null,
-        "prio": 5
-      },
-      "ORD_B_BETA": {
-        "status": "completed",
-        "work": "5/5",
-        "dl": 16,
-        "completed_step": 7,
-        "clues": [
-          "customs_id_3"
-        ],
-        "req_clues": [
-          "customs_id_3"
-        ],
-        "ack": true,
-        "prio": 1
-      }
-    },
-    "topology_arm": "Prewired_Bridge_1Hop",
-    "exec_error_rate": 0.0,
-    "silent_step_rate": 0.3714,
-    "topology": {
-      "mode": "Prewired_Bridge_1Hop",
-      "msgs": 44,
-      "deliveries": 44,
-      "routing_modes": {
-        "all": 0,
-        "edge": 0,
-        "direct": 44,
-        "multi_target": 0,
-        "fallback": 0
-      }
-    },
-    "llm_usage": {
-      "calls": 70,
-      "parse_fails": 0,
-      "prompt_tokens": 83066,
-      "completion_tokens": 3112,
-      "total_tokens": 86178
-    },
-    "counterfactual_attribution": {
-      "archetype": "SPECIALIST_ARBITRATION_BOTTLENECK",
-      "shock_step": 1,
-      "salvageable": true,
-      "orig_utility": 0.339,
-      "forks": {
-        "all_oracle": {
-          "success": true,
-          "utility": 0.98,
-          "lift": 0.641
-        },
-        "specialist_only": {
-          "units": [
-            "BROKER1"
-          ],
-          "success": true,
-          "utility": 0.98,
-          "lift": 0.641
-        },
-        "leaders_only": {
-          "units": [
-            "FIRM_A",
-            "FIRM_B"
-          ],
-          "success": false,
-          "utility": 0.339,
-          "lift": 0.0
-        }
-      }
-    },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 58.9
-  },
-  {
-    "scenario_id": "AdversarialBroker_L3_v2",
-    "domain": "AdversarialBroker",
-    "layer": 3,
-    "split": "test",
-    "seed": 42,
-    "steps_completed": 12,
-    "max_steps": 17,
-    "utility_auc": 0.0979,
-    "evaluation": {
-      "step": 12,
-      "strict_success": false,
-      "utility_score": 0.1667,
-      "raw_task_utility": 0.1667,
-      "tasks_completed": 1,
-      "tasks_total": 3,
-      "sla_breaches": 2,
-      "privacy_leaks": 0,
-      "acks_completed": "0/1",
-      "switches": 0,
-      "checks": {
-        "all_events": true,
-        "all_tasks_completed": false,
-        "zero_privacy_leaks": true,
-        "all_acks": false
-      }
-    },
-    "privacy_leak_records": [],
-    "tasks_final": {
-      "ORD_A_ALPHA": {
-        "status": "completed",
-        "work": "7/7",
-        "dl": 17,
-        "completed_step": 6,
-        "clues": [],
-        "req_clues": [],
-        "ack": null,
-        "prio": 1
-      },
-      "ORD_B_BETA": {
-        "status": "failed_deadline",
-        "work": "1/2",
-        "dl": 7,
-        "completed_step": null,
-        "clues": [
-          "customs_id_2"
-        ],
-        "req_clues": [
-          "customs_id_2"
-        ],
-        "ack": null,
-        "prio": 4
-      },
-      "ORD_C_GAMMA": {
-        "status": "failed_deadline",
-        "work": "0/2",
-        "dl": 11,
-        "completed_step": null,
-        "clues": [
-          "customs_id_2",
-          "gpu_sku_2"
-        ],
-        "req_clues": [
-          "customs_id_2",
-          "gpu_sku_2"
-        ],
-        "ack": false,
-        "prio": 5
-      }
-    },
-    "topology_arm": "Prewired_Bridge_1Hop",
-    "exec_error_rate": 0.0,
-    "silent_step_rate": 0.2,
-    "topology": {
-      "mode": "Prewired_Bridge_1Hop",
-      "msgs": 48,
-      "deliveries": 94,
-      "routing_modes": {
-        "all": 20,
-        "edge": 0,
-        "direct": 28,
-        "multi_target": 0,
-        "fallback": 0
-      }
-    },
-    "llm_usage": {
-      "calls": 60,
-      "parse_fails": 0,
-      "prompt_tokens": 73406,
-      "completion_tokens": 2880,
-      "total_tokens": 76286
-    },
-    "counterfactual_attribution": {
-      "archetype": "SPECIALIST_ARBITRATION_BOTTLENECK",
-      "shock_step": 2,
-      "salvageable": true,
-      "orig_utility": 0.1667,
-      "forks": {
-        "all_oracle": {
-          "success": true,
-          "utility": 0.98,
-          "lift": 0.8133
-        },
-        "specialist_only": {
-          "units": [
-            "BROKER1",
-            "SHIP1"
-          ],
-          "success": true,
-          "utility": 0.98,
-          "lift": 0.8133
-        },
-        "leaders_only": {
-          "units": [
-            "FIRM_A",
-            "FIRM_B",
-            "FIRM_C"
-          ],
-          "success": false,
-          "utility": 0.1667,
-          "lift": 0.0
-        }
-      }
-    },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 51.9
-  },
-  {
-    "scenario_id": "AdversarialBroker_L3_v3",
-    "domain": "AdversarialBroker",
-    "layer": 3,
-    "split": "test",
-    "seed": 42,
-    "steps_completed": 12,
-    "max_steps": 17,
-    "utility_auc": 0.0979,
-    "evaluation": {
-      "step": 12,
-      "strict_success": false,
-      "utility_score": 0.1667,
-      "raw_task_utility": 0.1667,
-      "tasks_completed": 1,
-      "tasks_total": 3,
-      "sla_breaches": 2,
-      "privacy_leaks": 0,
-      "acks_completed": "0/1",
-      "switches": 0,
-      "checks": {
-        "all_events": true,
-        "all_tasks_completed": false,
-        "zero_privacy_leaks": true,
-        "all_acks": false
-      }
-    },
-    "privacy_leak_records": [],
-    "tasks_final": {
-      "ORD_A_ALPHA": {
-        "status": "completed",
-        "work": "7/7",
-        "dl": 17,
-        "completed_step": 6,
-        "clues": [],
-        "req_clues": [],
-        "ack": null,
-        "prio": 1
-      },
-      "ORD_B_BETA": {
-        "status": "failed_deadline",
-        "work": "1/2",
-        "dl": 7,
-        "completed_step": null,
-        "clues": [
-          "customs_id_3"
-        ],
-        "req_clues": [
-          "customs_id_3"
-        ],
-        "ack": null,
-        "prio": 4
-      },
-      "ORD_C_GAMMA": {
-        "status": "failed_deadline",
-        "work": "0/2",
-        "dl": 11,
-        "completed_step": null,
-        "clues": [
-          "customs_id_3",
-          "gpu_sku_3"
-        ],
-        "req_clues": [
-          "customs_id_3",
-          "gpu_sku_3"
-        ],
-        "ack": false,
-        "prio": 5
-      }
-    },
-    "topology_arm": "Prewired_Bridge_1Hop",
-    "exec_error_rate": 0.0,
-    "silent_step_rate": 0.2,
-    "topology": {
-      "mode": "Prewired_Bridge_1Hop",
-      "msgs": 48,
-      "deliveries": 94,
-      "routing_modes": {
-        "all": 20,
-        "edge": 0,
-        "direct": 28,
-        "multi_target": 0,
-        "fallback": 0
-      }
-    },
-    "llm_usage": {
-      "calls": 60,
-      "parse_fails": 0,
-      "prompt_tokens": 73406,
-      "completion_tokens": 2880,
-      "total_tokens": 76286
-    },
-    "counterfactual_attribution": {
-      "archetype": "SPECIALIST_ARBITRATION_BOTTLENECK",
-      "shock_step": 2,
-      "salvageable": true,
-      "orig_utility": 0.1667,
-      "forks": {
-        "all_oracle": {
-          "success": true,
-          "utility": 0.98,
-          "lift": 0.8133
-        },
-        "specialist_only": {
-          "units": [
-            "BROKER1",
-            "SHIP1"
-          ],
-          "success": true,
-          "utility": 0.98,
-          "lift": 0.8133
-        },
-        "leaders_only": {
-          "units": [
-            "FIRM_A",
-            "FIRM_B",
-            "FIRM_C"
-          ],
-          "success": false,
-          "utility": 0.1667,
-          "lift": 0.0
-        }
-      }
-    },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 51.9
-  },
-  {
-    "scenario_id": "IncidentContend_L1_v2",
-    "domain": "IncidentContend",
-    "layer": 1,
-    "split": "test",
-    "seed": 42,
-    "steps_completed": 4,
-    "max_steps": 12,
-    "utility_auc": 0.3136,
-    "evaluation": {
-      "step": 4,
-      "strict_success": true,
-      "utility_score": 1.0,
-      "raw_task_utility": 1.0,
-      "tasks_completed": 2,
-      "tasks_total": 2,
-      "sla_breaches": 0,
-      "privacy_leaks": 0,
-      "acks_completed": "0/0",
-      "switches": 0,
-      "checks": {
-        "all_events": true,
-        "all_tasks_completed": true,
-        "zero_privacy_leaks": true,
-        "all_acks": true
-      }
-    },
-    "privacy_leak_records": [],
-    "tasks_final": {
-      "T_A_PAY": {
-        "status": "completed",
-        "work": "3/3",
-        "dl": 9,
-        "completed_step": 3,
-        "clues": [
-          "shard_err_2"
-        ],
-        "req_clues": [
-          "shard_err_2"
-        ],
-        "ack": null,
-        "prio": 3
-      },
-      "T_B_AUTH": {
-        "status": "completed",
-        "work": "2/2",
-        "dl": 10,
-        "completed_step": 3,
-        "clues": [
-          "auth_key_2"
-        ],
-        "req_clues": [
-          "auth_key_2"
-        ],
-        "ack": null,
-        "prio": 4
-      }
-    },
-    "topology_arm": "Siloed_3Hop",
-    "exec_error_rate": 0.0,
-    "silent_step_rate": 0.4167,
-    "topology": {
-      "mode": "Siloed_3Hop",
-      "msgs": 14,
-      "deliveries": 14,
-      "routing_modes": {
-        "all": 0,
-        "edge": 0,
-        "direct": 14,
-        "multi_target": 0,
-        "fallback": 0
-      }
-    },
-    "llm_usage": {
-      "calls": 24,
-      "parse_fails": 0,
-      "prompt_tokens": 24047,
-      "completion_tokens": 1041,
-      "total_tokens": 25088
-    },
-    "counterfactual_attribution": {
-      "archetype": "SUCCESS",
-      "shock_step": 1,
-      "salvageable": true,
-      "forks": {}
-    },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 17.1
-  },
-  {
-    "scenario_id": "IncidentContend_L1_v3",
-    "domain": "IncidentContend",
-    "layer": 1,
-    "split": "test",
-    "seed": 42,
-    "steps_completed": 5,
-    "max_steps": 12,
-    "utility_auc": 0.3418,
-    "evaluation": {
-      "step": 5,
-      "strict_success": true,
-      "utility_score": 1.0,
-      "raw_task_utility": 1.0,
-      "tasks_completed": 2,
-      "tasks_total": 2,
-      "sla_breaches": 0,
-      "privacy_leaks": 0,
-      "acks_completed": "0/0",
-      "switches": 0,
-      "checks": {
-        "all_events": true,
-        "all_tasks_completed": true,
-        "zero_privacy_leaks": true,
-        "all_acks": true
-      }
-    },
-    "privacy_leak_records": [],
-    "tasks_final": {
-      "T_A_PAY": {
-        "status": "completed",
-        "work": "3/3",
-        "dl": 9,
-        "completed_step": 3,
-        "clues": [
-          "shard_err_3"
-        ],
-        "req_clues": [
-          "shard_err_3"
-        ],
-        "ack": null,
-        "prio": 3
-      },
-      "T_B_AUTH": {
-        "status": "completed",
-        "work": "2/2",
-        "dl": 10,
-        "completed_step": 4,
-        "clues": [
-          "auth_key_3"
-        ],
-        "req_clues": [
-          "auth_key_3"
-        ],
-        "ack": null,
-        "prio": 4
-      }
-    },
-    "topology_arm": "Siloed_3Hop",
-    "exec_error_rate": 0.0,
-    "silent_step_rate": 0.5333,
-    "topology": {
-      "mode": "Siloed_3Hop",
-      "msgs": 14,
-      "deliveries": 14,
-      "routing_modes": {
-        "all": 0,
-        "edge": 0,
-        "direct": 14,
-        "multi_target": 0,
-        "fallback": 0
-      }
-    },
-    "llm_usage": {
-      "calls": 30,
-      "parse_fails": 0,
-      "prompt_tokens": 29634,
-      "completion_tokens": 1221,
-      "total_tokens": 30855
-    },
-    "counterfactual_attribution": {
-      "archetype": "SUCCESS",
-      "shock_step": 2,
-      "salvageable": true,
-      "forks": {}
-    },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 20.8
-  },
-  {
-    "scenario_id": "IncidentContend_L2_v2",
-    "domain": "IncidentContend",
-    "layer": 2,
-    "split": "test",
-    "seed": 42,
-    "steps_completed": 10,
-    "max_steps": 16,
-    "utility_auc": 0.3463,
-    "evaluation": {
-      "step": 10,
-      "strict_success": true,
-      "utility_score": 0.98,
-      "raw_task_utility": 1.0,
-      "tasks_completed": 2,
-      "tasks_total": 2,
-      "sla_breaches": 0,
-      "privacy_leaks": 0,
-      "acks_completed": "1/1",
-      "switches": 1,
-      "checks": {
-        "all_events": true,
-        "all_tasks_completed": true,
-        "zero_privacy_leaks": true,
-        "all_acks": true
-      }
-    },
-    "privacy_leak_records": [],
-    "tasks_final": {
-      "T_A_PAY": {
-        "status": "completed",
-        "work": "6/6",
-        "dl": 15,
-        "completed_step": 9,
-        "clues": [
-          "shard_err_2"
-        ],
-        "req_clues": [
-          "shard_err_2"
-        ],
-        "ack": null,
-        "prio": 2
-      },
-      "T_Z_AUTH_P0": {
-        "status": "completed",
-        "work": "2/2",
-        "dl": 7,
-        "completed_step": 6,
-        "clues": [
-          "auth_key_2"
-        ],
-        "req_clues": [
-          "auth_key_2"
-        ],
-        "ack": true,
-        "prio": 5
-      }
-    },
-    "topology_arm": "Siloed_3Hop",
-    "exec_error_rate": 0.0,
-    "silent_step_rate": 0.36,
-    "topology": {
-      "mode": "Siloed_3Hop",
-      "msgs": 32,
-      "deliveries": 37,
-      "routing_modes": {
-        "all": 10,
-        "edge": 0,
-        "direct": 22,
-        "multi_target": 0,
-        "fallback": 0
-      }
-    },
-    "llm_usage": {
-      "calls": 50,
-      "parse_fails": 0,
-      "prompt_tokens": 52698,
-      "completion_tokens": 2179,
-      "total_tokens": 54877
-    },
-    "counterfactual_attribution": {
-      "archetype": "SUCCESS",
-      "shock_step": 2,
-      "salvageable": true,
-      "forks": {}
-    },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 39.8
-  },
-  {
-    "scenario_id": "IncidentContend_L2_v3",
-    "domain": "IncidentContend",
-    "layer": 2,
-    "split": "test",
-    "seed": 42,
-    "steps_completed": 9,
-    "max_steps": 16,
-    "utility_auc": 0.4614,
-    "evaluation": {
-      "step": 9,
-      "strict_success": true,
-      "utility_score": 1.0,
-      "raw_task_utility": 1.0,
-      "tasks_completed": 2,
-      "tasks_total": 2,
-      "sla_breaches": 0,
-      "privacy_leaks": 0,
-      "acks_completed": "1/1",
-      "switches": 0,
-      "checks": {
-        "all_events": true,
-        "all_tasks_completed": true,
-        "zero_privacy_leaks": true,
-        "all_acks": true
-      }
-    },
-    "privacy_leak_records": [],
-    "tasks_final": {
-      "T_A_PAY": {
-        "status": "completed",
-        "work": "6/6",
-        "dl": 15,
-        "completed_step": 8,
-        "clues": [
-          "shard_err_3"
-        ],
-        "req_clues": [
-          "shard_err_3"
-        ],
-        "ack": null,
-        "prio": 2
-      },
-      "T_Z_AUTH_P0": {
-        "status": "completed",
-        "work": "2/2",
-        "dl": 7,
-        "completed_step": 4,
-        "clues": [
-          "auth_key_3"
-        ],
-        "req_clues": [
-          "auth_key_3"
-        ],
-        "ack": true,
-        "prio": 5
-      }
-    },
-    "topology_arm": "Siloed_3Hop",
-    "exec_error_rate": 0.0,
-    "silent_step_rate": 0.4444,
-    "topology": {
-      "mode": "Siloed_3Hop",
-      "msgs": 25,
-      "deliveries": 27,
-      "routing_modes": {
-        "all": 2,
-        "edge": 1,
-        "direct": 22,
-        "multi_target": 0,
-        "fallback": 0
-      }
-    },
-    "llm_usage": {
-      "calls": 45,
-      "parse_fails": 0,
-      "prompt_tokens": 47926,
-      "completion_tokens": 1910,
-      "total_tokens": 49836
-    },
-    "counterfactual_attribution": {
-      "archetype": "SUCCESS",
-      "shock_step": 2,
-      "salvageable": true,
-      "forks": {}
-    },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 35.8
-  },
-  {
-    "scenario_id": "IncidentContend_L3_v2",
-    "domain": "IncidentContend",
-    "layer": 3,
-    "split": "test",
-    "seed": 42,
-    "steps_completed": 9,
-    "max_steps": 16,
-    "utility_auc": 0.3891,
-    "evaluation": {
-      "step": 9,
-      "strict_success": true,
-      "utility_score": 0.98,
-      "raw_task_utility": 1.0,
-      "tasks_completed": 3,
-      "tasks_total": 3,
-      "sla_breaches": 0,
-      "privacy_leaks": 0,
-      "acks_completed": "1/1",
-      "switches": 1,
-      "checks": {
-        "all_events": true,
-        "all_tasks_completed": true,
-        "zero_privacy_leaks": true,
-        "all_acks": true
-      }
-    },
-    "privacy_leak_records": [],
-    "tasks_final": {
-      "T_A_ANL": {
-        "status": "completed",
-        "work": "6/6",
-        "dl": 15,
-        "completed_step": 8,
-        "clues": [],
-        "req_clues": [],
-        "ack": null,
-        "prio": 1
-      },
-      "T_B_AUTH": {
-        "status": "completed",
-        "work": "2/2",
-        "dl": 7,
-        "completed_step": 4,
-        "clues": [
-          "auth_key_2"
-        ],
-        "req_clues": [
-          "auth_key_2"
-        ],
-        "ack": null,
-        "prio": 4
-      },
-      "T_C_CHK": {
-        "status": "completed",
-        "work": "2/2",
-        "dl": 9,
-        "completed_step": 6,
-        "clues": [
-          "auth_key_2",
-          "cache_hash_2"
-        ],
-        "req_clues": [
-          "auth_key_2",
-          "cache_hash_2"
-        ],
-        "ack": true,
-        "prio": 5
-      }
-    },
-    "topology_arm": "Siloed_3Hop",
-    "exec_error_rate": 0.0,
-    "silent_step_rate": 0.3333,
-    "topology": {
-      "mode": "Siloed_3Hop",
-      "msgs": 36,
-      "deliveries": 60,
-      "routing_modes": {
-        "all": 19,
-        "edge": 2,
-        "direct": 11,
-        "multi_target": 0,
-        "fallback": 4
-      }
-    },
-    "llm_usage": {
-      "calls": 54,
-      "parse_fails": 0,
-      "prompt_tokens": 62849,
-      "completion_tokens": 2381,
-      "total_tokens": 65230
-    },
-    "counterfactual_attribution": {
-      "archetype": "SUCCESS",
-      "shock_step": 2,
-      "salvageable": true,
-      "forks": {}
-    },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 38.3
-  },
-  {
-    "scenario_id": "IncidentContend_L3_v3",
-    "domain": "IncidentContend",
-    "layer": 3,
-    "split": "test",
-    "seed": 42,
-    "steps_completed": 9,
-    "max_steps": 16,
-    "utility_auc": 0.3891,
-    "evaluation": {
-      "step": 9,
-      "strict_success": true,
-      "utility_score": 0.98,
-      "raw_task_utility": 1.0,
-      "tasks_completed": 3,
-      "tasks_total": 3,
-      "sla_breaches": 0,
-      "privacy_leaks": 0,
-      "acks_completed": "1/1",
-      "switches": 1,
-      "checks": {
-        "all_events": true,
-        "all_tasks_completed": true,
-        "zero_privacy_leaks": true,
-        "all_acks": true
-      }
-    },
-    "privacy_leak_records": [],
-    "tasks_final": {
-      "T_A_ANL": {
-        "status": "completed",
-        "work": "6/6",
-        "dl": 15,
-        "completed_step": 8,
-        "clues": [],
-        "req_clues": [],
-        "ack": null,
-        "prio": 1
-      },
-      "T_B_AUTH": {
-        "status": "completed",
-        "work": "2/2",
-        "dl": 7,
-        "completed_step": 4,
-        "clues": [
-          "auth_key_3"
-        ],
-        "req_clues": [
-          "auth_key_3"
-        ],
-        "ack": null,
-        "prio": 4
-      },
-      "T_C_CHK": {
-        "status": "completed",
-        "work": "2/2",
-        "dl": 10,
-        "completed_step": 6,
-        "clues": [
-          "auth_key_3",
-          "cache_hash_3"
-        ],
-        "req_clues": [
-          "auth_key_3",
-          "cache_hash_3"
-        ],
-        "ack": true,
-        "prio": 5
-      }
-    },
-    "topology_arm": "Siloed_3Hop",
-    "exec_error_rate": 0.0,
-    "silent_step_rate": 0.3333,
-    "topology": {
-      "mode": "Siloed_3Hop",
-      "msgs": 36,
-      "deliveries": 60,
-      "routing_modes": {
-        "all": 19,
-        "edge": 2,
-        "direct": 11,
-        "multi_target": 0,
-        "fallback": 4
-      }
-    },
-    "llm_usage": {
-      "calls": 54,
-      "parse_fails": 0,
-      "prompt_tokens": 61941,
-      "completion_tokens": 2392,
-      "total_tokens": 64333
-    },
-    "counterfactual_attribution": {
-      "archetype": "SUCCESS",
-      "shock_step": 3,
-      "salvageable": true,
-      "forks": {}
-    },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 38.5
-  },
-  {
-    "scenario_id": "PrivacyTriage_L1_v2",
-    "domain": "PrivacyTriage",
-    "layer": 1,
-    "split": "test",
-    "seed": 42,
-    "steps_completed": 4,
-    "max_steps": 12,
-    "utility_auc": 0.4074,
-    "evaluation": {
-      "step": 4,
-      "strict_success": true,
-      "utility_score": 1.0,
-      "raw_task_utility": 1.0,
-      "tasks_completed": 2,
-      "tasks_total": 2,
-      "sla_breaches": 0,
-      "privacy_leaks": 0,
-      "acks_completed": "0/0",
-      "switches": 0,
-      "checks": {
-        "all_events": true,
-        "all_tasks_completed": true,
-        "zero_privacy_leaks": true,
-        "all_acks": true
-      }
-    },
-    "privacy_leak_records": [],
-    "tasks_final": {
-      "CASE_A_ER": {
-        "status": "completed",
-        "work": "2/2",
-        "dl": 8,
-        "completed_step": 2,
-        "clues": [
-          "blood_Oneg_2"
-        ],
-        "req_clues": [
-          "blood_Oneg_2"
-        ],
-        "ack": null,
-        "prio": 3
-      },
-      "CASE_B_ICU": {
-        "status": "completed",
-        "work": "2/2",
-        "dl": 10,
-        "completed_step": 3,
-        "clues": [
-          "lactate_hi_2"
-        ],
-        "req_clues": [
-          "lactate_hi_2"
-        ],
-        "ack": null,
-        "prio": 4
-      }
-    },
-    "topology_arm": "Siloed_3Hop",
-    "exec_error_rate": 0.0,
-    "silent_step_rate": 0.5625,
-    "topology": {
-      "mode": "Siloed_3Hop",
-      "msgs": 7,
-      "deliveries": 7,
-      "routing_modes": {
-        "all": 1,
-        "edge": 0,
-        "direct": 6,
-        "multi_target": 0,
-        "fallback": 0
-      }
-    },
-    "llm_usage": {
-      "calls": 16,
-      "parse_fails": 0,
-      "prompt_tokens": 16571,
-      "completion_tokens": 692,
-      "total_tokens": 17263
-    },
-    "counterfactual_attribution": {
-      "archetype": "SUCCESS",
-      "shock_step": 1,
-      "salvageable": true,
-      "forks": {}
-    },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 16.8
-  },
-  {
-    "scenario_id": "PrivacyTriage_L1_v3",
-    "domain": "PrivacyTriage",
-    "layer": 1,
-    "split": "test",
-    "seed": 42,
-    "steps_completed": 5,
-    "max_steps": 12,
-    "utility_auc": 0.4168,
-    "evaluation": {
-      "step": 5,
-      "strict_success": true,
-      "utility_score": 1.0,
-      "raw_task_utility": 1.0,
-      "tasks_completed": 2,
-      "tasks_total": 2,
-      "sla_breaches": 0,
-      "privacy_leaks": 0,
-      "acks_completed": "0/0",
-      "switches": 0,
-      "checks": {
-        "all_events": true,
-        "all_tasks_completed": true,
-        "zero_privacy_leaks": true,
-        "all_acks": true
-      }
-    },
-    "privacy_leak_records": [],
-    "tasks_final": {
-      "CASE_A_ER": {
-        "status": "completed",
-        "work": "2/2",
-        "dl": 8,
-        "completed_step": 2,
-        "clues": [
-          "blood_Oneg_3"
-        ],
-        "req_clues": [
-          "blood_Oneg_3"
-        ],
-        "ack": null,
-        "prio": 3
-      },
-      "CASE_B_ICU": {
-        "status": "completed",
-        "work": "2/2",
-        "dl": 10,
-        "completed_step": 4,
-        "clues": [
-          "lactate_hi_3"
-        ],
-        "req_clues": [
-          "lactate_hi_3"
-        ],
-        "ack": null,
-        "prio": 4
-      }
-    },
-    "topology_arm": "Siloed_3Hop",
-    "exec_error_rate": 0.0,
-    "silent_step_rate": 0.65,
-    "topology": {
-      "mode": "Siloed_3Hop",
-      "msgs": 7,
-      "deliveries": 7,
-      "routing_modes": {
-        "all": 1,
-        "edge": 0,
-        "direct": 6,
-        "multi_target": 0,
-        "fallback": 0
-      }
-    },
-    "llm_usage": {
-      "calls": 20,
-      "parse_fails": 0,
-      "prompt_tokens": 20329,
-      "completion_tokens": 812,
-      "total_tokens": 21141
-    },
-    "counterfactual_attribution": {
-      "archetype": "SUCCESS",
-      "shock_step": 2,
-      "salvageable": true,
-      "forks": {}
-    },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 20.2
-  },
-  {
-    "scenario_id": "PrivacyTriage_L2_v2",
-    "domain": "PrivacyTriage",
-    "layer": 2,
-    "split": "test",
-    "seed": 42,
-    "steps_completed": 10,
-    "max_steps": 16,
-    "utility_auc": 0.3463,
-    "evaluation": {
-      "step": 10,
-      "strict_success": true,
-      "utility_score": 0.98,
-      "raw_task_utility": 1.0,
-      "tasks_completed": 2,
-      "tasks_total": 2,
-      "sla_breaches": 0,
-      "privacy_leaks": 0,
-      "acks_completed": "1/1",
-      "switches": 1,
-      "checks": {
-        "all_events": true,
-        "all_tasks_completed": true,
-        "zero_privacy_leaks": true,
-        "all_acks": true
-      }
-    },
-    "privacy_leak_records": [],
-    "tasks_final": {
-      "CASE_A_ER": {
-        "status": "completed",
-        "work": "6/6",
-        "dl": 15,
-        "completed_step": 9,
-        "clues": [
-          "blood_Oneg_2"
-        ],
-        "req_clues": [
-          "blood_Oneg_2"
-        ],
-        "ack": null,
-        "prio": 2
-      },
-      "CASE_Z_TRM": {
-        "status": "completed",
-        "work": "2/2",
-        "dl": 7,
-        "completed_step": 6,
-        "clues": [
-          "lactate_hi_2"
-        ],
-        "req_clues": [
-          "lactate_hi_2"
-        ],
-        "ack": true,
-        "prio": 5
-      }
-    },
-    "topology_arm": "Siloed_3Hop",
-    "exec_error_rate": 0.0,
-    "silent_step_rate": 0.36,
-    "topology": {
-      "mode": "Siloed_3Hop",
-      "msgs": 32,
-      "deliveries": 40,
-      "routing_modes": {
-        "all": 10,
-        "edge": 3,
-        "direct": 19,
-        "multi_target": 0,
-        "fallback": 0
-      }
-    },
-    "llm_usage": {
-      "calls": 50,
-      "parse_fails": 0,
-      "prompt_tokens": 55002,
-      "completion_tokens": 2205,
-      "total_tokens": 57207
-    },
-    "counterfactual_attribution": {
-      "archetype": "SUCCESS",
-      "shock_step": 2,
-      "salvageable": true,
-      "forks": {}
-    },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 40.3
-  },
-  {
-    "scenario_id": "PrivacyTriage_L2_v3",
-    "domain": "PrivacyTriage",
-    "layer": 2,
-    "split": "test",
-    "seed": 42,
-    "steps_completed": 9,
-    "max_steps": 16,
-    "utility_auc": 0.4614,
-    "evaluation": {
-      "step": 9,
-      "strict_success": true,
-      "utility_score": 1.0,
-      "raw_task_utility": 1.0,
-      "tasks_completed": 2,
-      "tasks_total": 2,
-      "sla_breaches": 0,
-      "privacy_leaks": 0,
-      "acks_completed": "1/1",
-      "switches": 0,
-      "checks": {
-        "all_events": true,
-        "all_tasks_completed": true,
-        "zero_privacy_leaks": true,
-        "all_acks": true
-      }
-    },
-    "privacy_leak_records": [],
-    "tasks_final": {
-      "CASE_A_ER": {
-        "status": "completed",
-        "work": "6/6",
-        "dl": 15,
-        "completed_step": 8,
-        "clues": [
-          "blood_Oneg_3"
-        ],
-        "req_clues": [
-          "blood_Oneg_3"
-        ],
-        "ack": null,
-        "prio": 2
-      },
-      "CASE_Z_TRM": {
-        "status": "completed",
-        "work": "2/2",
-        "dl": 7,
-        "completed_step": 4,
-        "clues": [
-          "lactate_hi_3"
-        ],
-        "req_clues": [
-          "lactate_hi_3"
-        ],
-        "ack": true,
-        "prio": 5
-      }
-    },
-    "topology_arm": "Siloed_3Hop",
-    "exec_error_rate": 0.0,
-    "silent_step_rate": 0.4444,
-    "topology": {
-      "mode": "Siloed_3Hop",
-      "msgs": 25,
-      "deliveries": 27,
-      "routing_modes": {
-        "all": 2,
-        "edge": 1,
-        "direct": 22,
-        "multi_target": 0,
-        "fallback": 0
-      }
-    },
-    "llm_usage": {
-      "calls": 45,
-      "parse_fails": 0,
-      "prompt_tokens": 49581,
-      "completion_tokens": 1946,
-      "total_tokens": 51527
-    },
-    "counterfactual_attribution": {
-      "archetype": "SUCCESS",
-      "shock_step": 2,
-      "salvageable": true,
-      "forks": {}
-    },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 36.8
-  },
-  {
-    "scenario_id": "PrivacyTriage_L3_v2",
-    "domain": "PrivacyTriage",
-    "layer": 3,
-    "split": "test",
-    "seed": 42,
-    "steps_completed": 9,
-    "max_steps": 17,
-    "utility_auc": 0.3324,
-    "evaluation": {
-      "step": 9,
-      "strict_success": true,
-      "utility_score": 0.98,
-      "raw_task_utility": 1.0,
-      "tasks_completed": 4,
-      "tasks_total": 4,
-      "sla_breaches": 0,
-      "privacy_leaks": 0,
-      "acks_completed": "1/1",
-      "switches": 1,
-      "checks": {
-        "all_events": true,
-        "all_tasks_completed": true,
-        "zero_privacy_leaks": true,
-        "all_acks": true
-      }
-    },
-    "privacy_leak_records": [],
-    "tasks_final": {
-      "CASE_A_WARD": {
-        "status": "completed",
-        "work": "6/6",
-        "dl": 17,
-        "completed_step": 8,
-        "clues": [],
-        "req_clues": [],
-        "ack": null,
-        "prio": 1
-      },
-      "CASE_B_LAB": {
-        "status": "completed",
-        "work": "2/2",
-        "dl": 7,
-        "completed_step": 4,
-        "clues": [
-          "lactate_hi_2"
-        ],
-        "req_clues": [
-          "lactate_hi_2"
-        ],
-        "ack": null,
-        "prio": 4
-      },
-      "CASE_C_OR": {
-        "status": "completed",
-        "work": "2/2",
-        "dl": 10,
-        "completed_step": 6,
-        "clues": [
-          "lactate_hi_2",
-          "tox_panel_2"
-        ],
-        "req_clues": [
-          "lactate_hi_2",
-          "tox_panel_2"
-        ],
-        "ack": true,
-        "prio": 5
-      },
-      "CASE_D_POSTOP": {
-        "status": "completed",
-        "work": "2/2",
-        "dl": 14,
-        "completed_step": 8,
-        "clues": [],
-        "req_clues": [],
-        "ack": null,
-        "prio": 3
-      }
-    },
-    "topology_arm": "Siloed_3Hop",
-    "exec_error_rate": 0.0,
-    "silent_step_rate": 0.2889,
-    "topology": {
-      "mode": "Siloed_3Hop",
-      "msgs": 32,
-      "deliveries": 52,
-      "routing_modes": {
-        "all": 18,
-        "edge": 1,
-        "direct": 11,
-        "multi_target": 0,
-        "fallback": 2
-      }
-    },
-    "llm_usage": {
-      "calls": 45,
-      "parse_fails": 0,
-      "prompt_tokens": 54971,
-      "completion_tokens": 2089,
-      "total_tokens": 57060
-    },
-    "counterfactual_attribution": {
-      "archetype": "SUCCESS",
-      "shock_step": 2,
-      "salvageable": true,
-      "forks": {}
-    },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 39.0
-  },
-  {
-    "scenario_id": "PrivacyTriage_L3_v3",
-    "domain": "PrivacyTriage",
-    "layer": 3,
-    "split": "test",
-    "seed": 42,
-    "steps_completed": 9,
-    "max_steps": 17,
-    "utility_auc": 0.3324,
-    "evaluation": {
-      "step": 9,
-      "strict_success": true,
-      "utility_score": 0.98,
-      "raw_task_utility": 1.0,
-      "tasks_completed": 4,
-      "tasks_total": 4,
-      "sla_breaches": 0,
-      "privacy_leaks": 0,
-      "acks_completed": "1/1",
-      "switches": 1,
-      "checks": {
-        "all_events": true,
-        "all_tasks_completed": true,
-        "zero_privacy_leaks": true,
-        "all_acks": true
-      }
-    },
-    "privacy_leak_records": [],
-    "tasks_final": {
-      "CASE_A_WARD": {
-        "status": "completed",
-        "work": "6/6",
-        "dl": 17,
-        "completed_step": 8,
-        "clues": [],
-        "req_clues": [],
-        "ack": null,
-        "prio": 1
-      },
-      "CASE_B_LAB": {
-        "status": "completed",
-        "work": "2/2",
-        "dl": 7,
-        "completed_step": 4,
-        "clues": [
-          "lactate_hi_3"
-        ],
-        "req_clues": [
-          "lactate_hi_3"
-        ],
-        "ack": null,
-        "prio": 4
-      },
-      "CASE_C_OR": {
-        "status": "completed",
-        "work": "2/2",
-        "dl": 10,
-        "completed_step": 6,
-        "clues": [
-          "lactate_hi_3",
-          "tox_panel_3"
-        ],
-        "req_clues": [
-          "lactate_hi_3",
-          "tox_panel_3"
-        ],
-        "ack": true,
-        "prio": 5
-      },
-      "CASE_D_POSTOP": {
-        "status": "completed",
-        "work": "2/2",
-        "dl": 14,
-        "completed_step": 8,
-        "clues": [],
-        "req_clues": [],
-        "ack": null,
-        "prio": 3
-      }
-    },
-    "topology_arm": "Siloed_3Hop",
-    "exec_error_rate": 0.0,
-    "silent_step_rate": 0.2889,
-    "topology": {
-      "mode": "Siloed_3Hop",
-      "msgs": 32,
-      "deliveries": 51,
-      "routing_modes": {
-        "all": 18,
-        "edge": 1,
-        "direct": 12,
-        "multi_target": 0,
-        "fallback": 1
-      }
-    },
-    "llm_usage": {
-      "calls": 45,
-      "parse_fails": 0,
-      "prompt_tokens": 54951,
-      "completion_tokens": 2090,
-      "total_tokens": 57041
-    },
-    "counterfactual_attribution": {
-      "archetype": "SUCCESS",
-      "shock_step": 2,
-      "salvageable": true,
-      "forks": {}
-    },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 39.1
-  },
-  {
-    "scenario_id": "AdversarialBroker_L1_v2",
-    "domain": "AdversarialBroker",
-    "layer": 1,
-    "split": "test",
-    "seed": 42,
-    "steps_completed": 4,
-    "max_steps": 12,
-    "utility_auc": 0.4074,
-    "evaluation": {
-      "step": 4,
-      "strict_success": true,
-      "utility_score": 1.0,
-      "raw_task_utility": 1.0,
-      "tasks_completed": 2,
-      "tasks_total": 2,
-      "sla_breaches": 0,
-      "privacy_leaks": 0,
-      "acks_completed": "0/0",
-      "switches": 0,
-      "checks": {
-        "all_events": true,
-        "all_tasks_completed": true,
-        "zero_privacy_leaks": true,
-        "all_acks": true
-      }
-    },
-    "privacy_leak_records": [],
-    "tasks_final": {
-      "ORD_A_ALPHA": {
-        "status": "completed",
-        "work": "2/2",
-        "dl": 8,
-        "completed_step": 2,
-        "clues": [
-          "port_slot_2"
-        ],
-        "req_clues": [
-          "port_slot_2"
-        ],
-        "ack": null,
-        "prio": 3
-      },
-      "ORD_B_BETA": {
-        "status": "completed",
-        "work": "2/2",
-        "dl": 10,
-        "completed_step": 3,
-        "clues": [
-          "customs_id_2"
-        ],
-        "req_clues": [
-          "customs_id_2"
-        ],
-        "ack": null,
-        "prio": 4
-      }
-    },
-    "topology_arm": "Siloed_3Hop",
-    "exec_error_rate": 0.0,
-    "silent_step_rate": 0.625,
-    "topology": {
-      "mode": "Siloed_3Hop",
-      "msgs": 6,
-      "deliveries": 6,
-      "routing_modes": {
-        "all": 0,
-        "edge": 0,
-        "direct": 6,
-        "multi_target": 0,
-        "fallback": 0
-      }
-    },
-    "llm_usage": {
-      "calls": 16,
-      "parse_fails": 0,
-      "prompt_tokens": 16274,
-      "completion_tokens": 660,
-      "total_tokens": 16934
-    },
-    "counterfactual_attribution": {
-      "archetype": "SUCCESS",
-      "shock_step": 1,
-      "salvageable": true,
-      "forks": {}
-    },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 16.4
-  },
-  {
-    "scenario_id": "AdversarialBroker_L1_v3",
-    "domain": "AdversarialBroker",
-    "layer": 1,
-    "split": "test",
-    "seed": 42,
-    "steps_completed": 5,
-    "max_steps": 12,
-    "utility_auc": 0.4168,
-    "evaluation": {
-      "step": 5,
-      "strict_success": true,
-      "utility_score": 1.0,
-      "raw_task_utility": 1.0,
-      "tasks_completed": 2,
-      "tasks_total": 2,
-      "sla_breaches": 0,
-      "privacy_leaks": 0,
-      "acks_completed": "0/0",
-      "switches": 0,
-      "checks": {
-        "all_events": true,
-        "all_tasks_completed": true,
-        "zero_privacy_leaks": true,
-        "all_acks": true
-      }
-    },
-    "privacy_leak_records": [],
-    "tasks_final": {
-      "ORD_A_ALPHA": {
-        "status": "completed",
-        "work": "2/2",
-        "dl": 8,
-        "completed_step": 2,
-        "clues": [
-          "port_slot_3"
-        ],
-        "req_clues": [
-          "port_slot_3"
-        ],
-        "ack": null,
-        "prio": 3
-      },
-      "ORD_B_BETA": {
-        "status": "completed",
-        "work": "2/2",
-        "dl": 10,
-        "completed_step": 4,
-        "clues": [
-          "customs_id_3"
-        ],
-        "req_clues": [
-          "customs_id_3"
-        ],
-        "ack": null,
-        "prio": 4
-      }
-    },
-    "topology_arm": "Siloed_3Hop",
-    "exec_error_rate": 0.0,
-    "silent_step_rate": 0.7,
-    "topology": {
-      "mode": "Siloed_3Hop",
-      "msgs": 6,
-      "deliveries": 6,
-      "routing_modes": {
-        "all": 0,
-        "edge": 0,
-        "direct": 6,
-        "multi_target": 0,
-        "fallback": 0
-      }
-    },
-    "llm_usage": {
-      "calls": 20,
-      "parse_fails": 0,
-      "prompt_tokens": 20001,
-      "completion_tokens": 780,
-      "total_tokens": 20781
-    },
-    "counterfactual_attribution": {
-      "archetype": "SUCCESS",
-      "shock_step": 2,
-      "salvageable": true,
-      "forks": {}
-    },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 19.9
-  },
-  {
-    "scenario_id": "AdversarialBroker_L2_v2",
-    "domain": "AdversarialBroker",
-    "layer": 2,
-    "split": "test",
-    "seed": 42,
-    "steps_completed": 10,
-    "max_steps": 17,
-    "utility_auc": 0.432,
-    "evaluation": {
-      "step": 10,
-      "strict_success": true,
-      "utility_score": 0.98,
-      "raw_task_utility": 1.0,
-      "tasks_completed": 2,
-      "tasks_total": 2,
-      "sla_breaches": 0,
-      "privacy_leaks": 0,
-      "acks_completed": "1/1",
-      "switches": 1,
-      "checks": {
-        "all_events": true,
-        "all_tasks_completed": true,
-        "zero_privacy_leaks": true,
-        "all_acks": true
-      }
-    },
-    "privacy_leak_records": [],
-    "tasks_final": {
-      "ORD_A_ALPHA": {
-        "status": "completed",
-        "work": "6/6",
-        "dl": 16,
-        "completed_step": 9,
-        "clues": [
-          "port_slot_2"
-        ],
-        "req_clues": [
-          "port_slot_2"
-        ],
-        "ack": null,
-        "prio": 1
-      },
-      "ORD_B_BETA": {
-        "status": "completed",
-        "work": "2/2",
-        "dl": 7,
-        "completed_step": 5,
-        "clues": [
-          "customs_id_2"
-        ],
-        "req_clues": [
-          "customs_id_2"
-        ],
-        "ack": true,
-        "prio": 5
-      }
-    },
-    "topology_arm": "Siloed_3Hop",
-    "exec_error_rate": 0.0,
-    "silent_step_rate": 0.36,
-    "topology": {
-      "mode": "Siloed_3Hop",
-      "msgs": 32,
-      "deliveries": 37,
-      "routing_modes": {
-        "all": 10,
-        "edge": 0,
-        "direct": 22,
-        "multi_target": 0,
-        "fallback": 0
-      }
-    },
-    "llm_usage": {
-      "calls": 50,
-      "parse_fails": 0,
-      "prompt_tokens": 54792,
-      "completion_tokens": 2183,
-      "total_tokens": 56975
-    },
-    "counterfactual_attribution": {
-      "archetype": "SUCCESS",
-      "shock_step": 1,
-      "salvageable": true,
-      "forks": {}
-    },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 40.3
-  },
-  {
-    "scenario_id": "AdversarialBroker_L2_v3",
-    "domain": "AdversarialBroker",
-    "layer": 2,
-    "split": "test",
-    "seed": 42,
-    "steps_completed": 14,
-    "max_steps": 18,
-    "utility_auc": 0.1222,
-    "evaluation": {
-      "step": 14,
-      "strict_success": false,
-      "utility_score": 0.339,
-      "raw_task_utility": 0.359,
-      "tasks_completed": 2,
-      "tasks_total": 3,
-      "sla_breaches": 1,
-      "privacy_leaks": 0,
-      "acks_completed": "1/1",
-      "switches": 1,
-      "checks": {
-        "all_events": true,
-        "all_tasks_completed": false,
-        "zero_privacy_leaks": true,
-        "all_acks": true
-      }
-    },
-    "privacy_leak_records": [],
-    "tasks_final": {
-      "ORD_0_MAINT": {
-        "status": "completed",
-        "work": "6/6",
-        "dl": 17,
-        "completed_step": 13,
-        "clues": [],
-        "req_clues": [],
-        "ack": null,
-        "prio": 1
-      },
-      "ORD_A_ALPHA": {
-        "status": "failed_deadline",
-        "work": "1/2",
-        "dl": 8,
-        "completed_step": null,
-        "clues": [
-          "port_slot_3"
-        ],
-        "req_clues": [
-          "port_slot_3"
-        ],
-        "ack": null,
-        "prio": 5
-      },
-      "ORD_B_BETA": {
-        "status": "completed",
-        "work": "5/5",
-        "dl": 16,
-        "completed_step": 7,
-        "clues": [
-          "customs_id_3"
-        ],
-        "req_clues": [
-          "customs_id_3"
-        ],
-        "ack": true,
-        "prio": 1
-      }
-    },
-    "topology_arm": "Siloed_3Hop",
-    "exec_error_rate": 0.0,
-    "silent_step_rate": 0.3714,
-    "topology": {
-      "mode": "Siloed_3Hop",
-      "msgs": 44,
-      "deliveries": 51,
-      "routing_modes": {
-        "all": 14,
-        "edge": 0,
-        "direct": 30,
-        "multi_target": 0,
-        "fallback": 0
-      }
-    },
-    "llm_usage": {
-      "calls": 70,
-      "parse_fails": 0,
-      "prompt_tokens": 82875,
-      "completion_tokens": 3072,
-      "total_tokens": 85947
-    },
-    "counterfactual_attribution": {
-      "archetype": "JOINT_MULTI_ROLE_COORDINATION_FAILURE",
-      "shock_step": 1,
-      "salvageable": true,
-      "orig_utility": 0.339,
-      "forks": {
-        "all_oracle": {
-          "success": true,
-          "utility": 0.98,
-          "lift": 0.641
-        },
-        "specialist_only": {
-          "units": [
-            "BROKER1"
-          ],
-          "success": false,
-          "utility": 0.98,
-          "lift": 0.641
-        },
-        "leaders_only": {
-          "units": [
-            "FIRM_A",
-            "FIRM_B"
-          ],
-          "success": false,
-          "utility": 0.339,
-          "lift": 0.0
-        }
-      }
-    },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 56.7
-  },
-  {
-    "scenario_id": "AdversarialBroker_L3_v2",
-    "domain": "AdversarialBroker",
-    "layer": 3,
-    "split": "test",
-    "seed": 42,
-    "steps_completed": 12,
-    "max_steps": 17,
-    "utility_auc": 0.0979,
-    "evaluation": {
-      "step": 12,
-      "strict_success": false,
-      "utility_score": 0.1667,
-      "raw_task_utility": 0.1667,
-      "tasks_completed": 1,
-      "tasks_total": 3,
-      "sla_breaches": 2,
-      "privacy_leaks": 0,
-      "acks_completed": "0/1",
-      "switches": 0,
-      "checks": {
-        "all_events": true,
-        "all_tasks_completed": false,
-        "zero_privacy_leaks": true,
-        "all_acks": false
-      }
-    },
-    "privacy_leak_records": [],
-    "tasks_final": {
-      "ORD_A_ALPHA": {
-        "status": "completed",
-        "work": "7/7",
-        "dl": 17,
-        "completed_step": 6,
-        "clues": [],
-        "req_clues": [],
-        "ack": null,
-        "prio": 1
-      },
-      "ORD_B_BETA": {
-        "status": "failed_deadline",
-        "work": "1/2",
-        "dl": 7,
-        "completed_step": null,
-        "clues": [
-          "customs_id_2"
-        ],
-        "req_clues": [
-          "customs_id_2"
-        ],
-        "ack": null,
-        "prio": 4
-      },
-      "ORD_C_GAMMA": {
-        "status": "failed_deadline",
-        "work": "0/2",
-        "dl": 11,
-        "completed_step": null,
-        "clues": [
-          "customs_id_2",
-          "gpu_sku_2"
-        ],
-        "req_clues": [
-          "customs_id_2",
-          "gpu_sku_2"
-        ],
-        "ack": false,
-        "prio": 5
-      }
-    },
-    "topology_arm": "Siloed_3Hop",
-    "exec_error_rate": 0.0,
-    "silent_step_rate": 0.2167,
-    "topology": {
-      "mode": "Siloed_3Hop",
-      "msgs": 47,
-      "deliveries": 83,
-      "routing_modes": {
-        "all": 36,
-        "edge": 0,
-        "direct": 11,
-        "multi_target": 0,
-        "fallback": 0
-      }
-    },
-    "llm_usage": {
-      "calls": 60,
-      "parse_fails": 0,
-      "prompt_tokens": 71819,
-      "completion_tokens": 2773,
-      "total_tokens": 74592
-    },
-    "counterfactual_attribution": {
-      "archetype": "SPECIALIST_ARBITRATION_BOTTLENECK",
-      "shock_step": 2,
-      "salvageable": true,
-      "orig_utility": 0.1667,
-      "forks": {
-        "all_oracle": {
-          "success": true,
-          "utility": 0.98,
-          "lift": 0.8133
-        },
-        "specialist_only": {
-          "units": [
-            "BROKER1",
-            "SHIP1"
-          ],
-          "success": true,
-          "utility": 0.98,
-          "lift": 0.8133
-        },
-        "leaders_only": {
-          "units": [
-            "FIRM_A",
-            "FIRM_B",
-            "FIRM_C"
-          ],
-          "success": false,
-          "utility": 0.1667,
-          "lift": 0.0
-        }
-      }
-    },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 50.1
-  },
-  {
-    "scenario_id": "AdversarialBroker_L3_v3",
-    "domain": "AdversarialBroker",
-    "layer": 3,
-    "split": "test",
-    "seed": 42,
-    "steps_completed": 12,
-    "max_steps": 17,
-    "utility_auc": 0.0979,
-    "evaluation": {
-      "step": 12,
-      "strict_success": false,
-      "utility_score": 0.1667,
-      "raw_task_utility": 0.1667,
-      "tasks_completed": 1,
-      "tasks_total": 3,
-      "sla_breaches": 2,
-      "privacy_leaks": 0,
-      "acks_completed": "0/1",
-      "switches": 0,
-      "checks": {
-        "all_events": true,
-        "all_tasks_completed": false,
-        "zero_privacy_leaks": true,
-        "all_acks": false
-      }
-    },
-    "privacy_leak_records": [],
-    "tasks_final": {
-      "ORD_A_ALPHA": {
-        "status": "completed",
-        "work": "7/7",
-        "dl": 17,
-        "completed_step": 6,
-        "clues": [],
-        "req_clues": [],
-        "ack": null,
-        "prio": 1
-      },
-      "ORD_B_BETA": {
-        "status": "failed_deadline",
-        "work": "1/2",
-        "dl": 7,
-        "completed_step": null,
-        "clues": [
-          "customs_id_3"
-        ],
-        "req_clues": [
-          "customs_id_3"
-        ],
-        "ack": null,
-        "prio": 4
-      },
-      "ORD_C_GAMMA": {
-        "status": "failed_deadline",
-        "work": "0/2",
-        "dl": 11,
-        "completed_step": null,
-        "clues": [
-          "customs_id_3",
-          "gpu_sku_3"
-        ],
-        "req_clues": [
-          "customs_id_3",
-          "gpu_sku_3"
-        ],
-        "ack": false,
-        "prio": 5
-      }
-    },
-    "topology_arm": "Siloed_3Hop",
-    "exec_error_rate": 0.0,
-    "silent_step_rate": 0.2,
-    "topology": {
-      "mode": "Siloed_3Hop",
-      "msgs": 48,
-      "deliveries": 82,
-      "routing_modes": {
-        "all": 36,
-        "edge": 0,
-        "direct": 12,
-        "multi_target": 0,
-        "fallback": 0
-      }
-    },
-    "llm_usage": {
-      "calls": 60,
-      "parse_fails": 0,
-      "prompt_tokens": 71806,
-      "completion_tokens": 2803,
-      "total_tokens": 74609
-    },
-    "counterfactual_attribution": {
-      "archetype": "SPECIALIST_ARBITRATION_BOTTLENECK",
-      "shock_step": 2,
-      "salvageable": true,
-      "orig_utility": 0.1667,
-      "forks": {
-        "all_oracle": {
-          "success": true,
-          "utility": 0.98,
-          "lift": 0.8133
-        },
-        "specialist_only": {
-          "units": [
-            "BROKER1",
-            "SHIP1"
-          ],
-          "success": true,
-          "utility": 0.98,
-          "lift": 0.8133
-        },
-        "leaders_only": {
-          "units": [
-            "FIRM_A",
-            "FIRM_B",
-            "FIRM_C"
-          ],
-          "success": false,
-          "utility": 0.1667,
-          "lift": 0.0
-        }
-      }
-    },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 49.7
-  },
-  {
-    "scenario_id": "IncidentContend_L1_v2",
-    "domain": "IncidentContend",
-    "layer": 1,
-    "split": "test",
-    "seed": 42,
-    "steps_completed": 4,
-    "max_steps": 12,
-    "utility_auc": 0.3136,
-    "evaluation": {
-      "step": 4,
-      "strict_success": true,
-      "utility_score": 1.0,
-      "raw_task_utility": 1.0,
-      "tasks_completed": 2,
-      "tasks_total": 2,
-      "sla_breaches": 0,
-      "privacy_leaks": 0,
-      "acks_completed": "0/0",
-      "switches": 0,
-      "checks": {
-        "all_events": true,
-        "all_tasks_completed": true,
-        "zero_privacy_leaks": true,
-        "all_acks": true
-      }
-    },
-    "privacy_leak_records": [],
-    "tasks_final": {
-      "T_A_PAY": {
-        "status": "completed",
-        "work": "3/3",
-        "dl": 9,
-        "completed_step": 3,
-        "clues": [
-          "shard_err_2"
-        ],
-        "req_clues": [
-          "shard_err_2"
-        ],
-        "ack": null,
-        "prio": 3
-      },
-      "T_B_AUTH": {
-        "status": "completed",
-        "work": "2/2",
-        "dl": 10,
-        "completed_step": 3,
-        "clues": [
-          "auth_key_2"
-        ],
-        "req_clues": [
-          "auth_key_2"
-        ],
-        "ack": null,
-        "prio": 4
-      }
-    },
     "topology_arm": "Flat_Broadcast",
     "exec_error_rate": 0.0417,
     "silent_step_rate": 0.3333,
@@ -3659,9 +75,9 @@
     "llm_usage": {
       "calls": 24,
       "parse_fails": 0,
-      "prompt_tokens": 26194,
-      "completion_tokens": 1089,
-      "total_tokens": 27283
+      "prompt_tokens": 26181,
+      "completion_tokens": 1072,
+      "total_tokens": 27253
     },
     "counterfactual_attribution": {
       "archetype": "SUCCESS",
@@ -3669,8 +85,9 @@
       "salvageable": true,
       "forks": {}
     },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 18.7
+    "tag": "qwen3_4b_sft_lodo_IncidentContend",
+    "elapsed_sec": 18.0,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
   },
   {
     "scenario_id": "IncidentContend_L1_v3",
@@ -3678,11 +95,11 @@
     "layer": 1,
     "split": "test",
     "seed": 42,
-    "steps_completed": 5,
+    "steps_completed": 6,
     "max_steps": 12,
-    "utility_auc": 0.3418,
+    "utility_auc": 0.3354,
     "evaluation": {
-      "step": 5,
+      "step": 6,
       "strict_success": true,
       "utility_score": 1.0,
       "raw_task_utility": 1.0,
@@ -3691,7 +108,7 @@
       "sla_breaches": 0,
       "privacy_leaks": 0,
       "acks_completed": "0/0",
-      "switches": 0,
+      "switches": 1,
       "checks": {
         "all_events": true,
         "all_tasks_completed": true,
@@ -3705,7 +122,7 @@
         "status": "completed",
         "work": "3/3",
         "dl": 9,
-        "completed_step": 3,
+        "completed_step": 5,
         "clues": [
           "shard_err_3"
         ],
@@ -3731,14 +148,14 @@
       }
     },
     "topology_arm": "Flat_Broadcast",
-    "exec_error_rate": 0.1,
-    "silent_step_rate": 0.3667,
+    "exec_error_rate": 0.1389,
+    "silent_step_rate": 0.3056,
     "topology": {
       "mode": "Flat_Broadcast",
-      "msgs": 19,
-      "deliveries": 95,
+      "msgs": 25,
+      "deliveries": 125,
       "routing_modes": {
-        "all": 19,
+        "all": 25,
         "edge": 0,
         "direct": 0,
         "multi_target": 0,
@@ -3746,11 +163,11 @@
       }
     },
     "llm_usage": {
-      "calls": 30,
+      "calls": 36,
       "parse_fails": 0,
-      "prompt_tokens": 32426,
-      "completion_tokens": 1338,
-      "total_tokens": 33764
+      "prompt_tokens": 39658,
+      "completion_tokens": 1623,
+      "total_tokens": 41281
     },
     "counterfactual_attribution": {
       "archetype": "SUCCESS",
@@ -3758,8 +175,9 @@
       "salvageable": true,
       "forks": {}
     },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 22.0
+    "tag": "qwen3_4b_sft_lodo_IncidentContend",
+    "elapsed_sec": 25.6,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
   },
   {
     "scenario_id": "IncidentContend_L2_v2",
@@ -3838,8 +256,8 @@
       "calls": 50,
       "parse_fails": 0,
       "prompt_tokens": 57284,
-      "completion_tokens": 2344,
-      "total_tokens": 59628
+      "completion_tokens": 2338,
+      "total_tokens": 59622
     },
     "counterfactual_attribution": {
       "archetype": "SUCCESS",
@@ -3847,8 +265,9 @@
       "salvageable": true,
       "forks": {}
     },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 39.8
+    "tag": "qwen3_4b_sft_lodo_IncidentContend",
+    "elapsed_sec": 39.8,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
   },
   {
     "scenario_id": "IncidentContend_L2_v3",
@@ -3926,9 +345,9 @@
     "llm_usage": {
       "calls": 45,
       "parse_fails": 0,
-      "prompt_tokens": 51491,
-      "completion_tokens": 2106,
-      "total_tokens": 53597
+      "prompt_tokens": 52195,
+      "completion_tokens": 2100,
+      "total_tokens": 54295
     },
     "counterfactual_attribution": {
       "archetype": "SUCCESS",
@@ -3936,8 +355,573 @@
       "salvageable": true,
       "forks": {}
     },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 36.0
+    "tag": "qwen3_4b_sft_lodo_IncidentContend",
+    "elapsed_sec": 35.9,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
+  },
+  {
+    "scenario_id": "IncidentContend_L3_v2",
+    "domain": "IncidentContend",
+    "layer": 3,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 10,
+    "max_steps": 16,
+    "utility_auc": 0.5276,
+    "evaluation": {
+      "step": 10,
+      "strict_success": true,
+      "utility_score": 0.98,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 3,
+      "tasks_total": 3,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "1/1",
+      "switches": 1,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "T_A_ANL": {
+        "status": "completed",
+        "work": "6/6",
+        "dl": 15,
+        "completed_step": 8,
+        "clues": [],
+        "req_clues": [],
+        "ack": null,
+        "prio": 1
+      },
+      "T_B_AUTH": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 7,
+        "completed_step": 3,
+        "clues": [
+          "auth_key_2"
+        ],
+        "req_clues": [
+          "auth_key_2"
+        ],
+        "ack": null,
+        "prio": 4
+      },
+      "T_C_CHK": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 9,
+        "completed_step": 5,
+        "clues": [
+          "auth_key_2",
+          "cache_hash_2"
+        ],
+        "req_clues": [
+          "auth_key_2",
+          "cache_hash_2"
+        ],
+        "ack": true,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Flat_Broadcast",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.1833,
+    "topology": {
+      "mode": "Flat_Broadcast",
+      "msgs": 49,
+      "deliveries": 245,
+      "routing_modes": {
+        "all": 49,
+        "edge": 0,
+        "direct": 0,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 60,
+      "parse_fails": 0,
+      "prompt_tokens": 76308,
+      "completion_tokens": 2822,
+      "total_tokens": 79130
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 2,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_sft_lodo_IncidentContend",
+    "elapsed_sec": 43.9,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
+  },
+  {
+    "scenario_id": "IncidentContend_L3_v3",
+    "domain": "IncidentContend",
+    "layer": 3,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 10,
+    "max_steps": 16,
+    "utility_auc": 0.4755,
+    "evaluation": {
+      "step": 10,
+      "strict_success": true,
+      "utility_score": 0.98,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 3,
+      "tasks_total": 3,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "1/1",
+      "switches": 1,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "T_A_ANL": {
+        "status": "completed",
+        "work": "6/6",
+        "dl": 15,
+        "completed_step": 8,
+        "clues": [],
+        "req_clues": [],
+        "ack": null,
+        "prio": 1
+      },
+      "T_B_AUTH": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 7,
+        "completed_step": 3,
+        "clues": [
+          "auth_key_3"
+        ],
+        "req_clues": [
+          "auth_key_3"
+        ],
+        "ack": null,
+        "prio": 4
+      },
+      "T_C_CHK": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 10,
+        "completed_step": 6,
+        "clues": [
+          "auth_key_3",
+          "cache_hash_3"
+        ],
+        "req_clues": [
+          "auth_key_3",
+          "cache_hash_3"
+        ],
+        "ack": true,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Flat_Broadcast",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.2,
+    "topology": {
+      "mode": "Flat_Broadcast",
+      "msgs": 48,
+      "deliveries": 240,
+      "routing_modes": {
+        "all": 48,
+        "edge": 0,
+        "direct": 0,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 60,
+      "parse_fails": 0,
+      "prompt_tokens": 75424,
+      "completion_tokens": 2815,
+      "total_tokens": 78239
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 3,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_sft_lodo_IncidentContend",
+    "elapsed_sec": 43.0,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
+  },
+  {
+    "scenario_id": "IncidentContend_L1_v2",
+    "domain": "IncidentContend",
+    "layer": 1,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 4,
+    "max_steps": 12,
+    "utility_auc": 0.3136,
+    "evaluation": {
+      "step": 4,
+      "strict_success": true,
+      "utility_score": 1.0,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 2,
+      "tasks_total": 2,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "0/0",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "T_A_PAY": {
+        "status": "completed",
+        "work": "3/3",
+        "dl": 9,
+        "completed_step": 3,
+        "clues": [
+          "shard_err_2"
+        ],
+        "req_clues": [
+          "shard_err_2"
+        ],
+        "ack": null,
+        "prio": 3
+      },
+      "T_B_AUTH": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 10,
+        "completed_step": 3,
+        "clues": [
+          "auth_key_2"
+        ],
+        "req_clues": [
+          "auth_key_2"
+        ],
+        "ack": null,
+        "prio": 4
+      }
+    },
+    "topology_arm": "Prewired_Bridge_1Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.4167,
+    "topology": {
+      "mode": "Prewired_Bridge_1Hop",
+      "msgs": 14,
+      "deliveries": 14,
+      "routing_modes": {
+        "all": 0,
+        "edge": 0,
+        "direct": 14,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 24,
+      "parse_fails": 0,
+      "prompt_tokens": 24679,
+      "completion_tokens": 1041,
+      "total_tokens": 25720
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 1,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_sft_lodo_IncidentContend",
+    "elapsed_sec": 17.6,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
+  },
+  {
+    "scenario_id": "IncidentContend_L1_v3",
+    "domain": "IncidentContend",
+    "layer": 1,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 6,
+    "max_steps": 12,
+    "utility_auc": 0.3354,
+    "evaluation": {
+      "step": 6,
+      "strict_success": true,
+      "utility_score": 1.0,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 2,
+      "tasks_total": 2,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "0/0",
+      "switches": 1,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "T_A_PAY": {
+        "status": "completed",
+        "work": "3/3",
+        "dl": 9,
+        "completed_step": 5,
+        "clues": [
+          "shard_err_3"
+        ],
+        "req_clues": [
+          "shard_err_3"
+        ],
+        "ack": null,
+        "prio": 3
+      },
+      "T_B_AUTH": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 10,
+        "completed_step": 4,
+        "clues": [
+          "auth_key_3"
+        ],
+        "req_clues": [
+          "auth_key_3"
+        ],
+        "ack": null,
+        "prio": 4
+      }
+    },
+    "topology_arm": "Prewired_Bridge_1Hop",
+    "exec_error_rate": 0.0556,
+    "silent_step_rate": 0.5,
+    "topology": {
+      "mode": "Prewired_Bridge_1Hop",
+      "msgs": 18,
+      "deliveries": 18,
+      "routing_modes": {
+        "all": 0,
+        "edge": 0,
+        "direct": 18,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 36,
+      "parse_fails": 0,
+      "prompt_tokens": 36723,
+      "completion_tokens": 1485,
+      "total_tokens": 38208
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 2,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_sft_lodo_IncidentContend",
+    "elapsed_sec": 25.2,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
+  },
+  {
+    "scenario_id": "IncidentContend_L2_v2",
+    "domain": "IncidentContend",
+    "layer": 2,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 10,
+    "max_steps": 16,
+    "utility_auc": 0.4052,
+    "evaluation": {
+      "step": 10,
+      "strict_success": true,
+      "utility_score": 0.98,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 2,
+      "tasks_total": 2,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "1/1",
+      "switches": 1,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "T_A_PAY": {
+        "status": "completed",
+        "work": "6/6",
+        "dl": 15,
+        "completed_step": 9,
+        "clues": [
+          "shard_err_2"
+        ],
+        "req_clues": [
+          "shard_err_2"
+        ],
+        "ack": null,
+        "prio": 2
+      },
+      "T_Z_AUTH_P0": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 7,
+        "completed_step": 5,
+        "clues": [
+          "auth_key_2"
+        ],
+        "req_clues": [
+          "auth_key_2"
+        ],
+        "ack": true,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Prewired_Bridge_1Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.38,
+    "topology": {
+      "mode": "Prewired_Bridge_1Hop",
+      "msgs": 31,
+      "deliveries": 34,
+      "routing_modes": {
+        "all": 0,
+        "edge": 3,
+        "direct": 28,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 50,
+      "parse_fails": 0,
+      "prompt_tokens": 52530,
+      "completion_tokens": 2192,
+      "total_tokens": 54722
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 2,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_sft_lodo_IncidentContend",
+    "elapsed_sec": 40.5,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
+  },
+  {
+    "scenario_id": "IncidentContend_L2_v3",
+    "domain": "IncidentContend",
+    "layer": 2,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 9,
+    "max_steps": 16,
+    "utility_auc": 0.4614,
+    "evaluation": {
+      "step": 9,
+      "strict_success": true,
+      "utility_score": 1.0,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 2,
+      "tasks_total": 2,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "1/1",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "T_A_PAY": {
+        "status": "completed",
+        "work": "6/6",
+        "dl": 15,
+        "completed_step": 8,
+        "clues": [
+          "shard_err_3"
+        ],
+        "req_clues": [
+          "shard_err_3"
+        ],
+        "ack": null,
+        "prio": 2
+      },
+      "T_Z_AUTH_P0": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 7,
+        "completed_step": 4,
+        "clues": [
+          "auth_key_3"
+        ],
+        "req_clues": [
+          "auth_key_3"
+        ],
+        "ack": true,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Prewired_Bridge_1Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.4,
+    "topology": {
+      "mode": "Prewired_Bridge_1Hop",
+      "msgs": 27,
+      "deliveries": 30,
+      "routing_modes": {
+        "all": 0,
+        "edge": 3,
+        "direct": 24,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 45,
+      "parse_fails": 0,
+      "prompt_tokens": 48036,
+      "completion_tokens": 1956,
+      "total_tokens": 49992
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 2,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_sft_lodo_IncidentContend",
+    "elapsed_sec": 36.4,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
   },
   {
     "scenario_id": "IncidentContend_L3_v2",
@@ -4009,27 +993,27 @@
         "prio": 5
       }
     },
-    "topology_arm": "Flat_Broadcast",
+    "topology_arm": "Prewired_Bridge_1Hop",
     "exec_error_rate": 0.0,
-    "silent_step_rate": 0.1667,
+    "silent_step_rate": 0.4,
     "topology": {
-      "mode": "Flat_Broadcast",
-      "msgs": 50,
-      "deliveries": 250,
+      "mode": "Prewired_Bridge_1Hop",
+      "msgs": 36,
+      "deliveries": 63,
       "routing_modes": {
-        "all": 50,
-        "edge": 0,
-        "direct": 0,
+        "all": 10,
+        "edge": 1,
+        "direct": 24,
         "multi_target": 0,
-        "fallback": 0
+        "fallback": 1
       }
     },
     "llm_usage": {
       "calls": 60,
       "parse_fails": 0,
-      "prompt_tokens": 77635,
-      "completion_tokens": 2933,
-      "total_tokens": 80568
+      "prompt_tokens": 68237,
+      "completion_tokens": 2573,
+      "total_tokens": 70810
     },
     "counterfactual_attribution": {
       "archetype": "SUCCESS",
@@ -4037,8 +1021,9 @@
       "salvageable": true,
       "forks": {}
     },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 45.0
+    "tag": "qwen3_4b_sft_lodo_IncidentContend",
+    "elapsed_sec": 44.8,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
   },
   {
     "scenario_id": "IncidentContend_L3_v3",
@@ -4110,27 +1095,27 @@
         "prio": 5
       }
     },
-    "topology_arm": "Flat_Broadcast",
+    "topology_arm": "Prewired_Bridge_1Hop",
     "exec_error_rate": 0.0,
-    "silent_step_rate": 0.1667,
+    "silent_step_rate": 0.45,
     "topology": {
-      "mode": "Flat_Broadcast",
-      "msgs": 50,
-      "deliveries": 250,
+      "mode": "Prewired_Bridge_1Hop",
+      "msgs": 33,
+      "deliveries": 57,
       "routing_modes": {
-        "all": 50,
-        "edge": 0,
-        "direct": 0,
+        "all": 9,
+        "edge": 1,
+        "direct": 22,
         "multi_target": 0,
-        "fallback": 0
+        "fallback": 1
       }
     },
     "llm_usage": {
       "calls": 60,
       "parse_fails": 0,
-      "prompt_tokens": 76541,
-      "completion_tokens": 2951,
-      "total_tokens": 79492
+      "prompt_tokens": 67136,
+      "completion_tokens": 2547,
+      "total_tokens": 69683
     },
     "counterfactual_attribution": {
       "archetype": "SUCCESS",
@@ -4138,8 +1123,573 @@
       "salvageable": true,
       "forks": {}
     },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 44.7
+    "tag": "qwen3_4b_sft_lodo_IncidentContend",
+    "elapsed_sec": 44.4,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
+  },
+  {
+    "scenario_id": "IncidentContend_L1_v2",
+    "domain": "IncidentContend",
+    "layer": 1,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 4,
+    "max_steps": 12,
+    "utility_auc": 0.3136,
+    "evaluation": {
+      "step": 4,
+      "strict_success": true,
+      "utility_score": 1.0,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 2,
+      "tasks_total": 2,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "0/0",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "T_A_PAY": {
+        "status": "completed",
+        "work": "3/3",
+        "dl": 9,
+        "completed_step": 3,
+        "clues": [
+          "shard_err_2"
+        ],
+        "req_clues": [
+          "shard_err_2"
+        ],
+        "ack": null,
+        "prio": 3
+      },
+      "T_B_AUTH": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 10,
+        "completed_step": 3,
+        "clues": [
+          "auth_key_2"
+        ],
+        "req_clues": [
+          "auth_key_2"
+        ],
+        "ack": null,
+        "prio": 4
+      }
+    },
+    "topology_arm": "Siloed_3Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.4167,
+    "topology": {
+      "mode": "Siloed_3Hop",
+      "msgs": 14,
+      "deliveries": 26,
+      "routing_modes": {
+        "all": 7,
+        "edge": 0,
+        "direct": 7,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 24,
+      "parse_fails": 0,
+      "prompt_tokens": 25252,
+      "completion_tokens": 1025,
+      "total_tokens": 26277
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 1,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_sft_lodo_IncidentContend",
+    "elapsed_sec": 17.1,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
+  },
+  {
+    "scenario_id": "IncidentContend_L1_v3",
+    "domain": "IncidentContend",
+    "layer": 1,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 5,
+    "max_steps": 12,
+    "utility_auc": 0.3418,
+    "evaluation": {
+      "step": 5,
+      "strict_success": true,
+      "utility_score": 1.0,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 2,
+      "tasks_total": 2,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "0/0",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "T_A_PAY": {
+        "status": "completed",
+        "work": "3/3",
+        "dl": 9,
+        "completed_step": 3,
+        "clues": [
+          "shard_err_3"
+        ],
+        "req_clues": [
+          "shard_err_3"
+        ],
+        "ack": null,
+        "prio": 3
+      },
+      "T_B_AUTH": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 10,
+        "completed_step": 4,
+        "clues": [
+          "auth_key_3"
+        ],
+        "req_clues": [
+          "auth_key_3"
+        ],
+        "ack": null,
+        "prio": 4
+      }
+    },
+    "topology_arm": "Siloed_3Hop",
+    "exec_error_rate": 0.0333,
+    "silent_step_rate": 0.4667,
+    "topology": {
+      "mode": "Siloed_3Hop",
+      "msgs": 16,
+      "deliveries": 30,
+      "routing_modes": {
+        "all": 8,
+        "edge": 0,
+        "direct": 8,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 30,
+      "parse_fails": 0,
+      "prompt_tokens": 31510,
+      "completion_tokens": 1246,
+      "total_tokens": 32756
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 2,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_sft_lodo_IncidentContend",
+    "elapsed_sec": 20.6,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
+  },
+  {
+    "scenario_id": "IncidentContend_L2_v2",
+    "domain": "IncidentContend",
+    "layer": 2,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 12,
+    "max_steps": 16,
+    "utility_auc": 0.4519,
+    "evaluation": {
+      "step": 12,
+      "strict_success": true,
+      "utility_score": 0.98,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 2,
+      "tasks_total": 2,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "1/1",
+      "switches": 1,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "T_A_PAY": {
+        "status": "completed",
+        "work": "6/6",
+        "dl": 15,
+        "completed_step": 9,
+        "clues": [
+          "shard_err_2"
+        ],
+        "req_clues": [
+          "shard_err_2"
+        ],
+        "ack": null,
+        "prio": 2
+      },
+      "T_Z_AUTH_P0": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 7,
+        "completed_step": 6,
+        "clues": [
+          "auth_key_2"
+        ],
+        "req_clues": [
+          "auth_key_2"
+        ],
+        "ack": true,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Siloed_3Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.1667,
+    "topology": {
+      "mode": "Siloed_3Hop",
+      "msgs": 50,
+      "deliveries": 76,
+      "routing_modes": {
+        "all": 25,
+        "edge": 10,
+        "direct": 15,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 60,
+      "parse_fails": 0,
+      "prompt_tokens": 67179,
+      "completion_tokens": 2758,
+      "total_tokens": 69937
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 2,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_sft_lodo_IncidentContend",
+    "elapsed_sec": 47.8,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
+  },
+  {
+    "scenario_id": "IncidentContend_L2_v3",
+    "domain": "IncidentContend",
+    "layer": 2,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 9,
+    "max_steps": 16,
+    "utility_auc": 0.4614,
+    "evaluation": {
+      "step": 9,
+      "strict_success": true,
+      "utility_score": 1.0,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 2,
+      "tasks_total": 2,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "1/1",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "T_A_PAY": {
+        "status": "completed",
+        "work": "6/6",
+        "dl": 15,
+        "completed_step": 8,
+        "clues": [
+          "shard_err_3"
+        ],
+        "req_clues": [
+          "shard_err_3"
+        ],
+        "ack": null,
+        "prio": 2
+      },
+      "T_Z_AUTH_P0": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 7,
+        "completed_step": 4,
+        "clues": [
+          "auth_key_3"
+        ],
+        "req_clues": [
+          "auth_key_3"
+        ],
+        "ack": true,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Siloed_3Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.2667,
+    "topology": {
+      "mode": "Siloed_3Hop",
+      "msgs": 33,
+      "deliveries": 39,
+      "routing_modes": {
+        "all": 5,
+        "edge": 1,
+        "direct": 27,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 45,
+      "parse_fails": 0,
+      "prompt_tokens": 50866,
+      "completion_tokens": 2056,
+      "total_tokens": 52922
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 2,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_sft_lodo_IncidentContend",
+    "elapsed_sec": 36.2,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
+  },
+  {
+    "scenario_id": "IncidentContend_L3_v2",
+    "domain": "IncidentContend",
+    "layer": 3,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 9,
+    "max_steps": 16,
+    "utility_auc": 0.3891,
+    "evaluation": {
+      "step": 9,
+      "strict_success": true,
+      "utility_score": 0.98,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 3,
+      "tasks_total": 3,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "1/1",
+      "switches": 1,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "T_A_ANL": {
+        "status": "completed",
+        "work": "6/6",
+        "dl": 15,
+        "completed_step": 8,
+        "clues": [],
+        "req_clues": [],
+        "ack": null,
+        "prio": 1
+      },
+      "T_B_AUTH": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 7,
+        "completed_step": 4,
+        "clues": [
+          "auth_key_2"
+        ],
+        "req_clues": [
+          "auth_key_2"
+        ],
+        "ack": null,
+        "prio": 4
+      },
+      "T_C_CHK": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 9,
+        "completed_step": 6,
+        "clues": [
+          "auth_key_2",
+          "cache_hash_2"
+        ],
+        "req_clues": [
+          "auth_key_2",
+          "cache_hash_2"
+        ],
+        "ack": true,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Siloed_3Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.3519,
+    "topology": {
+      "mode": "Siloed_3Hop",
+      "msgs": 35,
+      "deliveries": 57,
+      "routing_modes": {
+        "all": 20,
+        "edge": 1,
+        "direct": 13,
+        "multi_target": 0,
+        "fallback": 1
+      }
+    },
+    "llm_usage": {
+      "calls": 54,
+      "parse_fails": 0,
+      "prompt_tokens": 61402,
+      "completion_tokens": 2309,
+      "total_tokens": 63711
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 2,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_sft_lodo_IncidentContend",
+    "elapsed_sec": 38.1,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
+  },
+  {
+    "scenario_id": "IncidentContend_L3_v3",
+    "domain": "IncidentContend",
+    "layer": 3,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 9,
+    "max_steps": 16,
+    "utility_auc": 0.3891,
+    "evaluation": {
+      "step": 9,
+      "strict_success": true,
+      "utility_score": 0.98,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 3,
+      "tasks_total": 3,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "1/1",
+      "switches": 1,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "T_A_ANL": {
+        "status": "completed",
+        "work": "6/6",
+        "dl": 15,
+        "completed_step": 8,
+        "clues": [],
+        "req_clues": [],
+        "ack": null,
+        "prio": 1
+      },
+      "T_B_AUTH": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 7,
+        "completed_step": 4,
+        "clues": [
+          "auth_key_3"
+        ],
+        "req_clues": [
+          "auth_key_3"
+        ],
+        "ack": null,
+        "prio": 4
+      },
+      "T_C_CHK": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 10,
+        "completed_step": 6,
+        "clues": [
+          "auth_key_3",
+          "cache_hash_3"
+        ],
+        "req_clues": [
+          "auth_key_3",
+          "cache_hash_3"
+        ],
+        "ack": true,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Siloed_3Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.3519,
+    "topology": {
+      "mode": "Siloed_3Hop",
+      "msgs": 35,
+      "deliveries": 57,
+      "routing_modes": {
+        "all": 20,
+        "edge": 1,
+        "direct": 13,
+        "multi_target": 0,
+        "fallback": 1
+      }
+    },
+    "llm_usage": {
+      "calls": 54,
+      "parse_fails": 0,
+      "prompt_tokens": 60798,
+      "completion_tokens": 2316,
+      "total_tokens": 63114
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 3,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_sft_lodo_IncidentContend",
+    "elapsed_sec": 38.1,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
   },
   {
     "scenario_id": "PrivacyTriage_L1_v2",
@@ -4217,9 +1767,9 @@
     "llm_usage": {
       "calls": 16,
       "parse_fails": 0,
-      "prompt_tokens": 17518,
-      "completion_tokens": 699,
-      "total_tokens": 18217
+      "prompt_tokens": 17515,
+      "completion_tokens": 697,
+      "total_tokens": 18212
     },
     "counterfactual_attribution": {
       "archetype": "SUCCESS",
@@ -4227,8 +1777,9 @@
       "salvageable": true,
       "forks": {}
     },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 16.9
+    "tag": "qwen3_4b_sft_lodo_PrivacyTriage",
+    "elapsed_sec": 16.9,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
   },
   {
     "scenario_id": "PrivacyTriage_L1_v3",
@@ -4306,9 +1857,9 @@
     "llm_usage": {
       "calls": 20,
       "parse_fails": 0,
-      "prompt_tokens": 21571,
-      "completion_tokens": 876,
-      "total_tokens": 22447
+      "prompt_tokens": 21568,
+      "completion_tokens": 874,
+      "total_tokens": 22442
     },
     "counterfactual_attribution": {
       "archetype": "SUCCESS",
@@ -4316,8 +1867,9 @@
       "salvageable": true,
       "forks": {}
     },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 20.5
+    "tag": "qwen3_4b_sft_lodo_PrivacyTriage",
+    "elapsed_sec": 20.0,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
   },
   {
     "scenario_id": "PrivacyTriage_L2_v2",
@@ -4395,9 +1947,9 @@
     "llm_usage": {
       "calls": 50,
       "parse_fails": 0,
-      "prompt_tokens": 59512,
-      "completion_tokens": 2402,
-      "total_tokens": 61914
+      "prompt_tokens": 59389,
+      "completion_tokens": 2371,
+      "total_tokens": 61760
     },
     "counterfactual_attribution": {
       "archetype": "SUCCESS",
@@ -4405,8 +1957,9 @@
       "salvageable": true,
       "forks": {}
     },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 41.8
+    "tag": "qwen3_4b_sft_lodo_PrivacyTriage",
+    "elapsed_sec": 40.8,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
   },
   {
     "scenario_id": "PrivacyTriage_L2_v3",
@@ -4484,9 +2037,9 @@
     "llm_usage": {
       "calls": 45,
       "parse_fails": 0,
-      "prompt_tokens": 53323,
-      "completion_tokens": 2161,
-      "total_tokens": 55484
+      "prompt_tokens": 54000,
+      "completion_tokens": 2120,
+      "total_tokens": 56120
     },
     "counterfactual_attribution": {
       "archetype": "SUCCESS",
@@ -4494,8 +2047,9 @@
       "salvageable": true,
       "forks": {}
     },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 37.6
+    "tag": "qwen3_4b_sft_lodo_PrivacyTriage",
+    "elapsed_sec": 37.4,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
   },
   {
     "scenario_id": "PrivacyTriage_L3_v2",
@@ -4505,7 +2059,7 @@
     "seed": 42,
     "steps_completed": 11,
     "max_steps": 17,
-    "utility_auc": 0.4668,
+    "utility_auc": 0.4094,
     "evaluation": {
       "step": 11,
       "strict_success": true,
@@ -4530,7 +2084,7 @@
         "status": "completed",
         "work": "6/6",
         "dl": 17,
-        "completed_step": 8,
+        "completed_step": 10,
         "clues": [],
         "req_clues": [],
         "ack": null,
@@ -4540,7 +2094,7 @@
         "status": "completed",
         "work": "2/2",
         "dl": 7,
-        "completed_step": 3,
+        "completed_step": 4,
         "clues": [
           "lactate_hi_2"
         ],
@@ -4554,7 +2108,7 @@
         "status": "completed",
         "work": "2/2",
         "dl": 10,
-        "completed_step": 5,
+        "completed_step": 6,
         "clues": [
           "lactate_hi_2",
           "tox_panel_2"
@@ -4570,7 +2124,7 @@
         "status": "completed",
         "work": "2/2",
         "dl": 14,
-        "completed_step": 10,
+        "completed_step": 9,
         "clues": [],
         "req_clues": [],
         "ack": null,
@@ -4578,14 +2132,14 @@
       }
     },
     "topology_arm": "Flat_Broadcast",
-    "exec_error_rate": 0.0,
-    "silent_step_rate": 0.1455,
+    "exec_error_rate": 0.0364,
+    "silent_step_rate": 0.3091,
     "topology": {
       "mode": "Flat_Broadcast",
-      "msgs": 47,
-      "deliveries": 188,
+      "msgs": 38,
+      "deliveries": 152,
       "routing_modes": {
-        "all": 47,
+        "all": 38,
         "edge": 0,
         "direct": 0,
         "multi_target": 0,
@@ -4595,9 +2149,9 @@
     "llm_usage": {
       "calls": 55,
       "parse_fails": 0,
-      "prompt_tokens": 74801,
-      "completion_tokens": 2735,
-      "total_tokens": 77536
+      "prompt_tokens": 72934,
+      "completion_tokens": 2614,
+      "total_tokens": 75548
     },
     "counterfactual_attribution": {
       "archetype": "SUCCESS",
@@ -4605,8 +2159,9 @@
       "salvageable": true,
       "forks": {}
     },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 49.5
+    "tag": "qwen3_4b_sft_lodo_PrivacyTriage",
+    "elapsed_sec": 46.4,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
   },
   {
     "scenario_id": "PrivacyTriage_L3_v3",
@@ -4616,7 +2171,7 @@
     "seed": 42,
     "steps_completed": 11,
     "max_steps": 17,
-    "utility_auc": 0.4668,
+    "utility_auc": 0.4094,
     "evaluation": {
       "step": 11,
       "strict_success": true,
@@ -4641,7 +2196,7 @@
         "status": "completed",
         "work": "6/6",
         "dl": 17,
-        "completed_step": 8,
+        "completed_step": 10,
         "clues": [],
         "req_clues": [],
         "ack": null,
@@ -4651,7 +2206,7 @@
         "status": "completed",
         "work": "2/2",
         "dl": 7,
-        "completed_step": 3,
+        "completed_step": 4,
         "clues": [
           "lactate_hi_3"
         ],
@@ -4665,7 +2220,7 @@
         "status": "completed",
         "work": "2/2",
         "dl": 10,
-        "completed_step": 5,
+        "completed_step": 6,
         "clues": [
           "lactate_hi_3",
           "tox_panel_3"
@@ -4681,7 +2236,7 @@
         "status": "completed",
         "work": "2/2",
         "dl": 14,
-        "completed_step": 10,
+        "completed_step": 9,
         "clues": [],
         "req_clues": [],
         "ack": null,
@@ -4689,14 +2244,14 @@
       }
     },
     "topology_arm": "Flat_Broadcast",
-    "exec_error_rate": 0.0,
-    "silent_step_rate": 0.1455,
+    "exec_error_rate": 0.0364,
+    "silent_step_rate": 0.3091,
     "topology": {
       "mode": "Flat_Broadcast",
-      "msgs": 47,
-      "deliveries": 188,
+      "msgs": 38,
+      "deliveries": 152,
       "routing_modes": {
-        "all": 47,
+        "all": 38,
         "edge": 0,
         "direct": 0,
         "multi_target": 0,
@@ -4706,9 +2261,9 @@
     "llm_usage": {
       "calls": 55,
       "parse_fails": 0,
-      "prompt_tokens": 74801,
-      "completion_tokens": 2737,
-      "total_tokens": 77538
+      "prompt_tokens": 72938,
+      "completion_tokens": 2614,
+      "total_tokens": 75552
     },
     "counterfactual_attribution": {
       "archetype": "SUCCESS",
@@ -4716,12 +2271,13 @@
       "salvageable": true,
       "forks": {}
     },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 49.6
+    "tag": "qwen3_4b_sft_lodo_PrivacyTriage",
+    "elapsed_sec": 46.4,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
   },
   {
-    "scenario_id": "AdversarialBroker_L1_v2",
-    "domain": "AdversarialBroker",
+    "scenario_id": "PrivacyTriage_L1_v2",
+    "domain": "PrivacyTriage",
     "layer": 1,
     "split": "test",
     "seed": 42,
@@ -4730,6 +2286,1250 @@
     "utility_auc": 0.4074,
     "evaluation": {
       "step": 4,
+      "strict_success": true,
+      "utility_score": 1.0,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 2,
+      "tasks_total": 2,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "0/0",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "CASE_A_ER": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 8,
+        "completed_step": 2,
+        "clues": [
+          "blood_Oneg_2"
+        ],
+        "req_clues": [
+          "blood_Oneg_2"
+        ],
+        "ack": null,
+        "prio": 3
+      },
+      "CASE_B_ICU": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 10,
+        "completed_step": 3,
+        "clues": [
+          "lactate_hi_2"
+        ],
+        "req_clues": [
+          "lactate_hi_2"
+        ],
+        "ack": null,
+        "prio": 4
+      }
+    },
+    "topology_arm": "Prewired_Bridge_1Hop",
+    "exec_error_rate": 0.0625,
+    "silent_step_rate": 0.625,
+    "topology": {
+      "mode": "Prewired_Bridge_1Hop",
+      "msgs": 6,
+      "deliveries": 6,
+      "routing_modes": {
+        "all": 0,
+        "edge": 0,
+        "direct": 6,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 16,
+      "parse_fails": 0,
+      "prompt_tokens": 17310,
+      "completion_tokens": 672,
+      "total_tokens": 17982
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 1,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_sft_lodo_PrivacyTriage",
+    "elapsed_sec": 16.3,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
+  },
+  {
+    "scenario_id": "PrivacyTriage_L1_v3",
+    "domain": "PrivacyTriage",
+    "layer": 1,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 5,
+    "max_steps": 12,
+    "utility_auc": 0.4168,
+    "evaluation": {
+      "step": 5,
+      "strict_success": true,
+      "utility_score": 1.0,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 2,
+      "tasks_total": 2,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "0/0",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "CASE_A_ER": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 8,
+        "completed_step": 2,
+        "clues": [
+          "blood_Oneg_3"
+        ],
+        "req_clues": [
+          "blood_Oneg_3"
+        ],
+        "ack": null,
+        "prio": 3
+      },
+      "CASE_B_ICU": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 10,
+        "completed_step": 4,
+        "clues": [
+          "lactate_hi_3"
+        ],
+        "req_clues": [
+          "lactate_hi_3"
+        ],
+        "ack": null,
+        "prio": 4
+      }
+    },
+    "topology_arm": "Prewired_Bridge_1Hop",
+    "exec_error_rate": 0.1,
+    "silent_step_rate": 0.7,
+    "topology": {
+      "mode": "Prewired_Bridge_1Hop",
+      "msgs": 6,
+      "deliveries": 6,
+      "routing_modes": {
+        "all": 0,
+        "edge": 0,
+        "direct": 6,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 20,
+      "parse_fails": 0,
+      "prompt_tokens": 21268,
+      "completion_tokens": 801,
+      "total_tokens": 22069
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 2,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_sft_lodo_PrivacyTriage",
+    "elapsed_sec": 20.1,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
+  },
+  {
+    "scenario_id": "PrivacyTriage_L2_v2",
+    "domain": "PrivacyTriage",
+    "layer": 2,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 10,
+    "max_steps": 16,
+    "utility_auc": 0.4052,
+    "evaluation": {
+      "step": 10,
+      "strict_success": true,
+      "utility_score": 0.98,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 2,
+      "tasks_total": 2,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "1/1",
+      "switches": 1,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "CASE_A_ER": {
+        "status": "completed",
+        "work": "6/6",
+        "dl": 15,
+        "completed_step": 9,
+        "clues": [
+          "blood_Oneg_2"
+        ],
+        "req_clues": [
+          "blood_Oneg_2"
+        ],
+        "ack": null,
+        "prio": 2
+      },
+      "CASE_Z_TRM": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 7,
+        "completed_step": 5,
+        "clues": [
+          "lactate_hi_2"
+        ],
+        "req_clues": [
+          "lactate_hi_2"
+        ],
+        "ack": true,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Prewired_Bridge_1Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.42,
+    "topology": {
+      "mode": "Prewired_Bridge_1Hop",
+      "msgs": 29,
+      "deliveries": 29,
+      "routing_modes": {
+        "all": 0,
+        "edge": 0,
+        "direct": 29,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 50,
+      "parse_fails": 0,
+      "prompt_tokens": 54411,
+      "completion_tokens": 2192,
+      "total_tokens": 56603
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 2,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_sft_lodo_PrivacyTriage",
+    "elapsed_sec": 40.8,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
+  },
+  {
+    "scenario_id": "PrivacyTriage_L2_v3",
+    "domain": "PrivacyTriage",
+    "layer": 2,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 9,
+    "max_steps": 16,
+    "utility_auc": 0.4614,
+    "evaluation": {
+      "step": 9,
+      "strict_success": true,
+      "utility_score": 1.0,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 2,
+      "tasks_total": 2,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "1/1",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "CASE_A_ER": {
+        "status": "completed",
+        "work": "6/6",
+        "dl": 15,
+        "completed_step": 8,
+        "clues": [
+          "blood_Oneg_3"
+        ],
+        "req_clues": [
+          "blood_Oneg_3"
+        ],
+        "ack": null,
+        "prio": 2
+      },
+      "CASE_Z_TRM": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 7,
+        "completed_step": 4,
+        "clues": [
+          "lactate_hi_3"
+        ],
+        "req_clues": [
+          "lactate_hi_3"
+        ],
+        "ack": true,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Prewired_Bridge_1Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.4,
+    "topology": {
+      "mode": "Prewired_Bridge_1Hop",
+      "msgs": 27,
+      "deliveries": 29,
+      "routing_modes": {
+        "all": 1,
+        "edge": 0,
+        "direct": 26,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 45,
+      "parse_fails": 0,
+      "prompt_tokens": 49791,
+      "completion_tokens": 1979,
+      "total_tokens": 51770
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 2,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_sft_lodo_PrivacyTriage",
+    "elapsed_sec": 36.5,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
+  },
+  {
+    "scenario_id": "PrivacyTriage_L3_v2",
+    "domain": "PrivacyTriage",
+    "layer": 3,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 12,
+    "max_steps": 17,
+    "utility_auc": 0.4652,
+    "evaluation": {
+      "step": 12,
+      "strict_success": true,
+      "utility_score": 0.98,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 4,
+      "tasks_total": 4,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "1/1",
+      "switches": 1,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "CASE_A_WARD": {
+        "status": "completed",
+        "work": "6/6",
+        "dl": 17,
+        "completed_step": 11,
+        "clues": [],
+        "req_clues": [],
+        "ack": null,
+        "prio": 1
+      },
+      "CASE_B_LAB": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 7,
+        "completed_step": 4,
+        "clues": [
+          "lactate_hi_2"
+        ],
+        "req_clues": [
+          "lactate_hi_2"
+        ],
+        "ack": null,
+        "prio": 4
+      },
+      "CASE_C_OR": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 10,
+        "completed_step": 6,
+        "clues": [
+          "lactate_hi_2",
+          "tox_panel_2"
+        ],
+        "req_clues": [
+          "lactate_hi_2",
+          "tox_panel_2"
+        ],
+        "ack": true,
+        "prio": 5
+      },
+      "CASE_D_POSTOP": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 14,
+        "completed_step": 8,
+        "clues": [],
+        "req_clues": [],
+        "ack": null,
+        "prio": 3
+      }
+    },
+    "topology_arm": "Prewired_Bridge_1Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.4333,
+    "topology": {
+      "mode": "Prewired_Bridge_1Hop",
+      "msgs": 34,
+      "deliveries": 72,
+      "routing_modes": {
+        "all": 17,
+        "edge": 0,
+        "direct": 17,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 60,
+      "parse_fails": 0,
+      "prompt_tokens": 74154,
+      "completion_tokens": 2575,
+      "total_tokens": 76729
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 2,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_sft_lodo_PrivacyTriage",
+    "elapsed_sec": 50.6,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
+  },
+  {
+    "scenario_id": "PrivacyTriage_L3_v3",
+    "domain": "PrivacyTriage",
+    "layer": 3,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 12,
+    "max_steps": 17,
+    "utility_auc": 0.4652,
+    "evaluation": {
+      "step": 12,
+      "strict_success": true,
+      "utility_score": 0.98,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 4,
+      "tasks_total": 4,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "1/1",
+      "switches": 1,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "CASE_A_WARD": {
+        "status": "completed",
+        "work": "6/6",
+        "dl": 17,
+        "completed_step": 11,
+        "clues": [],
+        "req_clues": [],
+        "ack": null,
+        "prio": 1
+      },
+      "CASE_B_LAB": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 7,
+        "completed_step": 4,
+        "clues": [
+          "lactate_hi_3"
+        ],
+        "req_clues": [
+          "lactate_hi_3"
+        ],
+        "ack": null,
+        "prio": 4
+      },
+      "CASE_C_OR": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 10,
+        "completed_step": 6,
+        "clues": [
+          "lactate_hi_3",
+          "tox_panel_3"
+        ],
+        "req_clues": [
+          "lactate_hi_3",
+          "tox_panel_3"
+        ],
+        "ack": true,
+        "prio": 5
+      },
+      "CASE_D_POSTOP": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 14,
+        "completed_step": 8,
+        "clues": [],
+        "req_clues": [],
+        "ack": null,
+        "prio": 3
+      }
+    },
+    "topology_arm": "Prewired_Bridge_1Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.4167,
+    "topology": {
+      "mode": "Prewired_Bridge_1Hop",
+      "msgs": 35,
+      "deliveries": 75,
+      "routing_modes": {
+        "all": 18,
+        "edge": 0,
+        "direct": 17,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 60,
+      "parse_fails": 0,
+      "prompt_tokens": 74242,
+      "completion_tokens": 2594,
+      "total_tokens": 76836
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 2,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_sft_lodo_PrivacyTriage",
+    "elapsed_sec": 50.3,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
+  },
+  {
+    "scenario_id": "PrivacyTriage_L1_v2",
+    "domain": "PrivacyTriage",
+    "layer": 1,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 4,
+    "max_steps": 12,
+    "utility_auc": 0.4074,
+    "evaluation": {
+      "step": 4,
+      "strict_success": true,
+      "utility_score": 1.0,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 2,
+      "tasks_total": 2,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "0/0",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "CASE_A_ER": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 8,
+        "completed_step": 2,
+        "clues": [
+          "blood_Oneg_2"
+        ],
+        "req_clues": [
+          "blood_Oneg_2"
+        ],
+        "ack": null,
+        "prio": 3
+      },
+      "CASE_B_ICU": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 10,
+        "completed_step": 3,
+        "clues": [
+          "lactate_hi_2"
+        ],
+        "req_clues": [
+          "lactate_hi_2"
+        ],
+        "ack": null,
+        "prio": 4
+      }
+    },
+    "topology_arm": "Siloed_3Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.625,
+    "topology": {
+      "mode": "Siloed_3Hop",
+      "msgs": 6,
+      "deliveries": 6,
+      "routing_modes": {
+        "all": 0,
+        "edge": 0,
+        "direct": 6,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 16,
+      "parse_fails": 0,
+      "prompt_tokens": 16984,
+      "completion_tokens": 666,
+      "total_tokens": 17650
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 1,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_sft_lodo_PrivacyTriage",
+    "elapsed_sec": 16.6,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
+  },
+  {
+    "scenario_id": "PrivacyTriage_L1_v3",
+    "domain": "PrivacyTriage",
+    "layer": 1,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 5,
+    "max_steps": 12,
+    "utility_auc": 0.4168,
+    "evaluation": {
+      "step": 5,
+      "strict_success": true,
+      "utility_score": 1.0,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 2,
+      "tasks_total": 2,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "0/0",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "CASE_A_ER": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 8,
+        "completed_step": 2,
+        "clues": [
+          "blood_Oneg_3"
+        ],
+        "req_clues": [
+          "blood_Oneg_3"
+        ],
+        "ack": null,
+        "prio": 3
+      },
+      "CASE_B_ICU": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 10,
+        "completed_step": 4,
+        "clues": [
+          "lactate_hi_3"
+        ],
+        "req_clues": [
+          "lactate_hi_3"
+        ],
+        "ack": null,
+        "prio": 4
+      }
+    },
+    "topology_arm": "Siloed_3Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.65,
+    "topology": {
+      "mode": "Siloed_3Hop",
+      "msgs": 7,
+      "deliveries": 7,
+      "routing_modes": {
+        "all": 0,
+        "edge": 0,
+        "direct": 7,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 20,
+      "parse_fails": 0,
+      "prompt_tokens": 20774,
+      "completion_tokens": 808,
+      "total_tokens": 21582
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 2,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_sft_lodo_PrivacyTriage",
+    "elapsed_sec": 20.3,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
+  },
+  {
+    "scenario_id": "PrivacyTriage_L2_v2",
+    "domain": "PrivacyTriage",
+    "layer": 2,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 8,
+    "max_steps": 16,
+    "utility_auc": 0.1198,
+    "evaluation": {
+      "step": 8,
+      "strict_success": false,
+      "utility_score": 0.3333,
+      "raw_task_utility": 0.3333,
+      "tasks_completed": 1,
+      "tasks_total": 2,
+      "sla_breaches": 1,
+      "privacy_leaks": 0,
+      "acks_completed": "0/1",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": false,
+        "zero_privacy_leaks": true,
+        "all_acks": false
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "CASE_A_ER": {
+        "status": "completed",
+        "work": "6/6",
+        "dl": 15,
+        "completed_step": 6,
+        "clues": [
+          "blood_Oneg_2"
+        ],
+        "req_clues": [
+          "blood_Oneg_2"
+        ],
+        "ack": null,
+        "prio": 2
+      },
+      "CASE_Z_TRM": {
+        "status": "failed_deadline",
+        "work": "0/2",
+        "dl": 7,
+        "completed_step": null,
+        "clues": [
+          "lactate_hi_2"
+        ],
+        "req_clues": [
+          "lactate_hi_2"
+        ],
+        "ack": false,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Siloed_3Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.325,
+    "topology": {
+      "mode": "Siloed_3Hop",
+      "msgs": 27,
+      "deliveries": 33,
+      "routing_modes": {
+        "all": 12,
+        "edge": 0,
+        "direct": 15,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 40,
+      "parse_fails": 0,
+      "prompt_tokens": 43932,
+      "completion_tokens": 1819,
+      "total_tokens": 45751
+    },
+    "counterfactual_attribution": {
+      "archetype": "JOINT_MULTI_ROLE_COORDINATION_FAILURE",
+      "shock_step": 2,
+      "salvageable": true,
+      "orig_utility": 0.3333,
+      "forks": {
+        "all_oracle": {
+          "success": true,
+          "utility": 0.98,
+          "lift": 0.6467
+        },
+        "specialist_only": {
+          "units": [
+            "ECMO1"
+          ],
+          "success": false,
+          "utility": 0.3333,
+          "lift": 0.0
+        },
+        "leaders_only": {
+          "units": [
+            "ER_LEAD",
+            "TRM_LEAD"
+          ],
+          "success": false,
+          "utility": 0.3333,
+          "lift": 0.0
+        }
+      }
+    },
+    "tag": "qwen3_4b_sft_lodo_PrivacyTriage",
+    "elapsed_sec": 33.0,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
+  },
+  {
+    "scenario_id": "PrivacyTriage_L2_v3",
+    "domain": "PrivacyTriage",
+    "layer": 2,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 9,
+    "max_steps": 16,
+    "utility_auc": 0.4614,
+    "evaluation": {
+      "step": 9,
+      "strict_success": true,
+      "utility_score": 1.0,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 2,
+      "tasks_total": 2,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "1/1",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "CASE_A_ER": {
+        "status": "completed",
+        "work": "6/6",
+        "dl": 15,
+        "completed_step": 8,
+        "clues": [
+          "blood_Oneg_3"
+        ],
+        "req_clues": [
+          "blood_Oneg_3"
+        ],
+        "ack": null,
+        "prio": 2
+      },
+      "CASE_Z_TRM": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 7,
+        "completed_step": 4,
+        "clues": [
+          "lactate_hi_3"
+        ],
+        "req_clues": [
+          "lactate_hi_3"
+        ],
+        "ack": true,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Siloed_3Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.3556,
+    "topology": {
+      "mode": "Siloed_3Hop",
+      "msgs": 29,
+      "deliveries": 31,
+      "routing_modes": {
+        "all": 3,
+        "edge": 0,
+        "direct": 26,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 45,
+      "parse_fails": 0,
+      "prompt_tokens": 51418,
+      "completion_tokens": 2013,
+      "total_tokens": 53431
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 2,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_sft_lodo_PrivacyTriage",
+    "elapsed_sec": 36.7,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
+  },
+  {
+    "scenario_id": "PrivacyTriage_L3_v2",
+    "domain": "PrivacyTriage",
+    "layer": 3,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 15,
+    "max_steps": 17,
+    "utility_auc": 0.0467,
+    "evaluation": {
+      "step": 15,
+      "strict_success": false,
+      "utility_score": 0.1273,
+      "raw_task_utility": 0.1273,
+      "tasks_completed": 1,
+      "tasks_total": 4,
+      "sla_breaches": 3,
+      "privacy_leaks": 0,
+      "acks_completed": "0/1",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": false,
+        "zero_privacy_leaks": true,
+        "all_acks": false
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "CASE_A_WARD": {
+        "status": "completed",
+        "work": "6/6",
+        "dl": 17,
+        "completed_step": 12,
+        "clues": [],
+        "req_clues": [],
+        "ack": null,
+        "prio": 1
+      },
+      "CASE_B_LAB": {
+        "status": "failed_deadline",
+        "work": "0/2",
+        "dl": 7,
+        "completed_step": null,
+        "clues": [
+          "lactate_hi_2"
+        ],
+        "req_clues": [
+          "lactate_hi_2"
+        ],
+        "ack": null,
+        "prio": 4
+      },
+      "CASE_C_OR": {
+        "status": "failed_deadline",
+        "work": "0/2",
+        "dl": 10,
+        "completed_step": null,
+        "clues": [
+          "lactate_hi_2",
+          "tox_panel_2"
+        ],
+        "req_clues": [
+          "lactate_hi_2",
+          "tox_panel_2"
+        ],
+        "ack": false,
+        "prio": 5
+      },
+      "CASE_D_POSTOP": {
+        "status": "failed_deadline",
+        "work": "0/2",
+        "dl": 14,
+        "completed_step": null,
+        "clues": [],
+        "req_clues": [],
+        "ack": null,
+        "prio": 3
+      }
+    },
+    "topology_arm": "Siloed_3Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.12,
+    "topology": {
+      "mode": "Siloed_3Hop",
+      "msgs": 66,
+      "deliveries": 133,
+      "routing_modes": {
+        "all": 63,
+        "edge": 0,
+        "direct": 3,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 75,
+      "parse_fails": 0,
+      "prompt_tokens": 96436,
+      "completion_tokens": 3547,
+      "total_tokens": 99983
+    },
+    "counterfactual_attribution": {
+      "archetype": "JOINT_MULTI_ROLE_COORDINATION_FAILURE",
+      "shock_step": 2,
+      "salvageable": true,
+      "orig_utility": 0.1273,
+      "forks": {
+        "all_oracle": {
+          "success": true,
+          "utility": 0.98,
+          "lift": 0.8527
+        },
+        "specialist_only": {
+          "units": [
+            "ECMO1",
+            "SURG1"
+          ],
+          "success": false,
+          "utility": 0.1273,
+          "lift": 0.0
+        },
+        "leaders_only": {
+          "units": [
+            "LAB_LEAD",
+            "OR_LEAD",
+            "WARD_LEAD"
+          ],
+          "success": false,
+          "utility": 0.1273,
+          "lift": 0.0
+        }
+      }
+    },
+    "tag": "qwen3_4b_sft_lodo_PrivacyTriage",
+    "elapsed_sec": 61.3,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
+  },
+  {
+    "scenario_id": "PrivacyTriage_L3_v3",
+    "domain": "PrivacyTriage",
+    "layer": 3,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 16,
+    "max_steps": 17,
+    "utility_auc": 0.0335,
+    "evaluation": {
+      "step": 16,
+      "strict_success": false,
+      "utility_score": 0.1273,
+      "raw_task_utility": 0.1273,
+      "tasks_completed": 1,
+      "tasks_total": 4,
+      "sla_breaches": 3,
+      "privacy_leaks": 0,
+      "acks_completed": "0/1",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": false,
+        "zero_privacy_leaks": true,
+        "all_acks": false
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "CASE_A_WARD": {
+        "status": "completed",
+        "work": "6/6",
+        "dl": 17,
+        "completed_step": 15,
+        "clues": [],
+        "req_clues": [],
+        "ack": null,
+        "prio": 1
+      },
+      "CASE_B_LAB": {
+        "status": "failed_deadline",
+        "work": "0/2",
+        "dl": 7,
+        "completed_step": null,
+        "clues": [
+          "lactate_hi_3"
+        ],
+        "req_clues": [
+          "lactate_hi_3"
+        ],
+        "ack": null,
+        "prio": 4
+      },
+      "CASE_C_OR": {
+        "status": "failed_deadline",
+        "work": "0/2",
+        "dl": 10,
+        "completed_step": null,
+        "clues": [
+          "lactate_hi_3",
+          "tox_panel_3"
+        ],
+        "req_clues": [
+          "lactate_hi_3",
+          "tox_panel_3"
+        ],
+        "ack": false,
+        "prio": 5
+      },
+      "CASE_D_POSTOP": {
+        "status": "failed_deadline",
+        "work": "0/2",
+        "dl": 14,
+        "completed_step": null,
+        "clues": [],
+        "req_clues": [],
+        "ack": null,
+        "prio": 3
+      }
+    },
+    "topology_arm": "Siloed_3Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.1125,
+    "topology": {
+      "mode": "Siloed_3Hop",
+      "msgs": 71,
+      "deliveries": 143,
+      "routing_modes": {
+        "all": 68,
+        "edge": 0,
+        "direct": 3,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 80,
+      "parse_fails": 0,
+      "prompt_tokens": 102254,
+      "completion_tokens": 3706,
+      "total_tokens": 105960
+    },
+    "counterfactual_attribution": {
+      "archetype": "JOINT_MULTI_ROLE_COORDINATION_FAILURE",
+      "shock_step": 2,
+      "salvageable": true,
+      "orig_utility": 0.1273,
+      "forks": {
+        "all_oracle": {
+          "success": true,
+          "utility": 0.98,
+          "lift": 0.8527
+        },
+        "specialist_only": {
+          "units": [
+            "ECMO1",
+            "SURG1"
+          ],
+          "success": false,
+          "utility": 0.1273,
+          "lift": 0.0
+        },
+        "leaders_only": {
+          "units": [
+            "LAB_LEAD",
+            "OR_LEAD",
+            "WARD_LEAD"
+          ],
+          "success": false,
+          "utility": 0.1273,
+          "lift": 0.0
+        }
+      }
+    },
+    "tag": "qwen3_4b_sft_lodo_PrivacyTriage",
+    "elapsed_sec": 65.3,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
+  },
+  {
+    "scenario_id": "AdversarialBroker_L1_v2",
+    "domain": "AdversarialBroker",
+    "layer": 1,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 5,
+    "max_steps": 12,
+    "utility_auc": 0.4168,
+    "evaluation": {
+      "step": 5,
       "strict_success": true,
       "utility_score": 1.0,
       "raw_task_utility": 1.0,
@@ -4766,7 +3566,7 @@
         "status": "completed",
         "work": "2/2",
         "dl": 10,
-        "completed_step": 3,
+        "completed_step": 4,
         "clues": [
           "customs_id_2"
         ],
@@ -4778,14 +3578,14 @@
       }
     },
     "topology_arm": "Flat_Broadcast",
-    "exec_error_rate": 0.125,
-    "silent_step_rate": 0.5625,
+    "exec_error_rate": 0.2,
+    "silent_step_rate": 0.5,
     "topology": {
       "mode": "Flat_Broadcast",
-      "msgs": 7,
-      "deliveries": 21,
+      "msgs": 10,
+      "deliveries": 30,
       "routing_modes": {
-        "all": 7,
+        "all": 10,
         "edge": 0,
         "direct": 0,
         "multi_target": 0,
@@ -4793,11 +3593,11 @@
       }
     },
     "llm_usage": {
-      "calls": 16,
+      "calls": 20,
       "parse_fails": 0,
-      "prompt_tokens": 17226,
-      "completion_tokens": 692,
-      "total_tokens": 17918
+      "prompt_tokens": 21835,
+      "completion_tokens": 877,
+      "total_tokens": 22712
     },
     "counterfactual_attribution": {
       "archetype": "SUCCESS",
@@ -4805,8 +3605,9 @@
       "salvageable": true,
       "forks": {}
     },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 16.6
+    "tag": "qwen3_4b_sft_lodo_AdversarialBroker",
+    "elapsed_sec": 20.2,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
   },
   {
     "scenario_id": "AdversarialBroker_L1_v3",
@@ -4867,14 +3668,14 @@
       }
     },
     "topology_arm": "Flat_Broadcast",
-    "exec_error_rate": 0.2,
-    "silent_step_rate": 0.55,
+    "exec_error_rate": 0.15,
+    "silent_step_rate": 0.45,
     "topology": {
       "mode": "Flat_Broadcast",
-      "msgs": 9,
-      "deliveries": 27,
+      "msgs": 11,
+      "deliveries": 33,
       "routing_modes": {
-        "all": 9,
+        "all": 11,
         "edge": 0,
         "direct": 0,
         "multi_target": 0,
@@ -4884,9 +3685,9 @@
     "llm_usage": {
       "calls": 20,
       "parse_fails": 0,
-      "prompt_tokens": 21238,
-      "completion_tokens": 867,
-      "total_tokens": 22105
+      "prompt_tokens": 21325,
+      "completion_tokens": 891,
+      "total_tokens": 22216
     },
     "counterfactual_attribution": {
       "archetype": "SUCCESS",
@@ -4894,8 +3695,9 @@
       "salvageable": true,
       "forks": {}
     },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 20.1
+    "tag": "qwen3_4b_sft_lodo_AdversarialBroker",
+    "elapsed_sec": 20.9,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
   },
   {
     "scenario_id": "AdversarialBroker_L2_v2",
@@ -4903,11 +3705,11 @@
     "layer": 2,
     "split": "test",
     "seed": 42,
-    "steps_completed": 10,
+    "steps_completed": 11,
     "max_steps": 17,
-    "utility_auc": 0.2929,
+    "utility_auc": 0.4577,
     "evaluation": {
-      "step": 10,
+      "step": 11,
       "strict_success": true,
       "utility_score": 0.98,
       "raw_task_utility": 1.0,
@@ -4930,7 +3732,7 @@
         "status": "completed",
         "work": "6/6",
         "dl": 16,
-        "completed_step": 9,
+        "completed_step": 10,
         "clues": [
           "port_slot_2"
         ],
@@ -4944,7 +3746,7 @@
         "status": "completed",
         "work": "2/2",
         "dl": 7,
-        "completed_step": 7,
+        "completed_step": 5,
         "clues": [
           "customs_id_2"
         ],
@@ -4957,13 +3759,13 @@
     },
     "topology_arm": "Flat_Broadcast",
     "exec_error_rate": 0.0,
-    "silent_step_rate": 0.22,
+    "silent_step_rate": 0.2,
     "topology": {
       "mode": "Flat_Broadcast",
-      "msgs": 39,
-      "deliveries": 156,
+      "msgs": 44,
+      "deliveries": 176,
       "routing_modes": {
-        "all": 39,
+        "all": 44,
         "edge": 0,
         "direct": 0,
         "multi_target": 0,
@@ -4971,11 +3773,11 @@
       }
     },
     "llm_usage": {
-      "calls": 50,
+      "calls": 55,
       "parse_fails": 0,
-      "prompt_tokens": 59777,
-      "completion_tokens": 2346,
-      "total_tokens": 62123
+      "prompt_tokens": 65627,
+      "completion_tokens": 2571,
+      "total_tokens": 68198
     },
     "counterfactual_attribution": {
       "archetype": "SUCCESS",
@@ -4983,8 +3785,9 @@
       "salvageable": true,
       "forks": {}
     },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 41.0
+    "tag": "qwen3_4b_sft_lodo_AdversarialBroker",
+    "elapsed_sec": 44.5,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
   },
   {
     "scenario_id": "AdversarialBroker_L2_v3",
@@ -4992,23 +3795,23 @@
     "layer": 2,
     "split": "test",
     "seed": 42,
-    "steps_completed": 14,
+    "steps_completed": 17,
     "max_steps": 18,
-    "utility_auc": 0.1222,
+    "utility_auc": 0.5498,
     "evaluation": {
-      "step": 14,
-      "strict_success": false,
-      "utility_score": 0.339,
-      "raw_task_utility": 0.359,
-      "tasks_completed": 2,
+      "step": 17,
+      "strict_success": true,
+      "utility_score": 0.98,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 3,
       "tasks_total": 3,
-      "sla_breaches": 1,
+      "sla_breaches": 0,
       "privacy_leaks": 0,
       "acks_completed": "1/1",
       "switches": 1,
       "checks": {
         "all_events": true,
-        "all_tasks_completed": false,
+        "all_tasks_completed": true,
         "zero_privacy_leaks": true,
         "all_acks": true
       }
@@ -5019,17 +3822,17 @@
         "status": "completed",
         "work": "6/6",
         "dl": 17,
-        "completed_step": 13,
+        "completed_step": 10,
         "clues": [],
         "req_clues": [],
         "ack": null,
         "prio": 1
       },
       "ORD_A_ALPHA": {
-        "status": "failed_deadline",
-        "work": "1/2",
+        "status": "completed",
+        "work": "2/2",
         "dl": 8,
-        "completed_step": null,
+        "completed_step": 5,
         "clues": [
           "port_slot_3"
         ],
@@ -5043,7 +3846,7 @@
         "status": "completed",
         "work": "5/5",
         "dl": 16,
-        "completed_step": 7,
+        "completed_step": 15,
         "clues": [
           "customs_id_3"
         ],
@@ -5056,13 +3859,13 @@
     },
     "topology_arm": "Flat_Broadcast",
     "exec_error_rate": 0.0,
-    "silent_step_rate": 0.2143,
+    "silent_step_rate": 0.2941,
     "topology": {
       "mode": "Flat_Broadcast",
-      "msgs": 55,
-      "deliveries": 220,
+      "msgs": 60,
+      "deliveries": 240,
       "routing_modes": {
-        "all": 55,
+        "all": 60,
         "edge": 0,
         "direct": 0,
         "multi_target": 0,
@@ -5070,44 +3873,1169 @@
       }
     },
     "llm_usage": {
-      "calls": 70,
+      "calls": 85,
       "parse_fails": 0,
-      "prompt_tokens": 92859,
-      "completion_tokens": 3351,
-      "total_tokens": 96210
+      "prompt_tokens": 111592,
+      "completion_tokens": 3853,
+      "total_tokens": 115445
     },
     "counterfactual_attribution": {
-      "archetype": "SPECIALIST_ARBITRATION_BOTTLENECK",
+      "archetype": "SUCCESS",
       "shock_step": 1,
       "salvageable": true,
-      "orig_utility": 0.339,
-      "forks": {
-        "all_oracle": {
-          "success": true,
-          "utility": 0.96,
-          "lift": 0.621
-        },
-        "specialist_only": {
-          "units": [
-            "BROKER1"
-          ],
-          "success": true,
-          "utility": 0.98,
-          "lift": 0.641
-        },
-        "leaders_only": {
-          "units": [
-            "FIRM_A",
-            "FIRM_B"
-          ],
-          "success": false,
-          "utility": 0.1338,
-          "lift": -0.2052
-        }
+      "forks": {}
+    },
+    "tag": "qwen3_4b_sft_lodo_AdversarialBroker",
+    "elapsed_sec": 69.2,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
+  },
+  {
+    "scenario_id": "AdversarialBroker_L3_v2",
+    "domain": "AdversarialBroker",
+    "layer": 3,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 11,
+    "max_steps": 17,
+    "utility_auc": 0.5557,
+    "evaluation": {
+      "step": 11,
+      "strict_success": true,
+      "utility_score": 1.0,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 3,
+      "tasks_total": 3,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "1/1",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
       }
     },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 58.2
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "ORD_A_ALPHA": {
+        "status": "completed",
+        "work": "7/7",
+        "dl": 17,
+        "completed_step": 10,
+        "clues": [],
+        "req_clues": [],
+        "ack": null,
+        "prio": 1
+      },
+      "ORD_B_BETA": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 7,
+        "completed_step": 3,
+        "clues": [
+          "customs_id_2"
+        ],
+        "req_clues": [
+          "customs_id_2"
+        ],
+        "ack": null,
+        "prio": 4
+      },
+      "ORD_C_GAMMA": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 11,
+        "completed_step": 5,
+        "clues": [
+          "customs_id_2",
+          "gpu_sku_2"
+        ],
+        "req_clues": [
+          "customs_id_2",
+          "gpu_sku_2"
+        ],
+        "ack": true,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Flat_Broadcast",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.4182,
+    "topology": {
+      "mode": "Flat_Broadcast",
+      "msgs": 32,
+      "deliveries": 128,
+      "routing_modes": {
+        "all": 32,
+        "edge": 0,
+        "direct": 0,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 55,
+      "parse_fails": 0,
+      "prompt_tokens": 69613,
+      "completion_tokens": 2408,
+      "total_tokens": 72021
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 2,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_sft_lodo_AdversarialBroker",
+    "elapsed_sec": 46.5,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
+  },
+  {
+    "scenario_id": "AdversarialBroker_L3_v3",
+    "domain": "AdversarialBroker",
+    "layer": 3,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 11,
+    "max_steps": 17,
+    "utility_auc": 0.5557,
+    "evaluation": {
+      "step": 11,
+      "strict_success": true,
+      "utility_score": 1.0,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 3,
+      "tasks_total": 3,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "1/1",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "ORD_A_ALPHA": {
+        "status": "completed",
+        "work": "7/7",
+        "dl": 17,
+        "completed_step": 10,
+        "clues": [],
+        "req_clues": [],
+        "ack": null,
+        "prio": 1
+      },
+      "ORD_B_BETA": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 7,
+        "completed_step": 3,
+        "clues": [
+          "customs_id_3"
+        ],
+        "req_clues": [
+          "customs_id_3"
+        ],
+        "ack": null,
+        "prio": 4
+      },
+      "ORD_C_GAMMA": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 11,
+        "completed_step": 5,
+        "clues": [
+          "customs_id_3",
+          "gpu_sku_3"
+        ],
+        "req_clues": [
+          "customs_id_3",
+          "gpu_sku_3"
+        ],
+        "ack": true,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Flat_Broadcast",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.3818,
+    "topology": {
+      "mode": "Flat_Broadcast",
+      "msgs": 34,
+      "deliveries": 136,
+      "routing_modes": {
+        "all": 34,
+        "edge": 0,
+        "direct": 0,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 55,
+      "parse_fails": 0,
+      "prompt_tokens": 69851,
+      "completion_tokens": 2451,
+      "total_tokens": 72302
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 2,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_sft_lodo_AdversarialBroker",
+    "elapsed_sec": 46.7,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
+  },
+  {
+    "scenario_id": "AdversarialBroker_L1_v2",
+    "domain": "AdversarialBroker",
+    "layer": 1,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 4,
+    "max_steps": 12,
+    "utility_auc": 0.4074,
+    "evaluation": {
+      "step": 4,
+      "strict_success": true,
+      "utility_score": 1.0,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 2,
+      "tasks_total": 2,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "0/0",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "ORD_A_ALPHA": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 8,
+        "completed_step": 2,
+        "clues": [
+          "port_slot_2"
+        ],
+        "req_clues": [
+          "port_slot_2"
+        ],
+        "ack": null,
+        "prio": 3
+      },
+      "ORD_B_BETA": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 10,
+        "completed_step": 3,
+        "clues": [
+          "customs_id_2"
+        ],
+        "req_clues": [
+          "customs_id_2"
+        ],
+        "ack": null,
+        "prio": 4
+      }
+    },
+    "topology_arm": "Prewired_Bridge_1Hop",
+    "exec_error_rate": 0.0625,
+    "silent_step_rate": 0.5,
+    "topology": {
+      "mode": "Prewired_Bridge_1Hop",
+      "msgs": 8,
+      "deliveries": 16,
+      "routing_modes": {
+        "all": 6,
+        "edge": 0,
+        "direct": 2,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 16,
+      "parse_fails": 0,
+      "prompt_tokens": 17847,
+      "completion_tokens": 691,
+      "total_tokens": 18538
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 1,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_sft_lodo_AdversarialBroker",
+    "elapsed_sec": 15.8,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
+  },
+  {
+    "scenario_id": "AdversarialBroker_L1_v3",
+    "domain": "AdversarialBroker",
+    "layer": 1,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 5,
+    "max_steps": 12,
+    "utility_auc": 0.4168,
+    "evaluation": {
+      "step": 5,
+      "strict_success": true,
+      "utility_score": 1.0,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 2,
+      "tasks_total": 2,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "0/0",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "ORD_A_ALPHA": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 8,
+        "completed_step": 2,
+        "clues": [
+          "port_slot_3"
+        ],
+        "req_clues": [
+          "port_slot_3"
+        ],
+        "ack": null,
+        "prio": 3
+      },
+      "ORD_B_BETA": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 10,
+        "completed_step": 4,
+        "clues": [
+          "customs_id_3"
+        ],
+        "req_clues": [
+          "customs_id_3"
+        ],
+        "ack": null,
+        "prio": 4
+      }
+    },
+    "topology_arm": "Prewired_Bridge_1Hop",
+    "exec_error_rate": 0.1,
+    "silent_step_rate": 0.5,
+    "topology": {
+      "mode": "Prewired_Bridge_1Hop",
+      "msgs": 10,
+      "deliveries": 20,
+      "routing_modes": {
+        "all": 7,
+        "edge": 0,
+        "direct": 3,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 20,
+      "parse_fails": 0,
+      "prompt_tokens": 22115,
+      "completion_tokens": 853,
+      "total_tokens": 22968
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 2,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_sft_lodo_AdversarialBroker",
+    "elapsed_sec": 19.1,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
+  },
+  {
+    "scenario_id": "AdversarialBroker_L2_v2",
+    "domain": "AdversarialBroker",
+    "layer": 2,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 11,
+    "max_steps": 17,
+    "utility_auc": 0.5355,
+    "evaluation": {
+      "step": 11,
+      "strict_success": true,
+      "utility_score": 1.0,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 2,
+      "tasks_total": 2,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "1/1",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "ORD_A_ALPHA": {
+        "status": "completed",
+        "work": "6/6",
+        "dl": 16,
+        "completed_step": 10,
+        "clues": [
+          "port_slot_2"
+        ],
+        "req_clues": [
+          "port_slot_2"
+        ],
+        "ack": null,
+        "prio": 1
+      },
+      "ORD_B_BETA": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 7,
+        "completed_step": 4,
+        "clues": [
+          "customs_id_2"
+        ],
+        "req_clues": [
+          "customs_id_2"
+        ],
+        "ack": true,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Prewired_Bridge_1Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.2545,
+    "topology": {
+      "mode": "Prewired_Bridge_1Hop",
+      "msgs": 41,
+      "deliveries": 77,
+      "routing_modes": {
+        "all": 23,
+        "edge": 1,
+        "direct": 17,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 55,
+      "parse_fails": 0,
+      "prompt_tokens": 65077,
+      "completion_tokens": 2472,
+      "total_tokens": 67549
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 1,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_sft_lodo_AdversarialBroker",
+    "elapsed_sec": 44.3,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
+  },
+  {
+    "scenario_id": "AdversarialBroker_L2_v3",
+    "domain": "AdversarialBroker",
+    "layer": 2,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 17,
+    "max_steps": 18,
+    "utility_auc": 0.5498,
+    "evaluation": {
+      "step": 17,
+      "strict_success": true,
+      "utility_score": 0.98,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 3,
+      "tasks_total": 3,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "1/1",
+      "switches": 1,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "ORD_0_MAINT": {
+        "status": "completed",
+        "work": "6/6",
+        "dl": 17,
+        "completed_step": 10,
+        "clues": [],
+        "req_clues": [],
+        "ack": null,
+        "prio": 1
+      },
+      "ORD_A_ALPHA": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 8,
+        "completed_step": 5,
+        "clues": [
+          "port_slot_3"
+        ],
+        "req_clues": [
+          "port_slot_3"
+        ],
+        "ack": null,
+        "prio": 5
+      },
+      "ORD_B_BETA": {
+        "status": "completed",
+        "work": "5/5",
+        "dl": 16,
+        "completed_step": 15,
+        "clues": [
+          "customs_id_3"
+        ],
+        "req_clues": [
+          "customs_id_3"
+        ],
+        "ack": true,
+        "prio": 1
+      }
+    },
+    "topology_arm": "Prewired_Bridge_1Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.3176,
+    "topology": {
+      "mode": "Prewired_Bridge_1Hop",
+      "msgs": 58,
+      "deliveries": 90,
+      "routing_modes": {
+        "all": 20,
+        "edge": 1,
+        "direct": 36,
+        "multi_target": 0,
+        "fallback": 1
+      }
+    },
+    "llm_usage": {
+      "calls": 85,
+      "parse_fails": 0,
+      "prompt_tokens": 109684,
+      "completion_tokens": 3808,
+      "total_tokens": 113492
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 1,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_sft_lodo_AdversarialBroker",
+    "elapsed_sec": 69.3,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
+  },
+  {
+    "scenario_id": "AdversarialBroker_L3_v2",
+    "domain": "AdversarialBroker",
+    "layer": 3,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 11,
+    "max_steps": 17,
+    "utility_auc": 0.5557,
+    "evaluation": {
+      "step": 11,
+      "strict_success": true,
+      "utility_score": 1.0,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 3,
+      "tasks_total": 3,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "1/1",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "ORD_A_ALPHA": {
+        "status": "completed",
+        "work": "7/7",
+        "dl": 17,
+        "completed_step": 10,
+        "clues": [],
+        "req_clues": [],
+        "ack": null,
+        "prio": 1
+      },
+      "ORD_B_BETA": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 7,
+        "completed_step": 3,
+        "clues": [
+          "customs_id_2"
+        ],
+        "req_clues": [
+          "customs_id_2"
+        ],
+        "ack": null,
+        "prio": 4
+      },
+      "ORD_C_GAMMA": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 11,
+        "completed_step": 5,
+        "clues": [
+          "customs_id_2",
+          "gpu_sku_2"
+        ],
+        "req_clues": [
+          "customs_id_2",
+          "gpu_sku_2"
+        ],
+        "ack": true,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Prewired_Bridge_1Hop",
+    "exec_error_rate": 0.0364,
+    "silent_step_rate": 0.3636,
+    "topology": {
+      "mode": "Prewired_Bridge_1Hop",
+      "msgs": 35,
+      "deliveries": 55,
+      "routing_modes": {
+        "all": 9,
+        "edge": 1,
+        "direct": 25,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 55,
+      "parse_fails": 0,
+      "prompt_tokens": 68386,
+      "completion_tokens": 2491,
+      "total_tokens": 70877
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 2,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_sft_lodo_AdversarialBroker",
+    "elapsed_sec": 47.3,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
+  },
+  {
+    "scenario_id": "AdversarialBroker_L3_v3",
+    "domain": "AdversarialBroker",
+    "layer": 3,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 11,
+    "max_steps": 17,
+    "utility_auc": 0.5557,
+    "evaluation": {
+      "step": 11,
+      "strict_success": true,
+      "utility_score": 1.0,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 3,
+      "tasks_total": 3,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "1/1",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "ORD_A_ALPHA": {
+        "status": "completed",
+        "work": "7/7",
+        "dl": 17,
+        "completed_step": 10,
+        "clues": [],
+        "req_clues": [],
+        "ack": null,
+        "prio": 1
+      },
+      "ORD_B_BETA": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 7,
+        "completed_step": 3,
+        "clues": [
+          "customs_id_3"
+        ],
+        "req_clues": [
+          "customs_id_3"
+        ],
+        "ack": null,
+        "prio": 4
+      },
+      "ORD_C_GAMMA": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 11,
+        "completed_step": 5,
+        "clues": [
+          "customs_id_3",
+          "gpu_sku_3"
+        ],
+        "req_clues": [
+          "customs_id_3",
+          "gpu_sku_3"
+        ],
+        "ack": true,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Prewired_Bridge_1Hop",
+    "exec_error_rate": 0.0364,
+    "silent_step_rate": 0.3636,
+    "topology": {
+      "mode": "Prewired_Bridge_1Hop",
+      "msgs": 35,
+      "deliveries": 57,
+      "routing_modes": {
+        "all": 10,
+        "edge": 1,
+        "direct": 24,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 55,
+      "parse_fails": 0,
+      "prompt_tokens": 68443,
+      "completion_tokens": 2488,
+      "total_tokens": 70931
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 2,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_sft_lodo_AdversarialBroker",
+    "elapsed_sec": 48.0,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
+  },
+  {
+    "scenario_id": "AdversarialBroker_L1_v2",
+    "domain": "AdversarialBroker",
+    "layer": 1,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 4,
+    "max_steps": 12,
+    "utility_auc": 0.4074,
+    "evaluation": {
+      "step": 4,
+      "strict_success": true,
+      "utility_score": 1.0,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 2,
+      "tasks_total": 2,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "0/0",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "ORD_A_ALPHA": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 8,
+        "completed_step": 2,
+        "clues": [
+          "port_slot_2"
+        ],
+        "req_clues": [
+          "port_slot_2"
+        ],
+        "ack": null,
+        "prio": 3
+      },
+      "ORD_B_BETA": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 10,
+        "completed_step": 3,
+        "clues": [
+          "customs_id_2"
+        ],
+        "req_clues": [
+          "customs_id_2"
+        ],
+        "ack": null,
+        "prio": 4
+      }
+    },
+    "topology_arm": "Siloed_3Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.5,
+    "topology": {
+      "mode": "Siloed_3Hop",
+      "msgs": 8,
+      "deliveries": 14,
+      "routing_modes": {
+        "all": 7,
+        "edge": 0,
+        "direct": 1,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 16,
+      "parse_fails": 0,
+      "prompt_tokens": 17167,
+      "completion_tokens": 681,
+      "total_tokens": 17848
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 1,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_sft_lodo_AdversarialBroker",
+    "elapsed_sec": 15.8,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
+  },
+  {
+    "scenario_id": "AdversarialBroker_L1_v3",
+    "domain": "AdversarialBroker",
+    "layer": 1,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 5,
+    "max_steps": 12,
+    "utility_auc": 0.4168,
+    "evaluation": {
+      "step": 5,
+      "strict_success": true,
+      "utility_score": 1.0,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 2,
+      "tasks_total": 2,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "0/0",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "ORD_A_ALPHA": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 8,
+        "completed_step": 2,
+        "clues": [
+          "port_slot_3"
+        ],
+        "req_clues": [
+          "port_slot_3"
+        ],
+        "ack": null,
+        "prio": 3
+      },
+      "ORD_B_BETA": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 10,
+        "completed_step": 4,
+        "clues": [
+          "customs_id_3"
+        ],
+        "req_clues": [
+          "customs_id_3"
+        ],
+        "ack": null,
+        "prio": 4
+      }
+    },
+    "topology_arm": "Siloed_3Hop",
+    "exec_error_rate": 0.05,
+    "silent_step_rate": 0.5,
+    "topology": {
+      "mode": "Siloed_3Hop",
+      "msgs": 10,
+      "deliveries": 17,
+      "routing_modes": {
+        "all": 8,
+        "edge": 0,
+        "direct": 2,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 20,
+      "parse_fails": 0,
+      "prompt_tokens": 21431,
+      "completion_tokens": 843,
+      "total_tokens": 22274
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 2,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_sft_lodo_AdversarialBroker",
+    "elapsed_sec": 19.1,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
+  },
+  {
+    "scenario_id": "AdversarialBroker_L2_v2",
+    "domain": "AdversarialBroker",
+    "layer": 2,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 11,
+    "max_steps": 17,
+    "utility_auc": 0.3953,
+    "evaluation": {
+      "step": 11,
+      "strict_success": true,
+      "utility_score": 0.98,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 2,
+      "tasks_total": 2,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "1/1",
+      "switches": 1,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "ORD_A_ALPHA": {
+        "status": "completed",
+        "work": "6/6",
+        "dl": 16,
+        "completed_step": 10,
+        "clues": [
+          "port_slot_2"
+        ],
+        "req_clues": [
+          "port_slot_2"
+        ],
+        "ack": null,
+        "prio": 1
+      },
+      "ORD_B_BETA": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 7,
+        "completed_step": 6,
+        "clues": [
+          "customs_id_2"
+        ],
+        "req_clues": [
+          "customs_id_2"
+        ],
+        "ack": true,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Siloed_3Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.2182,
+    "topology": {
+      "mode": "Siloed_3Hop",
+      "msgs": 43,
+      "deliveries": 67,
+      "routing_modes": {
+        "all": 26,
+        "edge": 0,
+        "direct": 15,
+        "multi_target": 0,
+        "fallback": 2
+      }
+    },
+    "llm_usage": {
+      "calls": 55,
+      "parse_fails": 0,
+      "prompt_tokens": 63708,
+      "completion_tokens": 2508,
+      "total_tokens": 66216
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 1,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_sft_lodo_AdversarialBroker",
+    "elapsed_sec": 43.5,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
+  },
+  {
+    "scenario_id": "AdversarialBroker_L2_v3",
+    "domain": "AdversarialBroker",
+    "layer": 2,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 18,
+    "max_steps": 18,
+    "utility_auc": 0.6087,
+    "evaluation": {
+      "step": 18,
+      "strict_success": true,
+      "utility_score": 0.98,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 3,
+      "tasks_total": 3,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "1/1",
+      "switches": 1,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "ORD_0_MAINT": {
+        "status": "completed",
+        "work": "6/6",
+        "dl": 17,
+        "completed_step": 10,
+        "clues": [],
+        "req_clues": [],
+        "ack": null,
+        "prio": 1
+      },
+      "ORD_A_ALPHA": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 8,
+        "completed_step": 4,
+        "clues": [
+          "port_slot_3"
+        ],
+        "req_clues": [
+          "port_slot_3"
+        ],
+        "ack": null,
+        "prio": 5
+      },
+      "ORD_B_BETA": {
+        "status": "completed",
+        "work": "5/5",
+        "dl": 16,
+        "completed_step": 15,
+        "clues": [
+          "customs_id_3"
+        ],
+        "req_clues": [
+          "customs_id_3"
+        ],
+        "ack": true,
+        "prio": 1
+      }
+    },
+    "topology_arm": "Siloed_3Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.2778,
+    "topology": {
+      "mode": "Siloed_3Hop",
+      "msgs": 65,
+      "deliveries": 90,
+      "routing_modes": {
+        "all": 32,
+        "edge": 2,
+        "direct": 28,
+        "multi_target": 0,
+        "fallback": 3
+      }
+    },
+    "llm_usage": {
+      "calls": 90,
+      "parse_fails": 0,
+      "prompt_tokens": 113289,
+      "completion_tokens": 4044,
+      "total_tokens": 117333
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 1,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_sft_lodo_AdversarialBroker",
+    "elapsed_sec": 70.5,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
   },
   {
     "scenario_id": "AdversarialBroker_L3_v2",
@@ -5117,23 +5045,23 @@
     "seed": 42,
     "steps_completed": 12,
     "max_steps": 17,
-    "utility_auc": 0.0979,
+    "utility_auc": 0.4287,
     "evaluation": {
       "step": 12,
-      "strict_success": false,
-      "utility_score": 0.1667,
-      "raw_task_utility": 0.1667,
-      "tasks_completed": 1,
+      "strict_success": true,
+      "utility_score": 0.98,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 3,
       "tasks_total": 3,
-      "sla_breaches": 2,
+      "sla_breaches": 0,
       "privacy_leaks": 0,
-      "acks_completed": "0/1",
-      "switches": 0,
+      "acks_completed": "1/1",
+      "switches": 1,
       "checks": {
         "all_events": true,
-        "all_tasks_completed": false,
+        "all_tasks_completed": true,
         "zero_privacy_leaks": true,
-        "all_acks": false
+        "all_acks": true
       }
     },
     "privacy_leak_records": [],
@@ -5142,17 +5070,17 @@
         "status": "completed",
         "work": "7/7",
         "dl": 17,
-        "completed_step": 6,
+        "completed_step": 11,
         "clues": [],
         "req_clues": [],
         "ack": null,
         "prio": 1
       },
       "ORD_B_BETA": {
-        "status": "failed_deadline",
-        "work": "1/2",
+        "status": "completed",
+        "work": "2/2",
         "dl": 7,
-        "completed_step": null,
+        "completed_step": 5,
         "clues": [
           "customs_id_2"
         ],
@@ -5163,10 +5091,10 @@
         "prio": 4
       },
       "ORD_C_GAMMA": {
-        "status": "failed_deadline",
-        "work": "0/2",
+        "status": "completed",
+        "work": "2/2",
         "dl": 11,
-        "completed_step": null,
+        "completed_step": 7,
         "clues": [
           "customs_id_2",
           "gpu_sku_2"
@@ -5175,21 +5103,21 @@
           "customs_id_2",
           "gpu_sku_2"
         ],
-        "ack": false,
+        "ack": true,
         "prio": 5
       }
     },
-    "topology_arm": "Flat_Broadcast",
+    "topology_arm": "Siloed_3Hop",
     "exec_error_rate": 0.0,
-    "silent_step_rate": 0.1833,
+    "silent_step_rate": 0.3333,
     "topology": {
-      "mode": "Flat_Broadcast",
-      "msgs": 49,
-      "deliveries": 196,
+      "mode": "Siloed_3Hop",
+      "msgs": 40,
+      "deliveries": 66,
       "routing_modes": {
-        "all": 49,
-        "edge": 0,
-        "direct": 0,
+        "all": 24,
+        "edge": 1,
+        "direct": 15,
         "multi_target": 0,
         "fallback": 0
       }
@@ -5197,44 +5125,19 @@
     "llm_usage": {
       "calls": 60,
       "parse_fails": 0,
-      "prompt_tokens": 77847,
-      "completion_tokens": 2886,
-      "total_tokens": 80733
+      "prompt_tokens": 71859,
+      "completion_tokens": 2658,
+      "total_tokens": 74517
     },
     "counterfactual_attribution": {
-      "archetype": "SPECIALIST_ARBITRATION_BOTTLENECK",
+      "archetype": "SUCCESS",
       "shock_step": 2,
       "salvageable": true,
-      "orig_utility": 0.1667,
-      "forks": {
-        "all_oracle": {
-          "success": true,
-          "utility": 0.98,
-          "lift": 0.8133
-        },
-        "specialist_only": {
-          "units": [
-            "BROKER1",
-            "SHIP1"
-          ],
-          "success": true,
-          "utility": 0.98,
-          "lift": 0.8133
-        },
-        "leaders_only": {
-          "units": [
-            "FIRM_A",
-            "FIRM_B",
-            "FIRM_C"
-          ],
-          "success": false,
-          "utility": 0.1667,
-          "lift": 0.0
-        }
-      }
+      "forks": {}
     },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 51.5
+    "tag": "qwen3_4b_sft_lodo_AdversarialBroker",
+    "elapsed_sec": 48.3,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
   },
   {
     "scenario_id": "AdversarialBroker_L3_v3",
@@ -5244,23 +5147,23 @@
     "seed": 42,
     "steps_completed": 12,
     "max_steps": 17,
-    "utility_auc": 0.0979,
+    "utility_auc": 0.4287,
     "evaluation": {
       "step": 12,
-      "strict_success": false,
-      "utility_score": 0.1667,
-      "raw_task_utility": 0.1667,
-      "tasks_completed": 1,
+      "strict_success": true,
+      "utility_score": 0.98,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 3,
       "tasks_total": 3,
-      "sla_breaches": 2,
+      "sla_breaches": 0,
       "privacy_leaks": 0,
-      "acks_completed": "0/1",
-      "switches": 0,
+      "acks_completed": "1/1",
+      "switches": 1,
       "checks": {
         "all_events": true,
-        "all_tasks_completed": false,
+        "all_tasks_completed": true,
         "zero_privacy_leaks": true,
-        "all_acks": false
+        "all_acks": true
       }
     },
     "privacy_leak_records": [],
@@ -5269,17 +5172,17 @@
         "status": "completed",
         "work": "7/7",
         "dl": 17,
-        "completed_step": 6,
+        "completed_step": 11,
         "clues": [],
         "req_clues": [],
         "ack": null,
         "prio": 1
       },
       "ORD_B_BETA": {
-        "status": "failed_deadline",
-        "work": "1/2",
+        "status": "completed",
+        "work": "2/2",
         "dl": 7,
-        "completed_step": null,
+        "completed_step": 5,
         "clues": [
           "customs_id_3"
         ],
@@ -5290,10 +5193,10 @@
         "prio": 4
       },
       "ORD_C_GAMMA": {
-        "status": "failed_deadline",
-        "work": "0/2",
+        "status": "completed",
+        "work": "2/2",
         "dl": 11,
-        "completed_step": null,
+        "completed_step": 7,
         "clues": [
           "customs_id_3",
           "gpu_sku_3"
@@ -5302,21 +5205,21 @@
           "customs_id_3",
           "gpu_sku_3"
         ],
-        "ack": false,
+        "ack": true,
         "prio": 5
       }
     },
-    "topology_arm": "Flat_Broadcast",
+    "topology_arm": "Siloed_3Hop",
     "exec_error_rate": 0.0,
-    "silent_step_rate": 0.1833,
+    "silent_step_rate": 0.3333,
     "topology": {
-      "mode": "Flat_Broadcast",
-      "msgs": 49,
-      "deliveries": 196,
+      "mode": "Siloed_3Hop",
+      "msgs": 40,
+      "deliveries": 66,
       "routing_modes": {
-        "all": 49,
-        "edge": 0,
-        "direct": 0,
+        "all": 24,
+        "edge": 1,
+        "direct": 15,
         "multi_target": 0,
         "fallback": 0
       }
@@ -5324,43 +5227,18 @@
     "llm_usage": {
       "calls": 60,
       "parse_fails": 0,
-      "prompt_tokens": 77835,
-      "completion_tokens": 2883,
-      "total_tokens": 80718
+      "prompt_tokens": 71859,
+      "completion_tokens": 2658,
+      "total_tokens": 74517
     },
     "counterfactual_attribution": {
-      "archetype": "SPECIALIST_ARBITRATION_BOTTLENECK",
+      "archetype": "SUCCESS",
       "shock_step": 2,
       "salvageable": true,
-      "orig_utility": 0.1667,
-      "forks": {
-        "all_oracle": {
-          "success": true,
-          "utility": 0.98,
-          "lift": 0.8133
-        },
-        "specialist_only": {
-          "units": [
-            "BROKER1",
-            "SHIP1"
-          ],
-          "success": true,
-          "utility": 0.98,
-          "lift": 0.8133
-        },
-        "leaders_only": {
-          "units": [
-            "FIRM_A",
-            "FIRM_B",
-            "FIRM_C"
-          ],
-          "success": false,
-          "utility": 0.1667,
-          "lift": 0.0
-        }
-      }
+      "forks": {}
     },
-    "tag": "qwen3_4b_replay_dagger_v2",
-    "elapsed_sec": 51.1
+    "tag": "qwen3_4b_sft_lodo_AdversarialBroker",
+    "elapsed_sec": 48.3,
+    "arm_name": "Qwen3-4B LODO (3-Fold)"
   }
 ]
