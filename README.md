@@ -1,10 +1,10 @@
-# DynaContend-MAS: Irreducible Multi-Agent Contention, Counterfactual Self-Evolution & Joint LoRA Post-Training
+# DynaContend-Bench: Irreducible Multi-Agent Contention, Counterfactual Self-Evolution & Joint LoRA Post-Training
 
 <p align="center">
   <b>English</b> | <a href="README.zh-CN.md">简体中文</a>
 </p>
 
-**DynaContend-MAS** is a research repository and benchmark suite studying **Scaling-Law-resistant multi-agent coordination barriers**—where single-agent scaling alone cannot eliminate failures caused by strict information silos (*Hidden Profiles*), programmatic *Contextual Integrity* privacy boundaries, exclusive scarce-specialist contention with switching costs & hard EDF deadlines, 3-group *Priority Inversion*, mixed-motive claim inflation, and mid-episode member attrition/onboarding.
+**DynaContend-Bench** is a research repository and benchmark suite studying **Scaling-Law-resistant multi-agent coordination barriers**—where single-agent scaling alone cannot eliminate failures caused by strict information silos (*Hidden Profiles*), programmatic *Contextual Integrity* privacy boundaries, exclusive scarce-specialist contention with switching costs & hard EDF deadlines, 3-group *Priority Inversion*, mixed-motive claim inflation, and mid-episode member attrition/onboarding.
 
 It spans **five empirical phases**, culminating in our flagship **Phase 5 `DynaContend-Bench`** (3 realistic operational domains × 3 contention layers × 3 communication topologies, strictly split into **18 Train / 18 Held-Out Test** scenarios), **Shock-Point Counterfactual Causal Attribution**, **Counterfactual-Guided Prompt Self-Evolution (`CF-SelfEvo`)**, and **Real Multi-Role Joint Weight Post-Training (`CF-JointLoRA`)**.
 
@@ -44,7 +44,7 @@ It spans **five empirical phases**, culminating in our flagship **Phase 5 `DynaC
 ## Repository Structure
 
 ```text
-DynaContend-MAS/
+DynaContend-Bench/
 ├── dynacontend_bench/                  # Flagship Phase 5: 3-Domain x 3-Layer x 3-Topology Benchmark
 │   ├── core_engine.py                  # Deterministic Fog-of-War engine, Contextual Integrity auditor & reward
 │   ├── domains.py                      # 36 scenarios (CloudWarRoom, CrossOrgTriage, SupplyNegotiate; 18 train / 18 test)

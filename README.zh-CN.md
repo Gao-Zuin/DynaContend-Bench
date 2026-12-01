@@ -1,10 +1,10 @@
-# DynaContend-MAS：不可约多智能体动态争用基准、反事实自进化与多角色联合权重后训练
+# DynaContend-Bench：不可约多智能体动态争用基准、反事实自进化与多角色联合权重后训练
 
 <p align="center">
   <a href="README.md">English</a> | <b>简体中文</b>
 </p>
 
-**DynaContend-MAS** 聚焦于 **3–5 年内不易被单模型 Scaling Law 吞噬的多智能体协作硬骨头**：严格信息孤岛（Hidden Profile）、程序化上下文完整性隐私边界（Contextual Integrity / PII）、稀缺专家排他争用与显式切换代价（`switch_cost` + EDF 硬截止期）、三组级联优先级反转（Priority Inversion）、混合动机夸大申诉核验（`VERIFY_CLAIM`）以及动态成员离线/替补入队（`MEMBER_OFFLINE` / `MEMBER_JOIN`）。
+**DynaContend-Bench** 聚焦于 **3–5 年内不易被单模型 Scaling Law 吞噬的多智能体协作硬骨头**：严格信息孤岛（Hidden Profile）、程序化上下文完整性隐私边界（Contextual Integrity / PII）、稀缺专家排他争用与显式切换代价（`switch_cost` + EDF 硬截止期）、三组级联优先级反转（Priority Inversion）、混合动机夸大申诉核验（`VERIFY_CLAIM`）以及动态成员离线/替补入队（`MEMBER_OFFLINE` / `MEMBER_JOIN`）。
 
 仓库完整沉淀了从 **Phase 1 到 Phase 5** 的科研演进链路，核心旗舰成果为 **Phase 5 `DynaContend-Bench`**（3 大真实域 × 3 争用层级 × 3 通信拓扑，严格切分 **18 Train / 18 Held-Out Test**）、**冲击点确定性反事实因果归因**、**文本级反事实自进化（`CF-SelfEvo`）** 与 **真实权重级多角色联合后训练（`CF-JointLoRA`）**。
 
