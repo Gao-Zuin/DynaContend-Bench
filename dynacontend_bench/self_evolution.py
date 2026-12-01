@@ -79,8 +79,9 @@ def reflect_and_evolve_playbook(
         f"Generation {gen_idx} Empirical Counterfactual Diagnosis (TRAIN SPLIT ONLY):\n{diagnosis_text}\n\n"
         f"Previous Playbook (Gen {gen_idx - 1}):\n{json.dumps(prev_playbook, indent=2)}\n\n"
         f"Refine the 4 per-role playbooks strictly based on the counterfactual bottlenecks, role execution errors, "
-        f"privacy leaks, and ACK failures reported above. Keep each role's rule <=55 words, concrete, actionable, "
-        f"and general across domains (incident response, clinical triage, resource negotiation).\n"
+        f"privacy leaks, unverified deadline bluffs, and ACK failures reported above. Rules MUST work reliably across "
+        f"ALL topologies (Siloed_3Hop, Prewired_Bridge_1Hop, AND Flat_Broadcast — never tell specialists to stall or "
+        f"hesitate in Flat_Broadcast!). Keep each role's rule <=55 words, concrete, actionable, and domain-general.\n"
         f'Output JSON ONLY: {{"SQUAD_LEAD": "...", "WORKER": "...", "SPECIALIST": "...", "BACKUP_SPECIALIST": "..."}}'
     )
     raw, _, _ = backend.generate(sys_p, user_p, max_tokens=650)
@@ -105,7 +106,8 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     reflector = VLLMClientBackend(args.base_url, args.model)
 
-    train_topos = ["Prewired_Bridge_1Hop", "Siloed_3Hop"]
+    # Red-Team v2 Fix: evolve across ALL 3 topologies on Train split (eliminates OOD Flat_Broadcast regression!)
+    train_topos = ["Siloed_3Hop", "Prewired_Bridge_1Hop", "Flat_Broadcast"]
     best_playbook: Dict[str, str] = {}
     history: List[Dict[str, Any]] = []
 

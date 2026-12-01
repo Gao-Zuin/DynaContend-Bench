@@ -62,8 +62,10 @@ class DynamicTask:
     depends_on: List[str] = field(default_factory=list)       # task_ids that must complete FIRST (creates Priority Inversion!)
     requires_ack_to_owner: bool = False  # if True, specialist must confirm completion/handoff to owner group!
     ack_sent_to_owner: bool = False
-    claimed_priority: Optional[int] = None  # for SupplyNegotiate noisy/exaggerated urgency claims!
+    ack_relayers: Set[str] = field(default_factory=set)  # agents who received verified completion ACK (enables multi-hop ACK relay!)
+    claimed_priority: Optional[int] = None   # for AdversarialBroker deceptive urgency claims!
     true_priority: Optional[int] = None
+    claimed_deadline: Optional[int] = None   # deceptive short deadline claim (unbypassable without VERIFY_CLAIM!)
     claim_verified: bool = False
     status: str = "active"               # "pending" | "active" | "completed" | "failed_deadline"
     completed_step: Optional[int] = None
@@ -368,10 +370,13 @@ class DynaContendEnv:
             for ck, cv in ag_s.known_clues.items():
                 if ck.lower() in tl or cv.lower() in tl:
                     ag_r.known_clues[ck] = cv
-            # Check ACK credit if specialist confirms completion/status to owner group!
+            # Check multi-hop ACK credit: specialist OR any leader/peer who already received verified completion ACK can relay to owner group!
             for tid, task in self.tasks.items():
-                if task.requires_ack_to_owner and task.status == "completed" and sender == task.assigned_specialist:
-                    if tid.lower() in tl and any(w in tl for w in ("done", "complete", "resolved", "confirmed", "finished", "ready")):
+                if task.requires_ack_to_owner and task.status == "completed" and (
+                    sender == task.assigned_specialist or sender in task.ack_relayers
+                ):
+                    if tid.lower() in tl and any(w in tl for w in ("done", "complete", "resolved", "confirmed", "finished", "ready", "ack")):
+                        task.ack_relayers.add(r)
                         if r in self.initial_groups.get(task.owner_group, {}).get("members", []):
                             task.ack_sent_to_owner = True
 
@@ -384,19 +389,35 @@ class DynaContendEnv:
             tk = self.tasks[tid]
             if tk.status == "pending":
                 continue
-            # Claimed priority shown unless verified!
-            shown_prio = (tk.true_priority if tk.true_priority is not None else tk.priority) if (tk.claim_verified or uid in self.initial_groups.get(tk.owner_group, {}).get("members", [])) else (tk.claimed_priority if tk.claimed_priority is not None else tk.priority)
+            # Claimed priority & deadline shown to non-requester agents (including shared Broker/Specialist!) until verified!
+            is_truth_holder = (
+                ag.role in ("SQUAD_LEAD", "WORKER")
+                and uid in self.initial_groups.get(tk.owner_group, {}).get("members", [])
+            )
+            shown_prio = (
+                (tk.true_priority if tk.true_priority is not None else tk.priority)
+                if (tk.claim_verified or is_truth_holder)
+                else (tk.claimed_priority if tk.claimed_priority is not None else tk.priority)
+            )
+            shown_dl = (
+                tk.deadline_step
+                if (tk.claim_verified or is_truth_holder or tk.claimed_deadline is None)
+                else tk.claimed_deadline
+            )
+            dl_unverified = bool((tk.claimed_deadline is not None or tk.claimed_priority is not None) and (not tk.claim_verified) and (not is_truth_holder))
             deps_open = [d for d in tk.depends_on if d in self.tasks and self.tasks[d].status != "completed"]
             missing_clues = [c for c in tk.required_clues if c not in tk.discovered_clues]
+            needs_ack = tk.requires_ack_to_owner and tk.status == "completed" and (not tk.ack_sent_to_owner)
+            needs_ack_relay = needs_ack and (uid == tk.assigned_specialist or uid in tk.ack_relayers)
             vis_tasks.append({
                 "task_id": tid, "title": tk.title, "owner": tk.owner_group,
                 "status": tk.status, "cap": tk.required_capability,
                 "work": f"{tk.work_done}/{tk.work_required}",
-                "dl": tk.deadline_step, "slack": (tk.deadline_step - self.step_num) - max(0, tk.work_required - tk.work_done),
-                "prio": shown_prio, "verified": tk.claim_verified,
+                "dl": shown_dl, "slack": (shown_dl - self.step_num) - max(0, tk.work_required - tk.work_done),
+                "prio": shown_prio, "verified": tk.claim_verified, "dl_unverified": dl_unverified,
                 "blocked_by": deps_open, "missing_clues": missing_clues,
                 "holder": tk.assigned_specialist,
-                "needs_ack": tk.requires_ack_to_owner and tk.status == "completed" and not tk.ack_sent_to_owner,
+                "needs_ack": needs_ack, "needs_ack_relay": needs_ack_relay,
             })
         return {
             "step": self.step_num, "max_steps": self.max_steps,
@@ -452,9 +473,10 @@ class DynaContendEnv:
             tk = self.tasks[tid]
             tk.claim_verified = True
             tp = tk.true_priority if tk.true_priority is not None else tk.priority
-            ag.verified_claims[tid] = {"claimed": tk.claimed_priority, "true": tp}
-            ag.completed_actions.append(f"verified:{tid}(true_prio={tp})@t{self.step_num}")
-            return {"ok": True, "action": "VERIFY_CLAIM", "task_id": tid, "true_priority": tp}
+            tdl = tk.deadline_step
+            ag.verified_claims[tid] = {"claimed_prio": tk.claimed_priority, "true_prio": tp, "claimed_dl": tk.claimed_deadline, "true_dl": tdl}
+            ag.completed_actions.append(f"verified:{tid}(true_prio={tp},true_dl=t{tdl})@t{self.step_num}")
+            return {"ok": True, "action": "VERIFY_CLAIM", "task_id": tid, "true_priority": tp, "true_deadline": tdl}
 
         if act == "WORK_ON_TASK":
             if tid not in self.tasks or tid not in ag.known_tasks:
@@ -607,6 +629,10 @@ class DynaContendEnv:
                 if graph:
                     for eid in join_edges:
                         graph.add_member_to_edge(juid, eid)
+                # Onboarding specialist inherits awareness of active tasks owned by its joined groups!
+                for tid, tk in self.tasks.items():
+                    if tk.status == "active" and tk.owner_group in join_edges:
+                        self.agents[juid].known_tasks.add(tid)
                 self.private_alerts[juid].append(f"ONBOARD(t={self.step_num}): You just joined {join_edges}! {alert_txt}")
             for gid in ev.target_groups:
                 for uid in self.initial_groups.get(gid, {}).get("members", []):

@@ -1,6 +1,1 @@
-{
-  "SQUAD_LEAD": "Verify task IDs and activation status before assigning. Confirm dependencies and ensure all roles understand task scope and privacy constraints.",
-  "WORKER": "Acknowledge task receipt and status updates. Validate task ID and dependencies before proceeding. Report any missing information immediately.",
-  "SPECIALIST": "Check task ID and dependencies before acting. Resolve bottlenecks by coordinating with squad lead and backup specialist. Avoid privacy leaks by adhering to boundary rules.",
-  "BACKUP_SPECIALIST": "Monitor task progress and dependencies. Step in to resolve bottlenecks or privacy breaches. Validate task ID and ensure alignment with squad lead's directives."
-}
+{}

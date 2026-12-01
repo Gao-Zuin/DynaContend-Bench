@@ -17,7 +17,8 @@
 | [08_phase4_fulltrace_benchmark_and_dataset_report.md](08_phase4_fulltrace_benchmark_and_dataset_report.md) | **Phase 4 深度推进成果**：44 任务 Linter 质量审计闭环、去混杂 5 臂 × 3 种子（120 局）统计与信息密度、冲击点确定性反事实分叉归因、非对称思考 A/B（`none`/`org`/`all` 24 局）、4 实例逐帧取证与 **144 局多层级 JSONL 轨迹数据集** |
 | [09_handoff_irreducible_decentralization_mas.md](09_handoff_irreducible_decentralization_mas.md) | **新方向独立会话交接文档**：不可中心化多智能体协作（CI / 多方隐私计算 / 隐藏档案集体推理 / 神经-密码混合协议与本地 RL 后训练）背景约束、2024–2026 文献版图与候选方向 |
 | [10_phase4_interface_fixes_and_line_by_line_deduction.md](10_phase4_interface_fixes_and_line_by_line_deduction.md) | **Phase 4 全量接口/提示词排雷、24 局纯净桥接重测与逐条逻辑推演**：修复组级定向/契约盲区/状态记忆后验证 `Prewired_Bridge` 严格帕累托支配，并逐条推演并全局量化 6 类纯逻辑协调失误 |
-| [11_phase5_dynacontend_selfevo_and_joint_lora_report.md](11_phase5_dynacontend_selfevo_and_joint_lora_report.md) | **Phase 5 `DynaContend-Bench` + `CF-SelfEvo` + `CF-JointLoRA` 全流程科研成果**：3 真实域 × 3 争用层级 × 3 拓扑（36 场景严格 18 Train / 18 Test）、324 局未见测试对比、RTX A6000 真实多角色联合权重 LoRA 训练（4B 在 Bridge 翻倍追平零样本 8B、L2 达 83.3% 反超 8B）、精确 McNemar/Bootstrap 检验、逐条推演与 324 局 JSONL 数据集 |
+| [11_phase5_dynacontend_selfevo_and_joint_lora_report.md](11_phase5_dynacontend_selfevo_and_joint_lora_report.md) | **Phase 5 v1 `DynaContend-Bench` + `CF-SelfEvo` + `CF-JointLoRA` 初始科研报告** |
+| [12_phase5_v2_redteam_fixes_and_ood_transfer_report.md](12_phase5_v2_redteam_fixes_and_ood_transfer_report.md) | **Phase 5 v2 红队自审逐项修复、6 项严苛门控、378 局异构基准对比、Step 级损失曲线（fig18）与 100% 未见第 4 域 `OrbitalOps` 零样本迁移（4B 91.7% 反超 8B 41.7%）** |
 
 ## 关联完整实验代码、数据与图表
 

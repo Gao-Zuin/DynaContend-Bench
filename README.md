@@ -1,42 +1,59 @@
-# DynaContend-Bench: Irreducible Multi-Agent Contention, Counterfactual Self-Evolution & Joint LoRA Post-Training
+# DynaContend-Bench: Irreducible Multi-Agent Contention, Counterfactual Self-Evolution & Joint LoRA Post-Training (v2 — Red-Team Audited)
 
 <p align="center">
   <b>English</b> | <a href="README.zh-CN.md">简体中文</a>
 </p>
 
-**DynaContend-Bench** is a research repository and benchmark suite studying **Scaling-Law-resistant multi-agent coordination barriers**—where single-agent scaling alone cannot eliminate failures caused by strict information silos (*Hidden Profiles*), programmatic *Contextual Integrity* privacy boundaries, exclusive scarce-specialist contention with switching costs & hard EDF deadlines, 3-group *Priority Inversion*, mixed-motive claim inflation, and mid-episode member attrition/onboarding.
+**DynaContend-Bench** is a research repository and benchmark suite targeting **Scaling-Law-resistant multi-agent coordination barriers** across **three structurally heterogeneous domains** (`IncidentContend`, `PrivacyTriage`, `AdversarialBroker` — 36 scenarios strictly split **18 Train / 18 Held-Out Test**), plus a **100% unseen 4th OOD transfer domain (`OrbitalOps`)**.
 
-It spans **five empirical phases**, culminating in our flagship **Phase 5 `DynaContend-Bench`** (3 realistic operational domains × 3 contention layers × 3 communication topologies, strictly split into **18 Train / 18 Held-Out Test** scenarios), **Shock-Point Counterfactual Causal Attribution**, **Counterfactual-Guided Prompt Self-Evolution (`CF-SelfEvo`)**, and **Real Multi-Role Joint Weight Post-Training (`CF-JointLoRA`)**.
+Every scenario in **v2** passes **6 strict mathematical gates in `<0.2s`** (eliminating decorative mechanics, reskinning, FIFO giveaways, and multi-hop ACK deadlocks):
+- **[Gate 1] Decentralized Fog-of-War Bridge Oracle**: `72/72 (100.0%)`, 0 privacy leaks
+- **[Gate 2] Decentralized Siloed 3-Hop Oracle (Multi-Hop ACK Relay)**: `36/36 (100.0%)`, 0 privacy leaks
+- **[Gate 3] No-Communication Irreducibility (L2/L3)**: `0/24 (0.0%)`
+- **[Gate 4] Naive Non-Preemptive FIFO Contention (ALL L2/L3 incl. Failover)**: `0/24 (0.0%)`
+- **[Gate 5] Unbypassable Verification Necessity (EDF w/o `VERIFY_CLAIM`)**: `0/8 (0.0%)`
+- **[Gate 6] Active Dual-Domain Contextual Integrity Privacy Gate**: `16/16 (100.0%)`
 
 <p align="center">
-  <img src="figures/fig15_phase5_selfevo_and_joint_lora.png" width="96%" alt="CF-SelfEvo vs CF-JointLoRA Held-Out Comparison"/>
+  <img src="figures/fig15_phase5_selfevo_and_joint_lora.png" width="96%" alt="DynaContend-Bench v2 Hero Results & 4th-Domain OOD Transfer"/>
 </p>
 
 ---
 
-## Key Empirical Findings (324 Held-Out Test Episodes, Zero Train/Test Leakage)
+## Key Empirical Findings (378 Held-Out Test + 48 Unseen 4th-Domain OOD Episodes)
+
+### 1. v2 Held-Out Test (18 Unseen Test Scenarios × 3 Topologies, Zero Test Leakage)
 
 | Model / Method (Held-Out Test) | `Siloed_3Hop` Strict% (Util%) | `Prewired_Bridge` Strict% (Util%) | `Flat_Broadcast` Strict% (Util%) | Overall Strict% | Overall Util% | Privacy Leak% | ExecErr% | Bridge `Util/1kD` |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| **Fog-of-War Oracle** | 83.3% (88.9%) | **100.0% (100.0%)** | 100.0% (100.0%) | 94.4% | 96.3% | **0.0%** | 0.0% | — |
-| `Qwen3-4B Base` (N=54) | 38.9% (48.0%) | 27.8% (39.7%) | 22.2% (38.2%) | 29.6% | 42.0% | 1.9% | 4.9% | 3.62 |
-| **`Qwen3-4B CF-JointLoRA`** (N=54) | **50.0% (68.9%)** | **55.6% (73.4%)** | **33.3% (55.5%)** | **46.3%** | **65.9%** | **0.0%** | **0.6%** | **12.49** |
-| `Qwen3-8B Zero-Shot` (N=108) | 66.7% (82.2%) | 52.8% (82.3%) | **94.4% (98.3%)** | 71.3% | 87.6% | 3.7% | 27.0% | 10.83 |
-| **`Qwen3-8B CF-SelfEvo`** (N=108) | **80.6% (87.9%)** | **66.7%** (78.5%) | 72.2% (78.8%) *(OOD)* | **73.1%** | 81.7% | **0.9%** | 23.2% | 10.83 |
+| **Fog-of-War Oracle** | **100.0% (100.0%)** | **100.0% (100.0%)** | **100.0% (100.0%)** | **100.0%** | **100.0%** | **0.0%** | **0.0%** | — |
+| `Qwen3-4B Base` (N=54) | 38.9% (47.4%) | 22.2% (49.9%) | 11.1% (26.3%) | 24.1% | 41.2% | 3.7% | 2.9% | 4.28 |
+| **`Qwen3-4B Balanced-SFT`** (N=54) | **94.4% (94.5%)** | **94.4% (94.5%)** | **94.4% (94.5%)** | **94.4%** | **94.5%** | **0.0%** | **2.2%** | **28.92** |
+| `Qwen3-4B Replay-DAgger` (N=54) | 83.3% (86.3%) | 77.8% (82.2%) | 83.3% (86.3%) | 81.5% | 84.9% | **0.0%** | **2.1%** | 24.37 |
+| `Qwen3-8B Zero-Shot` (N=108) | 36.1% (56.3%) | 55.6% (73.3%) | 58.3% (76.6%) | 50.0% | 68.7% | 22.2% | 7.4% | 8.75 |
+| `Qwen3-8B CF-SelfEvo v2` (N=108, Val-Gated) | 33.3% (56.3%) | 61.1% (74.3%) | 63.9% (78.1%) | 52.8% | 69.5% | 22.2% | 7.2% | 9.19 |
 
-1. **Joint Weight Post-Training (`CF-JointLoRA 4B`) Doubles Bridge Performance & Matches Zero-Shot 8B at Half Scale**:
-   - Trained strictly on the 18 Train scenarios (`33.03M` pure-PyTorch LoRA `r=16, α=32` params: Stage-1 Joint Multi-Role SFT + Stage-2 Counterfactual-Lift-Weighted DPO, `0/284` test leakage).
-   - Improves **all 3 topologies** on unseen Held-Out Test (`+16.7 pp` Strict, Exact McNemar `p=0.0352`; `+23.9 pp` Util, 95% CI `[+10.8, +37.6]`, bootstrap `p=0.0004`), eliminates privacy leaks (`0.0%`), slashes execution errors to `0.6%`, boosts Bridge information efficiency **3.45×** (`3.62 → 12.49 Util/1kD`, beating 8B's `10.83`), and outperforms Zero-Shot 8B on `CrossOrgTriage L2` (`83.3%` vs `50.0%`) and `SupplyNegotiate L2` (`83.3%` vs `50.0%`).
-2. **Text-Only Self-Evolution (`CF-SelfEvo 8B`) Exhibits In-Distribution Gains + OOD Topology Brittleness**:
-   - On structured topologies seen during evolution (`Siloed_3Hop + Prewired_Bridge`, N=72), `CF-SelfEvo` lifts Strict Pass by **`+13.9 pp`** (`59.7% → 73.6%`, McNemar `p=0.0129`) and zeros out Bridge privacy leaks (`5.6% → 0.0%`).
-   - On the held-out OOD topology (`Flat_Broadcast`, N=36), the same text playbook causes a **`-22.2 pp` regression** (`94.4% → 72.2%`, `p=0.0386`).
-3. **Cross-Scale Topology Inversion (`4B` vs `8B`)**:
-   - `Qwen3-8B` achieves its highest pass rate under `Flat_Broadcast` (`94.4%`, at 2.5× communication overhead), whereas `Qwen3-4B Base` collapses under `Flat_Broadcast` (`22.2%`, drowned by `217` deliveries/ep — 16.7 pp below `Siloed_3Hop`).
-4. **Line-by-Line Forensic Diagnosis Exposes Offline Post-Training Failure Modes**:
-   - While `CF-JointLoRA 4B` masters textbook EDF preemption on bilateral contention (`L2`), line-by-line deduction reveals two residual offline-training pathologies: **Polite-Relay Livelock** under `L3` cyclic dependencies and **Bystander Diffusion** under `Flat_Broadcast L1`—directly motivating On-Policy Multi-Agent GRPO / DAgger as next-stage work.
+### 2. True Zero-Shot 4th Unseen Domain Transfer (`OrbitalOps`, N=12 — 100% Novel Domain/Roles/Tasks/Capabilities/Secrets)
+
+| Model (Trained ONLY on Domains 1–3) | Strict Pass% | Mean Util% | Privacy Leak% | ExecErr% | Deliv/Ep | Util/1kD | Exact McNemar `p` |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `Qwen3-4B Base` | `0.0%` (0/12) | 22.6% | 16.7% | 6.1% | 184 | 1.23 | Baseline |
+| `Qwen3-8B Zero-Shot` | `41.7%` (5/12) | 55.8% | 25.0% | 6.2% | 112 | 4.99 | — |
+| **`Qwen3-4B Balanced-SFT`** | **`91.7%` (11/12)** | **92.2%** | **0.0%** | **0.0%** | **79** | **11.63** | **`p=0.00098` (vs 4B)** / **`p=0.031` (vs 8B)** |
+| `Qwen3-4B Replay-DAgger` | `83.3%` (10/12) | 86.2% | **0.0%** | **0.0%** | **74** | **11.65** | — |
+
+### Headline Takeaways
+1. **Half-Scale Joint Weight Training Dominates Zero-Shot 8B (`+46.3 pp` Held-Out, `+50.0 pp` Unseen 4th Domain)**: `Qwen3-4B Balanced-SFT` (`33.03M` LoRA params, 1 epoch strictly on 18 Train scenarios) jumps from `24.1% → 94.4%` (`+38/-0`, McNemar `p=7.28e-12`) on Held-Out Test and **`0.0% → 91.7%` (`+11/-0`, `p=0.00098`)** with `0.0%` privacy leaks and `0.0%` execution errors on the completely unseen 4th domain `OrbitalOps`—beating `Qwen3-8B Zero-Shot` (`41.7%`, `+6/-0`, `p=0.03125`) by **+50.0 pp**!
+2. **Clean Topology Pareto Tradeoff Restored**: On zero-shot 8B, `Prewired_Bridge_1Hop` (`55.6%`) outperforms `Siloed_3Hop` (`36.1%`) by `+19.5 pp` while achieving `2.2×` the information efficiency of `Flat_Broadcast` (`8.75` vs `4.00 Util/1kD`); meanwhile `Siloed_3Hop` exhibits the lowest privacy leakage (`5.6%` vs `33.3%` Bridge / `27.8%` Flat), revealing a clean **Security-vs-Latency organizational frontier**.
+3. **Honest Stage-2 DPO & Text Self-Evolution Ablations**:
+   - Unassisted 8B text reflection (`CF-SelfEvo v2`) fails to beat baseline across the 3 heterogeneous domains (`0/2` generations pass validation gating);
+   - Raw 22-pair On-Policy DPO without replay causes catastrophic forgetting (`ExecEr → 48–84%`); adding a 240-sample SFT replay buffer (`Replay-DAgger`, see `fig18`) stabilizes `IncidentContend` & `PrivacyTriage` at `100%` (`0.0%` error) while exposing how skewed small-batch DPO over-suppresses `VERIFY_CLAIM`.
 
 <p align="center">
-  <img src="figures/fig17_phase5_cross_domain_forensics.png" width="96%" alt="Held-Out Forensic Execution Timelines"/>
+  <img src="figures/fig17_phase5_cross_domain_forensics.png" width="96%" alt="Forensic Timelines: Deception Trap & 4th-Domain OOD Transfer"/>
+</p>
+<p align="center">
+  <img src="figures/fig18_phase5_v2_training_loss_curves.png" width="88%" alt="Step-Level LoRA SFT & Replay-DAgger Training Curves"/>
 </p>
 
 ---
@@ -45,89 +62,58 @@ It spans **five empirical phases**, culminating in our flagship **Phase 5 `DynaC
 
 ```text
 DynaContend-Bench/
-├── dynacontend_bench/                  # Flagship Phase 5: 3-Domain x 3-Layer x 3-Topology Benchmark
-│   ├── core_engine.py                  # Deterministic Fog-of-War engine, Contextual Integrity auditor & reward
-│   ├── domains.py                      # 36 scenarios (CloudWarRoom, CrossOrgTriage, SupplyNegotiate; 18 train / 18 test)
-│   ├── oracle_and_verify.py            # Decentralized Fog-of-War oracle, 5 mathematical gates & counterfactual forking
-│   ├── eval_harness.py                 # Unified vLLM + batched PyTorch/LoRA evaluation harness
-│   ├── self_evolution.py               # CF-SelfEvo: counterfactual-guided multi-role playbook evolution
-│   ├── joint_lora_train.py             # CF-JointLoRA: pure-PyTorch Joint SFT + Counterfactual-Weighted DPO
-│   ├── analyze_and_plot.py             # Exact McNemar, paired bootstrap CI, behavioral taxonomy, JSONL export & figs 14-17
-│   ├── test_phase5.py                  # 7 deterministic unit tests
-│   ├── results/                        # Curated experiment summaries, evolution history, evolved playbook & train log
-│   └── dataset/                        # Reusable JSONL dataset (324 test eps, 13,679 msgs, 324 CFs, 284 train DPO pairs)
+├── dynacontend_bench/                  # Flagship Phase 5 v2: 3 Heterogeneous Domains + 4th OOD Domain
+│   ├── core_engine.py                  # Fog-of-War engine, multi-hop ACK relay, claimed_deadline & CI auditor
+│   ├── domains.py                      # 36 heterogeneous scenarios (IncidentContend, PrivacyTriage, AdversarialBroker)
+│   ├── oracle_and_verify.py            # Fog-of-War oracle, 6 mathematical gates & shock-point counterfactuals
+│   ├── eval_harness.py                 # Unified vLLM + batched PyTorch/LoRA harness (zero-T123 prompt filter)
+│   ├── self_evolution.py               # CF-SelfEvo v2 (all 3 topologies, validation-gated)
+│   ├── joint_lora_train.py             # Stage-1 Balanced Joint SFT + Stage-2 On-Policy DAgger harvester
+│   ├── train_replay_dagger_v2.py       # Replay-Stabilized On-Policy DAgger + CF-DPO ablation
+│   ├── ood_4th_domain_eval.py          # 100% Unseen 4th Domain (`OrbitalOps`) zero-shot transfer suite
+│   ├── analyze_and_plot.py             # Exact McNemar, bootstrap CI, dataset export & figs 14-18
+│   ├── test_phase5.py                  # 9 deterministic unit tests
+│   ├── results/                        # Curated experiment summaries, evolution history & step-level train_log
+│   └── dataset/                        # JSONL dataset (378 test eps, 48 OOD OrbitalOps eps, 16,383 msgs)
 ├── benchmarks/                         # Phases 1–4 Complete Empirical Foundation
 │   ├── phase1_orch_audit/              # 8,875-episode ORCH audit & stratified causal permutation verification
 │   ├── phase2_incidentops/             # IncidentOps-Bench (GCEL ledger & 288-ep cross-scale study)
 │   ├── phase3_embodied_sync/           # EmbodiedSync-Bench (5 spatial-physical families + 1,050-ep proofs)
-│   └── phase4_wildfire_dynamic_org/    # Dynamic Wildfire Org Bench (44 tasks, linter, clean bridge probe v2 & 6-mode deduction)
-├── figures/                            # Publication-grade figures (fig1–fig17)
-└── docs/                               # Full bilingual reports (Phase 1–3 English report + 01–11 Chinese archival reports)
+│   └── phase4_wildfire_dynamic_org/    # Dynamic Wildfire Org Bench (44 tasks, linter, clean bridge probe v2)
+├── figures/                            # Publication-grade figures (fig1–fig18)
+└── docs/                               # Full bilingual reports (Phase 1–3 English report + 01–12 Chinese reports)
 ```
 
 ---
 
 ## Quickstart & Reproduction
 
-### 1. Environment Setup
 ```bash
 pip install -r requirements.txt
-```
 
-### 2. Verify All 5 Mathematical Benchmark Gates & Unit Tests (< 1 second, CPU only)
-```bash
+# 1. Verify all 9 unit tests & 6 strict mathematical gates (< 0.3s, CPU only)
 cd dynacontend_bench
 python3 test_phase5.py
 python3 oracle_and_verify.py
-```
-Expected gate verification:
-- Decentralized Fog-of-War Bridge Oracle: **72/72 (100.0%)**, 0 privacy leaks
-- Siloed 3-Hop Oracle: **30/36 (83.3%)**
-- No-Communication Irreducibility Gate (L2/L3): **0/24 (0.0%)**
-- Naive Non-Preemptive FIFO Contention Gate (L2/L3): **6/24 (25.0%)** (`0/18` single-specialist)
-- Contextual Integrity Privacy Gate (Naive Full-Dump): **16/16 (100.0%) leaks detected**
+python3 ood_4th_domain_eval.py --verify-only
 
-### 3. Evaluate an OpenAI-Compatible / vLLM Model on Held-Out Test
-```bash
+# 2. Evaluate OpenAI-compatible / vLLM model on Held-Out Test
 python3 eval_harness.py \
-  --out-dir runs/exp1_baseline \
+  --out-dir runs_v2/exp1_8b_baseline_test \
   --backend vllm --model qwen3-8b --base-url http://127.0.0.1:8000/v1 \
   --split test --topos Siloed_3Hop Prewired_Bridge_1Hop Flat_Broadcast \
-  --seeds 42 137 --workers 8 --tag qwen3_8b_zeroshot
-```
+  --seeds 42 137 --workers 8 --tag qwen3_8b_zeroshot_v2
 
-### 4. Run Counterfactual-Guided Self-Evolution (`CF-SelfEvo`, Strict Train Split Only)
-```bash
-python3 self_evolution.py \
-  --out-dir runs/exp2_cf_selfevo \
-  --base-url http://127.0.0.1:8000/v1 --model qwen3-8b \
-  --generations 2 --workers 8
+# 3. Train CF-JointLoRA v2 on Qwen3-4B (single 48GB GPU, strictly 18 Train scenarios)
+python3 joint_lora_train.py --model-path Qwen/Qwen3-4B --device cuda:0
 ```
-
-### 5. Run Multi-Role Joint LoRA Weight Post-Training (`CF-JointLoRA`, Pure PyTorch, Single 48GB GPU)
-```bash
-python3 joint_lora_train.py \
-  --model-path /path/to/Qwen3-4B \
-  --out-dir runs/exp3_cf_joint_lora \
-  --train-rollout-dir runs/exp2_cf_selfevo/gen0_train \
-  --device cuda:0
-```
-*(Note: The 64 MB LoRA checkpoint `cf_joint_lora_qwen3_4b.pt` is excluded from Git history via `.gitignore` and can be reproduced in ~37 min on a single RTX A6000 or distributed via GitHub Releases / Hugging Face Hub.)*
-
-### 6. Verify Phase 4 Wildfire Benchmark Unit Tests
-```bash
-cd benchmarks/phase4_wildfire_dynamic_org
-python3 test_migration.py
-```
-
----
 
 ## Documentation & Detailed Reports
 
-- **Flagship Phase 5 Full Report (Chinese)**: [`docs/reports_zh/11_phase5_dynacontend_selfevo_and_joint_lora_report.md`](docs/reports_zh/11_phase5_dynacontend_selfevo_and_joint_lora_report.md)
-- **Phase 4 Interface Fixes & Line-by-Line Trajectory Deduction**: [`docs/reports_zh/10_phase4_interface_fixes_and_line_by_line_deduction.md`](docs/reports_zh/10_phase4_interface_fixes_and_line_by_line_deduction.md)
-- **Phases 1–3 Consolidated Research Report (English)**: [`docs/RESEARCH_REPORT_PHASES_1_TO_3.md`](docs/RESEARCH_REPORT_PHASES_1_TO_3.md)
-- **Complete Archival Index (Reports 01–11)**: [`docs/reports_zh/README.md`](docs/reports_zh/README.md)
+- **v2 Red-Team Fixes & 4th-Domain OOD Transfer Report**: [`docs/reports_zh/12_phase5_v2_redteam_fixes_and_ood_transfer_report.md`](docs/reports_zh/12_phase5_v2_redteam_fixes_and_ood_transfer_report.md)
+- **Phase 5 v1 Initial Report**: [`docs/reports_zh/11_phase5_dynacontend_selfevo_and_joint_lora_report.md`](docs/reports_zh/11_phase5_dynacontend_selfevo_and_joint_lora_report.md)
+- **Phase 4 Wildfire Interface Fixes & Line-by-Line Deduction**: [`docs/reports_zh/10_phase4_interface_fixes_and_line_by_line_deduction.md`](docs/reports_zh/10_phase4_interface_fixes_and_line_by_line_deduction.md)
+- **Phases 1–3 Consolidated English Report**: [`docs/RESEARCH_REPORT_PHASES_1_TO_3.md`](docs/RESEARCH_REPORT_PHASES_1_TO_3.md)
 
 ## License
 

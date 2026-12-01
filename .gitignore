@@ -20,6 +20,7 @@ env/
 
 # Raw scratch evaluation trajectories (curated summaries & JSONL datasets are tracked)
 runs/
+runs_v2/
 *.log
 /tmp/
 
