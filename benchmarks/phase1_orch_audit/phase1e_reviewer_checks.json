@@ -1,0 +1,88 @@
+{
+  "hmas_replan_r": 0.05226188773380275,
+  "hmas_matched_pairs": 37,
+  "hmas_succ_rps": 0.8778801080002452,
+  "hmas_fail_rps": 0.9435392535392535,
+  "cost_efficiency": {
+    "Embodied": {
+      "comp": 0.16,
+      "exprog": 0.5648544146825396,
+      "tok_M": 18.700325034000002,
+      "comp_per_10M": 0.08556001016511529,
+      "exprog_per_10M": 0.3020559341378021
+    },
+    "COELA": {
+      "comp": 0.121,
+      "exprog": 0.41778670634920634,
+      "tok_M": 7.9529024349999995,
+      "comp_per_10M": 0.1521457115675027,
+      "exprog_per_10M": 0.5253260803383744
+    },
+    "CAMON": {
+      "comp": 0.225,
+      "exprog": 0.5288040674603175,
+      "tok_M": 20.151012566,
+      "comp_per_10M": 0.11165692009920809,
+      "exprog_per_10M": 0.26242059337134627
+    },
+    "HMAS_2": {
+      "comp": 0.092,
+      "exprog": 0.3588645833333334,
+      "tok_M": 24.915740409,
+      "comp_per_10M": 0.03692444956071544,
+      "exprog_per_10M": 0.14403127398281337
+    },
+    "WILDFIRE": {
+      "comp": 0.372,
+      "exprog": 0.7044595734126984,
+      "tok_M": 6.834013445,
+      "comp_per_10M": 0.5443360669302868,
+      "exprog_per_10M": 1.0308138535023008
+    }
+  },
+  "unfinished_add_total": 355,
+  "unfinished_add_ge10_steps_left": 304,
+  "unfinished_add_ge10_zero_primary_prog": 272,
+  "unfinished_add_top_tasks": [
+    [
+      "Suppress_Fire_Contain_Water_Source",
+      117
+    ],
+    [
+      "Suppress_Fire_Extinguish_Second_Fire",
+      95
+    ],
+    [
+      "Suppress_Fire_Contain",
+      45
+    ],
+    [
+      "Suppress_Fire_Extinguish",
+      24
+    ],
+    [
+      "Scale_Level_Complex",
+      14
+    ],
+    [
+      "Suppress_Fire_Locate_Deploy_Suppress",
+      12
+    ],
+    [
+      "Rescue_Civilians_Surprise",
+      11
+    ],
+    [
+      "Suppress_Fire_Extinguish_Rapid_Growth",
+      7
+    ],
+    [
+      "Scale_Level_Simple",
+      7
+    ],
+    [
+      "Full_Game",
+      5
+    ]
+  ]
+}

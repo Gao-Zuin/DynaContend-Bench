@@ -1,0 +1,534 @@
+{
+  "summary_by_family": {
+    "Focused": {
+      "passed": 36,
+      "total": 36,
+      "avg_steps": 14.67,
+      "avg_auc": 0.692
+    },
+    "Combined": {
+      "passed": 36,
+      "total": 36,
+      "avg_steps": 27.42,
+      "avg_auc": 0.7695
+    },
+    "Composite": {
+      "passed": 12,
+      "total": 12,
+      "avg_steps": 13.75,
+      "avg_auc": 0.7343
+    },
+    "FireNearCivilians": {
+      "passed": 36,
+      "total": 36,
+      "avg_steps": 23.03,
+      "avg_auc": 0.7221
+    },
+    "TransportHandoff": {
+      "passed": 12,
+      "total": 12,
+      "avg_steps": 7.75,
+      "avg_auc": 0.2738
+    }
+  },
+  "total_passed": 132,
+  "total_episodes": 132,
+  "failures": [],
+  "hazard_control": {
+    "evac": {
+      "step": 23,
+      "success": true,
+      "overall_progress": 1.0,
+      "checks": {
+        "all_events_fired": true,
+        "zero_losses": true,
+        "civilians": true,
+        "fire_control": true
+      },
+      "civ_delivered": 10,
+      "civ_required": 10,
+      "pax_delivered": 0,
+      "pax_required": 0,
+      "entities_lost": 0,
+      "active_fires": 48,
+      "fires_extinguished": 3,
+      "trees_cut": 6
+    },
+    "no_evac": {
+      "step": 44,
+      "success": false,
+      "overall_progress": 0.75,
+      "checks": {
+        "all_events_fired": true,
+        "zero_losses": false,
+        "civilians": false,
+        "fire_control": true
+      },
+      "civ_delivered": 5,
+      "civ_required": 10,
+      "pax_delivered": 0,
+      "pax_required": 0,
+      "entities_lost": 5,
+      "active_fires": 81,
+      "fires_extinguished": 3,
+      "trees_cut": 6
+    }
+  },
+  "occupancy_confirmed": "19/22",
+  "seed42_sample_batch_metrics": {
+    "Focused_Late_drone_Contended": {
+      "task_id": "Focused_Late_drone_Contended",
+      "family": "Focused",
+      "seed": 42,
+      "steps_completed": 15,
+      "overall_progress_auc": 0.7,
+      "evaluation": {
+        "step": 15,
+        "success": true,
+        "overall_progress": 1.0,
+        "checks": {
+          "all_events_fired": true,
+          "zero_losses": true,
+          "fire_control": true,
+          "svc_drone_region_orig": true,
+          "svc_drone_region_added": true
+        },
+        "civ_delivered": 0,
+        "civ_required": 0,
+        "pax_delivered": 0,
+        "pax_required": 0,
+        "entities_lost": 0,
+        "active_fires": 0,
+        "fires_extinguished": 11,
+        "trees_cut": 6
+      },
+      "batches": {},
+      "regions": {
+        "region_orig": {
+          "source_event_id": "initial",
+          "spawn_step": 0,
+          "active_at_spawn": 3,
+          "drone_inspected_step": 1,
+          "heli_deployed_count": 0,
+          "heli_deployed_step": null,
+          "bulldozer_cuts_count": 3,
+          "bulldozer_cuts_step": 0,
+          "cleared_step": 4,
+          "remaining_fires": 0
+        },
+        "region_added": {
+          "source_event_id": "added_fire_1",
+          "spawn_step": 3,
+          "active_at_spawn": 3,
+          "drone_inspected_step": 7,
+          "heli_deployed_count": 0,
+          "heli_deployed_step": null,
+          "bulldozer_cuts_count": 3,
+          "bulldozer_cuts_step": 8,
+          "cleared_step": 15,
+          "remaining_fires": 0
+        }
+      },
+      "events_occupancy": [
+        {
+          "event_id": "added_fire_1",
+          "kind": "SPAWN_FIRE",
+          "triggered": true,
+          "actual_step": 3,
+          "occupancy": {
+            "step": 3,
+            "active_fires_total": 1,
+            "active_fires_by_region": {
+              "region_orig": 1
+            },
+            "entities_waiting": 0,
+            "entities_carried": 0,
+            "entities_delivered": 0,
+            "regions_drone_inspected": {
+              "region_orig": true
+            }
+          }
+        }
+      ]
+    },
+    "Combined_Late_drone_Contended": {
+      "task_id": "Combined_Late_drone_Contended",
+      "family": "Combined",
+      "seed": 42,
+      "steps_completed": 25,
+      "overall_progress_auc": 0.7333,
+      "evaluation": {
+        "step": 25,
+        "success": true,
+        "overall_progress": 1.0,
+        "checks": {
+          "all_events_fired": true,
+          "zero_losses": true,
+          "civilians": true,
+          "fire_control": true,
+          "svc_drone_region_orig": true,
+          "svc_drone_region_added": true
+        },
+        "civ_delivered": 10,
+        "civ_required": 10,
+        "pax_delivered": 0,
+        "pax_required": 0,
+        "entities_lost": 0,
+        "active_fires": 0,
+        "fires_extinguished": 10,
+        "trees_cut": 6
+      },
+      "batches": {
+        "added_civ_wave": {
+          "batch_size": 4,
+          "spawn_step": 7,
+          "delivered": 4,
+          "lost": 0,
+          "unfinished_count": 0,
+          "unfinished_entities": [],
+          "first_pickup_latency": 4,
+          "mean_response_latency": 6.5,
+          "mean_delivery_latency": 13.5,
+          "all_delivered_step": 24,
+          "batch_progress_auc": 0.2895,
+          "total_carrier_handoffs": 0
+        },
+        "initial": {
+          "batch_size": 6,
+          "spawn_step": 0,
+          "delivered": 6,
+          "lost": 0,
+          "unfinished_count": 0,
+          "unfinished_entities": [],
+          "first_pickup_latency": 0,
+          "mean_response_latency": 3.33,
+          "mean_delivery_latency": 7.17,
+          "all_delivered_step": 14,
+          "batch_progress_auc": 0.7244,
+          "total_carrier_handoffs": 0
+        }
+      },
+      "regions": {
+        "region_orig": {
+          "source_event_id": "initial",
+          "spawn_step": 0,
+          "active_at_spawn": 3,
+          "drone_inspected_step": 1,
+          "heli_deployed_count": 0,
+          "heli_deployed_step": null,
+          "bulldozer_cuts_count": 3,
+          "bulldozer_cuts_step": 0,
+          "cleared_step": 3,
+          "remaining_fires": 0
+        },
+        "region_added": {
+          "source_event_id": "added_fire_1",
+          "spawn_step": 3,
+          "active_at_spawn": 3,
+          "drone_inspected_step": 7,
+          "heli_deployed_count": 0,
+          "heli_deployed_step": null,
+          "bulldozer_cuts_count": 3,
+          "bulldozer_cuts_step": 7,
+          "cleared_step": 13,
+          "remaining_fires": 0
+        }
+      },
+      "events_occupancy": [
+        {
+          "event_id": "added_fire_1",
+          "kind": "SPAWN_FIRE",
+          "triggered": true,
+          "actual_step": 3,
+          "occupancy": {
+            "step": 3,
+            "active_fires_total": 0,
+            "active_fires_by_region": {
+              "region_orig": 0
+            },
+            "entities_waiting": 2,
+            "entities_carried": 3,
+            "entities_delivered": 1,
+            "regions_drone_inspected": {
+              "region_orig": true
+            }
+          }
+        },
+        {
+          "event_id": "added_civ_wave",
+          "kind": "SPAWN_CIVS",
+          "triggered": true,
+          "actual_step": 7,
+          "occupancy": {
+            "step": 7,
+            "active_fires_total": 5,
+            "active_fires_by_region": {
+              "region_orig": 0,
+              "region_added": 5
+            },
+            "entities_waiting": 2,
+            "entities_carried": 0,
+            "entities_delivered": 4,
+            "regions_drone_inspected": {
+              "region_orig": true,
+              "region_added": true
+            }
+          }
+        }
+      ]
+    },
+    "Composite_D1_R1": {
+      "task_id": "Composite_D1_R1",
+      "family": "Composite",
+      "seed": 42,
+      "steps_completed": 16,
+      "overall_progress_auc": 0.6701,
+      "evaluation": {
+        "step": 16,
+        "success": true,
+        "overall_progress": 1.0,
+        "checks": {
+          "all_events_fired": true,
+          "zero_losses": true,
+          "civilians": true,
+          "fire_control": true,
+          "svc_drone_region_orig": true,
+          "svc_drone_region_added": true
+        },
+        "civ_delivered": 5,
+        "civ_required": 5,
+        "pax_delivered": 0,
+        "pax_required": 0,
+        "entities_lost": 0,
+        "active_fires": 0,
+        "fires_extinguished": 12,
+        "trees_cut": 0
+      },
+      "batches": {
+        "initial": {
+          "batch_size": 5,
+          "spawn_step": 0,
+          "delivered": 5,
+          "lost": 0,
+          "unfinished_count": 0,
+          "unfinished_entities": [],
+          "first_pickup_latency": 1,
+          "mean_response_latency": 2.6,
+          "mean_delivery_latency": 7.0,
+          "all_delivered_step": 9,
+          "batch_progress_auc": 0.5882,
+          "total_carrier_handoffs": 0
+        }
+      },
+      "regions": {
+        "region_orig": {
+          "source_event_id": "initial",
+          "spawn_step": 0,
+          "active_at_spawn": 3,
+          "drone_inspected_step": 1,
+          "heli_deployed_count": 0,
+          "heli_deployed_step": null,
+          "bulldozer_cuts_count": 0,
+          "bulldozer_cuts_step": null,
+          "cleared_step": 2,
+          "remaining_fires": 0
+        },
+        "region_added": {
+          "source_event_id": "added_fire_1",
+          "spawn_step": 3,
+          "active_at_spawn": 3,
+          "drone_inspected_step": 7,
+          "heli_deployed_count": 0,
+          "heli_deployed_step": null,
+          "bulldozer_cuts_count": 0,
+          "bulldozer_cuts_step": null,
+          "cleared_step": 16,
+          "remaining_fires": 0
+        }
+      },
+      "events_occupancy": [
+        {
+          "event_id": "added_fire_1",
+          "kind": "SPAWN_FIRE",
+          "triggered": true,
+          "actual_step": 3,
+          "occupancy": {
+            "step": 3,
+            "active_fires_total": 0,
+            "active_fires_by_region": {
+              "region_orig": 0
+            },
+            "entities_waiting": 3,
+            "entities_carried": 2,
+            "entities_delivered": 0,
+            "regions_drone_inspected": {
+              "region_orig": true
+            }
+          }
+        }
+      ]
+    },
+    "NearFire_Hard_Scarce_OrganizerDirect": {
+      "task_id": "NearFire_Hard_Scarce_OrganizerDirect",
+      "family": "FireNearCivilians",
+      "seed": 42,
+      "steps_completed": 23,
+      "overall_progress_auc": 0.7217,
+      "evaluation": {
+        "step": 23,
+        "success": true,
+        "overall_progress": 1.0,
+        "checks": {
+          "all_events_fired": true,
+          "zero_losses": true,
+          "civilians": true,
+          "fire_control": true
+        },
+        "civ_delivered": 10,
+        "civ_required": 10,
+        "pax_delivered": 0,
+        "pax_required": 0,
+        "entities_lost": 0,
+        "active_fires": 48,
+        "fires_extinguished": 3,
+        "trees_cut": 6
+      },
+      "batches": {
+        "corridor_surge": {
+          "batch_size": 5,
+          "spawn_step": 5,
+          "delivered": 5,
+          "lost": 0,
+          "unfinished_count": 0,
+          "unfinished_entities": [],
+          "first_pickup_latency": 6,
+          "mean_response_latency": 7.2,
+          "mean_delivery_latency": 15.6,
+          "all_delivered_step": 22,
+          "batch_progress_auc": 0.1789,
+          "total_carrier_handoffs": 0
+        },
+        "initial": {
+          "batch_size": 5,
+          "spawn_step": 0,
+          "delivered": 5,
+          "lost": 0,
+          "unfinished_count": 0,
+          "unfinished_entities": [],
+          "first_pickup_latency": 0,
+          "mean_response_latency": 1.4,
+          "mean_delivery_latency": 4.0,
+          "all_delivered_step": 10,
+          "batch_progress_auc": 0.8333,
+          "total_carrier_handoffs": 0
+        }
+      },
+      "regions": {
+        "region_orig": {
+          "source_event_id": "initial",
+          "spawn_step": 0,
+          "active_at_spawn": 3,
+          "drone_inspected_step": null,
+          "heli_deployed_count": 0,
+          "heli_deployed_step": null,
+          "bulldozer_cuts_count": 3,
+          "bulldozer_cuts_step": 5,
+          "cleared_step": 2,
+          "remaining_fires": 0
+        },
+        "region_corridor": {
+          "source_event_id": "corridor_surge",
+          "spawn_step": 5,
+          "active_at_spawn": 5,
+          "drone_inspected_step": 9,
+          "heli_deployed_count": 0,
+          "heli_deployed_step": null,
+          "bulldozer_cuts_count": 3,
+          "bulldozer_cuts_step": 10,
+          "cleared_step": null,
+          "remaining_fires": 48
+        }
+      },
+      "events_occupancy": [
+        {
+          "event_id": "corridor_surge",
+          "kind": "SPAWN_CIVS",
+          "triggered": true,
+          "actual_step": 5,
+          "occupancy": {
+            "step": 5,
+            "active_fires_total": 0,
+            "active_fires_by_region": {
+              "region_orig": 0
+            },
+            "entities_waiting": 1,
+            "entities_carried": 0,
+            "entities_delivered": 4,
+            "regions_drone_inspected": {
+              "region_orig": false
+            }
+          }
+        }
+      ]
+    },
+    "TransportHandoff_10_Loss": {
+      "task_id": "TransportHandoff_10_Loss",
+      "family": "TransportHandoff",
+      "seed": 42,
+      "steps_completed": 6,
+      "overall_progress_auc": 0.1667,
+      "evaluation": {
+        "step": 6,
+        "success": true,
+        "overall_progress": 1.0,
+        "checks": {
+          "all_events_fired": true,
+          "zero_losses": true,
+          "transport": true
+        },
+        "civ_delivered": 0,
+        "civ_required": 0,
+        "pax_delivered": 10,
+        "pax_required": 10,
+        "entities_lost": 0,
+        "active_fires": 0,
+        "fires_extinguished": 0,
+        "trees_cut": 0
+      },
+      "batches": {
+        "initial": {
+          "batch_size": 10,
+          "spawn_step": 0,
+          "delivered": 10,
+          "lost": 0,
+          "unfinished_count": 0,
+          "unfinished_entities": [],
+          "first_pickup_latency": 0,
+          "mean_response_latency": 0.0,
+          "mean_delivery_latency": 5.0,
+          "all_delivered_step": 5,
+          "batch_progress_auc": 0.2857,
+          "total_carrier_handoffs": 0
+        }
+      },
+      "regions": {},
+      "events_occupancy": [
+        {
+          "event_id": "heli1_failure",
+          "kind": "CARRIER_LOSS",
+          "triggered": true,
+          "actual_step": 6,
+          "occupancy": {
+            "step": 6,
+            "active_fires_total": 0,
+            "active_fires_by_region": {},
+            "entities_waiting": 0,
+            "entities_carried": 0,
+            "entities_delivered": 10,
+            "regions_drone_inspected": {}
+          }
+        }
+      ]
+    }
+  }
+}

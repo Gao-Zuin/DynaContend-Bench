@@ -1,0 +1,415 @@
+{
+  "kb_asymmetry": {
+    "0_task_rules (Cut_Trees)": {
+      "n_triples": 480,
+      "Embodied": {
+        "completion": 0.17291666666666666,
+        "progress": 0.44915773809523807
+      },
+      "COELA": {
+        "completion": 0.15416666666666667,
+        "progress": 0.406296626984127
+      },
+      "CAMON": {
+        "completion": 0.2916666666666667,
+        "progress": 0.4820628306878307
+      },
+      "HMAS_2": {
+        "completion": 0.08125,
+        "progress": 0.3225486111111111
+      },
+      "WILDFIRE": {
+        "completion": 0.4125,
+        "progress": 0.5944530423280424
+      }
+    },
+    "1-2_task_rules (Scout/Transport/Rescue_S)": {
+      "n_triples": 200,
+      "Embodied": {
+        "completion": 0.375,
+        "progress": 0.5541666666666667
+      },
+      "COELA": {
+        "completion": 0.235,
+        "progress": 0.35958333333333337
+      },
+      "CAMON": {
+        "completion": 0.425,
+        "progress": 0.5108333333333334
+      },
+      "HMAS_2": {
+        "completion": 0.265,
+        "progress": 0.31375
+      },
+      "WILDFIRE": {
+        "completion": 0.615,
+        "progress": 0.7320833333333333
+      }
+    },
+    "3+_task_rules (Fire/Complex_Rescue/Full)": {
+      "n_triples": 320,
+      "Embodied": {
+        "completion": 0.00625,
+        "progress": 0.10961805555555555
+      },
+      "COELA": {
+        "completion": 0.0,
+        "progress": 0.0013888888888888887
+      },
+      "CAMON": {
+        "completion": 0.0,
+        "progress": 0.015243055555555555
+      },
+      "HMAS_2": {
+        "completion": 0.0,
+        "progress": 0.0378125
+      },
+      "WILDFIRE": {
+        "completion": 0.159375,
+        "progress": 0.2784375
+      }
+    }
+  },
+  "exec_error_table": {
+    "deepseek": {
+      "Embodied": {
+        "exec_steps": 35353,
+        "errors": 15,
+        "rate": 0.00042429213928096626
+      },
+      "COELA": {
+        "exec_steps": 35754,
+        "errors": 23,
+        "rate": 0.0006432846674497958
+      },
+      "CAMON": {
+        "exec_steps": 32690,
+        "errors": 91,
+        "rate": 0.00278372591006424
+      },
+      "HMAS_2": {
+        "exec_steps": 35642,
+        "errors": 596,
+        "rate": 0.016721845014308963
+      },
+      "WILDFIRE": {
+        "exec_steps": 33085,
+        "errors": 0,
+        "rate": 0.0
+      }
+    },
+    "ernie": {
+      "Embodied": {
+        "exec_steps": 40121,
+        "errors": 27424,
+        "rate": 0.6835323147478877
+      },
+      "COELA": {
+        "exec_steps": 38189,
+        "errors": 10237,
+        "rate": 0.26806148367330906
+      },
+      "CAMON": {
+        "exec_steps": 39590,
+        "errors": 17816,
+        "rate": 0.4500126294518818
+      },
+      "HMAS_2": {
+        "exec_steps": 39411,
+        "errors": 18595,
+        "rate": 0.471822587602446
+      },
+      "WILDFIRE": {
+        "exec_steps": 33393,
+        "errors": 0,
+        "rate": 0.0
+      }
+    },
+    "gemma": {
+      "Embodied": {
+        "exec_steps": 30723,
+        "errors": 171,
+        "rate": 0.0055658627087198514
+      },
+      "COELA": {
+        "exec_steps": 30987,
+        "errors": 102,
+        "rate": 0.0032917029722141543
+      },
+      "CAMON": {
+        "exec_steps": 32491,
+        "errors": 25,
+        "rate": 0.0007694438459881198
+      },
+      "HMAS_2": {
+        "exec_steps": 37535,
+        "errors": 854,
+        "rate": 0.022752098041827627
+      },
+      "WILDFIRE": {
+        "exec_steps": 29094,
+        "errors": 0,
+        "rate": 0.0
+      }
+    },
+    "glm": {
+      "Embodied": {
+        "exec_steps": 34037,
+        "errors": 0,
+        "rate": 0.0
+      },
+      "COELA": {
+        "exec_steps": 33769,
+        "errors": 1,
+        "rate": 2.9612958630696793e-05
+      },
+      "CAMON": {
+        "exec_steps": 33362,
+        "errors": 2,
+        "rate": 5.994844433786943e-05
+      },
+      "HMAS_2": {
+        "exec_steps": 38664,
+        "errors": 5,
+        "rate": 0.00012931926339747568
+      },
+      "WILDFIRE": {
+        "exec_steps": 30655,
+        "errors": 0,
+        "rate": 0.0
+      }
+    },
+    "gpt": {
+      "Embodied": {
+        "exec_steps": 38214,
+        "errors": 8579,
+        "rate": 0.2244988747579421
+      },
+      "COELA": {
+        "exec_steps": 36861,
+        "errors": 1096,
+        "rate": 0.029733322481755784
+      },
+      "CAMON": {
+        "exec_steps": 37303,
+        "errors": 747,
+        "rate": 0.020025199045653166
+      },
+      "HMAS_2": {
+        "exec_steps": 39053,
+        "errors": 10094,
+        "rate": 0.2584692597239649
+      },
+      "WILDFIRE": {
+        "exec_steps": 29704,
+        "errors": 0,
+        "rate": 0.0
+      }
+    },
+    "llama": {
+      "Embodied": {
+        "exec_steps": 36824,
+        "errors": 5,
+        "rate": 0.00013578101238322833
+      },
+      "COELA": {
+        "exec_steps": 36972,
+        "errors": 11,
+        "rate": 0.0002975224494211836
+      },
+      "CAMON": {
+        "exec_steps": 36805,
+        "errors": 30,
+        "rate": 0.0008151066431191414
+      },
+      "HMAS_2": {
+        "exec_steps": 37413,
+        "errors": 1100,
+        "rate": 0.02940154491754203
+      },
+      "WILDFIRE": {
+        "exec_steps": 30721,
+        "errors": 0,
+        "rate": 0.0
+      }
+    },
+    "nemotron": {
+      "Embodied": {
+        "exec_steps": 37788,
+        "errors": 3,
+        "rate": 7.939028262940616e-05
+      },
+      "COELA": {
+        "exec_steps": 37670,
+        "errors": 1,
+        "rate": 2.654632333421821e-05
+      },
+      "CAMON": {
+        "exec_steps": 36151,
+        "errors": 22,
+        "rate": 0.0006085585460983098
+      },
+      "HMAS_2": {
+        "exec_steps": 39387,
+        "errors": 0,
+        "rate": 0.0
+      },
+      "WILDFIRE": {
+        "exec_steps": 30576,
+        "errors": 0,
+        "rate": 0.0
+      }
+    },
+    "qwen": {
+      "Embodied": {
+        "exec_steps": 35617,
+        "errors": 17,
+        "rate": 0.00047730016565123394
+      },
+      "COELA": {
+        "exec_steps": 34590,
+        "errors": 23,
+        "rate": 0.00066493206128939
+      },
+      "CAMON": {
+        "exec_steps": 34078,
+        "errors": 341,
+        "rate": 0.010006455777921239
+      },
+      "HMAS_2": {
+        "exec_steps": 39764,
+        "errors": 2,
+        "rate": 5.0296750829896386e-05
+      },
+      "WILDFIRE": {
+        "exec_steps": 29496,
+        "errors": 0,
+        "rate": 0.0
+      }
+    }
+  },
+  "hmas_clean_feedback": {
+    "deepseek": {
+      "total": 72845,
+      "accept_rate": 0.4429267623035212,
+      "critique_rate": 0.5141739309492759,
+      "notag_rate": 0.042899306747202964
+    },
+    "ernie": {
+      "total": 39411,
+      "accept_rate": 0.21729973865164548,
+      "critique_rate": 0.5040978407043719,
+      "notag_rate": 0.27860242064398266
+    },
+    "gemma": {
+      "total": 43066,
+      "accept_rate": 0.9771513490920912,
+      "critique_rate": 0.02284865090790879,
+      "notag_rate": 0.0
+    },
+    "glm": {
+      "total": 110318,
+      "accept_rate": 0.6140883627331895,
+      "critique_rate": 0.17533856668902628,
+      "notag_rate": 0.2105730705777842
+    },
+    "gpt": {
+      "total": 86036,
+      "accept_rate": 0.34074108512715606,
+      "critique_rate": 0.644509275187131,
+      "notag_rate": 0.014749639685712957
+    },
+    "llama": {
+      "total": 128330,
+      "accept_rate": 0.7188888023065534,
+      "critique_rate": 0.2805657289799735,
+      "notag_rate": 0.0005454687134730772
+    },
+    "nemotron": {
+      "total": 39387,
+      "accept_rate": 0.6034478381191763,
+      "critique_rate": 0.39622210373981265,
+      "notag_rate": 0.00033005814101099345
+    },
+    "qwen": {
+      "total": 110584,
+      "accept_rate": 0.6834713882659336,
+      "critique_rate": 0.3163206250452145,
+      "notag_rate": 0.00020798668885191348
+    }
+  },
+  "coela_clean_perm": {
+    "deepseek": {
+      "msgs": 18781,
+      "e5": 193398,
+      "real5": 0.027921695157137095,
+      "null5": 0.029995191263611828,
+      "lift5": -0.002073496106474732,
+      "lift3": -0.0021635177199350567,
+      "nm_conv5": 0.12425925925925926
+    },
+    "ernie": {
+      "msgs": 7215,
+      "e5": 74153,
+      "real5": 0.056868906180464716,
+      "null5": 0.05682966299407981,
+      "lift5": 3.9243186384904916e-05,
+      "lift3": -0.00011112159993526603,
+      "nm_conv5": 0.07398624614654968
+    },
+    "gemma": {
+      "msgs": 9464,
+      "e5": 96872,
+      "real5": 0.021368403666694194,
+      "null5": 0.019869002394912873,
+      "lift5": 0.0014994012717813197,
+      "lift3": 0.0019542282599719213,
+      "nm_conv5": 0.0927536231884058
+    },
+    "glm": {
+      "msgs": 15193,
+      "e5": 154509,
+      "real5": 0.025202415393278062,
+      "null5": 0.02547825693001702,
+      "lift5": -0.00027584153673895946,
+      "lift3": 0.0008356794749820391,
+      "nm_conv5": 0.3066255778120185
+    },
+    "gpt": {
+      "msgs": 4502,
+      "e5": 46176,
+      "real5": 0.056068087318087316,
+      "null5": 0.04554790367290367,
+      "lift5": 0.01052018364518365,
+      "lift3": 0.009732328482328485,
+      "nm_conv5": 0.34414831981460026
+    },
+    "llama": {
+      "msgs": 12986,
+      "e5": 129927,
+      "real5": 0.057247531306041086,
+      "null5": 0.05732157288323443,
+      "lift5": -7.40415771933462e-05,
+      "lift3": -0.00014492753623188349,
+      "nm_conv5": 0.11172358160795913
+    },
+    "nemotron": {
+      "msgs": 2981,
+      "e5": 27925,
+      "real5": 0.0817905102954342,
+      "null5": 0.07687985675917636,
+      "lift5": 0.004910653536257838,
+      "lift3": 0.006187287376902425,
+      "nm_conv5": 0.2640105078809107
+    },
+    "qwen": {
+      "msgs": 6732,
+      "e5": 66906,
+      "real5": 0.08242907960422084,
+      "null5": 0.08141751113502525,
+      "lift5": 0.0010115684691955921,
+      "lift3": 0.0019715720563178167,
+      "nm_conv5": 0.2268359020852221
+    }
+  }
+}

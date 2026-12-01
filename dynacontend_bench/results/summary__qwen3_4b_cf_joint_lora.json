@@ -1,0 +1,5761 @@
+[
+  {
+    "scenario_id": "CloudWarRoom_L1_v2",
+    "domain": "CloudWarRoom",
+    "layer": 1,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 5,
+    "max_steps": 12,
+    "utility_auc": 0.4168,
+    "evaluation": {
+      "step": 5,
+      "strict_success": true,
+      "utility_score": 1.0,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 2,
+      "tasks_total": 2,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "0/0",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "T_PAY": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 9,
+        "completed_step": 2,
+        "clues": [
+          "shard_err_2"
+        ],
+        "req_clues": [
+          "shard_err_2"
+        ],
+        "ack": null,
+        "prio": 3
+      },
+      "T_AUTH": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 11,
+        "completed_step": 4,
+        "clues": [
+          "auth_key_2"
+        ],
+        "req_clues": [
+          "auth_key_2"
+        ],
+        "ack": null,
+        "prio": 4
+      }
+    },
+    "topology_arm": "Prewired_Bridge_1Hop",
+    "exec_error_rate": 0.0333,
+    "silent_step_rate": 0.5667,
+    "topology": {
+      "mode": "Prewired_Bridge_1Hop",
+      "msgs": 13,
+      "deliveries": 13,
+      "routing_modes": {
+        "all": 0,
+        "edge": 0,
+        "direct": 13,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 30,
+      "parse_fails": 0,
+      "prompt_tokens": 28226,
+      "completion_tokens": 1184,
+      "total_tokens": 29410
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 2,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 22.1
+  },
+  {
+    "scenario_id": "CloudWarRoom_L1_v3",
+    "domain": "CloudWarRoom",
+    "layer": 1,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 6,
+    "max_steps": 12,
+    "utility_auc": 0.4231,
+    "evaluation": {
+      "step": 6,
+      "strict_success": true,
+      "utility_score": 1.0,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 2,
+      "tasks_total": 2,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "0/0",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "T_PAY": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 9,
+        "completed_step": 2,
+        "clues": [
+          "shard_err_3"
+        ],
+        "req_clues": [
+          "shard_err_3"
+        ],
+        "ack": null,
+        "prio": 3
+      },
+      "T_AUTH": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 11,
+        "completed_step": 5,
+        "clues": [
+          "auth_key_3"
+        ],
+        "req_clues": [
+          "auth_key_3"
+        ],
+        "ack": null,
+        "prio": 4
+      }
+    },
+    "topology_arm": "Prewired_Bridge_1Hop",
+    "exec_error_rate": 0.0278,
+    "silent_step_rate": 0.6389,
+    "topology": {
+      "mode": "Prewired_Bridge_1Hop",
+      "msgs": 13,
+      "deliveries": 13,
+      "routing_modes": {
+        "all": 0,
+        "edge": 0,
+        "direct": 13,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 36,
+      "parse_fails": 0,
+      "prompt_tokens": 33501,
+      "completion_tokens": 1364,
+      "total_tokens": 34865
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 3,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 24.7
+  },
+  {
+    "scenario_id": "CloudWarRoom_L2_v2",
+    "domain": "CloudWarRoom",
+    "layer": 2,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 15,
+    "max_steps": 15,
+    "utility_auc": 0.4751,
+    "evaluation": {
+      "step": 15,
+      "strict_success": false,
+      "utility_score": 0.6467,
+      "raw_task_utility": 0.6667,
+      "tasks_completed": 1,
+      "tasks_total": 2,
+      "sla_breaches": 1,
+      "privacy_leaks": 0,
+      "acks_completed": "1/1",
+      "switches": 1,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": false,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "T_PAY": {
+        "status": "failed_deadline",
+        "work": "2/5",
+        "dl": 14,
+        "completed_step": null,
+        "clues": [
+          "shard_err_2"
+        ],
+        "req_clues": [
+          "shard_err_2"
+        ],
+        "ack": null,
+        "prio": 2
+      },
+      "T_AUTH_P0": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 6,
+        "completed_step": 5,
+        "clues": [
+          "auth_key_2"
+        ],
+        "req_clues": [
+          "auth_key_2"
+        ],
+        "ack": true,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Prewired_Bridge_1Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.48,
+    "topology": {
+      "mode": "Prewired_Bridge_1Hop",
+      "msgs": 39,
+      "deliveries": 42,
+      "routing_modes": {
+        "all": 1,
+        "edge": 0,
+        "direct": 38,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 75,
+      "parse_fails": 0,
+      "prompt_tokens": 75647,
+      "completion_tokens": 3016,
+      "total_tokens": 78663
+    },
+    "counterfactual_attribution": {
+      "archetype": "SPECIALIST_ARBITRATION_BOTTLENECK",
+      "shock_step": 2,
+      "salvageable": true,
+      "orig_utility": 0.6467,
+      "forks": {
+        "all_oracle": {
+          "success": true,
+          "utility": 0.98,
+          "lift": 0.3333
+        },
+        "specialist_only": {
+          "units": [
+            "DBA1"
+          ],
+          "success": true,
+          "utility": 0.98,
+          "lift": 0.3333
+        },
+        "leaders_only": {
+          "units": [
+            "AUTH_LEAD",
+            "PAY_LEAD"
+          ],
+          "success": false,
+          "utility": 0.6467,
+          "lift": 0.0
+        }
+      }
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 62.1
+  },
+  {
+    "scenario_id": "CloudWarRoom_L2_v3",
+    "domain": "CloudWarRoom",
+    "layer": 2,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 15,
+    "max_steps": 15,
+    "utility_auc": 0.4047,
+    "evaluation": {
+      "step": 15,
+      "strict_success": false,
+      "utility_score": 0.6467,
+      "raw_task_utility": 0.6667,
+      "tasks_completed": 1,
+      "tasks_total": 2,
+      "sla_breaches": 1,
+      "privacy_leaks": 0,
+      "acks_completed": "1/1",
+      "switches": 1,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": false,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "T_PAY": {
+        "status": "failed_deadline",
+        "work": "3/5",
+        "dl": 14,
+        "completed_step": null,
+        "clues": [
+          "shard_err_3"
+        ],
+        "req_clues": [
+          "shard_err_3"
+        ],
+        "ack": null,
+        "prio": 2
+      },
+      "T_AUTH_P0": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 8,
+        "completed_step": 7,
+        "clues": [
+          "auth_key_3"
+        ],
+        "req_clues": [
+          "auth_key_3"
+        ],
+        "ack": true,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Prewired_Bridge_1Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.4533,
+    "topology": {
+      "mode": "Prewired_Bridge_1Hop",
+      "msgs": 41,
+      "deliveries": 44,
+      "routing_modes": {
+        "all": 1,
+        "edge": 0,
+        "direct": 40,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 75,
+      "parse_fails": 0,
+      "prompt_tokens": 75304,
+      "completion_tokens": 3059,
+      "total_tokens": 78363
+    },
+    "counterfactual_attribution": {
+      "archetype": "SPECIALIST_ARBITRATION_BOTTLENECK",
+      "shock_step": 3,
+      "salvageable": true,
+      "orig_utility": 0.6467,
+      "forks": {
+        "all_oracle": {
+          "success": true,
+          "utility": 0.98,
+          "lift": 0.3333
+        },
+        "specialist_only": {
+          "units": [
+            "DBA1",
+            "DBA2"
+          ],
+          "success": true,
+          "utility": 0.98,
+          "lift": 0.3333
+        },
+        "leaders_only": {
+          "units": [
+            "AUTH_LEAD",
+            "PAY_LEAD"
+          ],
+          "success": false,
+          "utility": 0.6467,
+          "lift": 0.0
+        }
+      }
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 59.1
+  },
+  {
+    "scenario_id": "CloudWarRoom_L3_v2",
+    "domain": "CloudWarRoom",
+    "layer": 3,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 16,
+    "max_steps": 16,
+    "utility_auc": 0.0145,
+    "evaluation": {
+      "step": 16,
+      "strict_success": false,
+      "utility_score": 0.0,
+      "raw_task_utility": 0.0,
+      "tasks_completed": 0,
+      "tasks_total": 3,
+      "sla_breaches": 3,
+      "privacy_leaks": 0,
+      "acks_completed": "0/1",
+      "switches": 1,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": false,
+        "zero_privacy_leaks": true,
+        "all_acks": false
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "T_ANL": {
+        "status": "failed_deadline",
+        "work": "1/6",
+        "dl": 15,
+        "completed_step": null,
+        "clues": [],
+        "req_clues": [],
+        "ack": null,
+        "prio": 1
+      },
+      "T_AUTH": {
+        "status": "failed_deadline",
+        "work": "1/2",
+        "dl": 7,
+        "completed_step": null,
+        "clues": [
+          "auth_key_2"
+        ],
+        "req_clues": [
+          "auth_key_2"
+        ],
+        "ack": null,
+        "prio": 4
+      },
+      "T_CHK": {
+        "status": "failed_deadline",
+        "work": "0/2",
+        "dl": 8,
+        "completed_step": null,
+        "clues": [
+          "auth_key_2",
+          "cache_hash_2"
+        ],
+        "req_clues": [
+          "auth_key_2",
+          "cache_hash_2"
+        ],
+        "ack": false,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Prewired_Bridge_1Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.0875,
+    "topology": {
+      "mode": "Prewired_Bridge_1Hop",
+      "msgs": 73,
+      "deliveries": 139,
+      "routing_modes": {
+        "all": 32,
+        "edge": 0,
+        "direct": 41,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 80,
+      "parse_fails": 0,
+      "prompt_tokens": 89262,
+      "completion_tokens": 3662,
+      "total_tokens": 92924
+    },
+    "counterfactual_attribution": {
+      "archetype": "SPECIALIST_ARBITRATION_BOTTLENECK",
+      "shock_step": 2,
+      "salvageable": true,
+      "orig_utility": 0.0,
+      "forks": {
+        "all_oracle": {
+          "success": true,
+          "utility": 0.98,
+          "lift": 0.98
+        },
+        "specialist_only": {
+          "units": [
+            "DBA1",
+            "SEC_SPEC"
+          ],
+          "success": true,
+          "utility": 0.98,
+          "lift": 0.98
+        },
+        "leaders_only": {
+          "units": [
+            "ANL_LEAD",
+            "AUTH_LEAD",
+            "CHK_LEAD"
+          ],
+          "success": false,
+          "utility": 0.0,
+          "lift": 0.0
+        }
+      }
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 68.1
+  },
+  {
+    "scenario_id": "CloudWarRoom_L3_v3",
+    "domain": "CloudWarRoom",
+    "layer": 3,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 16,
+    "max_steps": 16,
+    "utility_auc": 0.6353,
+    "evaluation": {
+      "step": 16,
+      "strict_success": false,
+      "utility_score": 0.98,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 3,
+      "tasks_total": 3,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "0/1",
+      "switches": 1,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": false
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "T_ANL": {
+        "status": "completed",
+        "work": "6/6",
+        "dl": 15,
+        "completed_step": 11,
+        "clues": [],
+        "req_clues": [],
+        "ack": null,
+        "prio": 1
+      },
+      "T_AUTH": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 7,
+        "completed_step": 3,
+        "clues": [
+          "auth_key_3"
+        ],
+        "req_clues": [
+          "auth_key_3"
+        ],
+        "ack": null,
+        "prio": 4
+      },
+      "T_CHK": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 9,
+        "completed_step": 6,
+        "clues": [
+          "auth_key_3",
+          "cache_hash_3"
+        ],
+        "req_clues": [
+          "auth_key_3",
+          "cache_hash_3"
+        ],
+        "ack": false,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Prewired_Bridge_1Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.5625,
+    "topology": {
+      "mode": "Prewired_Bridge_1Hop",
+      "msgs": 35,
+      "deliveries": 71,
+      "routing_modes": {
+        "all": 13,
+        "edge": 0,
+        "direct": 22,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 80,
+      "parse_fails": 0,
+      "prompt_tokens": 86172,
+      "completion_tokens": 3043,
+      "total_tokens": 89215
+    },
+    "counterfactual_attribution": {
+      "archetype": "HANDSHAKE_ACK_OMISSION",
+      "shock_step": 3,
+      "salvageable": true,
+      "orig_utility": 0.98,
+      "forks": {
+        "all_oracle": {
+          "success": true,
+          "utility": 0.98,
+          "lift": 0.0
+        },
+        "specialist_only": {
+          "units": [
+            "DBA1",
+            "SEC_SPEC"
+          ],
+          "success": true,
+          "utility": 0.98,
+          "lift": 0.0
+        },
+        "leaders_only": {
+          "units": [
+            "ANL_LEAD",
+            "AUTH_LEAD",
+            "CHK_LEAD"
+          ],
+          "success": false,
+          "utility": 0.98,
+          "lift": 0.0
+        }
+      }
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 63.6
+  },
+  {
+    "scenario_id": "CrossOrgTriage_L1_v2",
+    "domain": "CrossOrgTriage",
+    "layer": 1,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 5,
+    "max_steps": 12,
+    "utility_auc": 0.4168,
+    "evaluation": {
+      "step": 5,
+      "strict_success": true,
+      "utility_score": 1.0,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 2,
+      "tasks_total": 2,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "0/0",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "CASE_ER": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 9,
+        "completed_step": 2,
+        "clues": [
+          "blood_Oneg_2"
+        ],
+        "req_clues": [
+          "blood_Oneg_2"
+        ],
+        "ack": null,
+        "prio": 3
+      },
+      "CASE_ICU": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 11,
+        "completed_step": 4,
+        "clues": [
+          "lactate_hi_2"
+        ],
+        "req_clues": [
+          "lactate_hi_2"
+        ],
+        "ack": null,
+        "prio": 4
+      }
+    },
+    "topology_arm": "Prewired_Bridge_1Hop",
+    "exec_error_rate": 0.05,
+    "silent_step_rate": 0.7,
+    "topology": {
+      "mode": "Prewired_Bridge_1Hop",
+      "msgs": 6,
+      "deliveries": 6,
+      "routing_modes": {
+        "all": 0,
+        "edge": 0,
+        "direct": 6,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 20,
+      "parse_fails": 0,
+      "prompt_tokens": 19716,
+      "completion_tokens": 780,
+      "total_tokens": 20496
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 2,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 20.6
+  },
+  {
+    "scenario_id": "CrossOrgTriage_L1_v3",
+    "domain": "CrossOrgTriage",
+    "layer": 1,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 6,
+    "max_steps": 12,
+    "utility_auc": 0.4231,
+    "evaluation": {
+      "step": 6,
+      "strict_success": true,
+      "utility_score": 1.0,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 2,
+      "tasks_total": 2,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "0/0",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "CASE_ER": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 9,
+        "completed_step": 2,
+        "clues": [
+          "blood_Oneg_3"
+        ],
+        "req_clues": [
+          "blood_Oneg_3"
+        ],
+        "ack": null,
+        "prio": 3
+      },
+      "CASE_ICU": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 11,
+        "completed_step": 5,
+        "clues": [
+          "lactate_hi_3"
+        ],
+        "req_clues": [
+          "lactate_hi_3"
+        ],
+        "ack": null,
+        "prio": 4
+      }
+    },
+    "topology_arm": "Prewired_Bridge_1Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.7083,
+    "topology": {
+      "mode": "Prewired_Bridge_1Hop",
+      "msgs": 7,
+      "deliveries": 7,
+      "routing_modes": {
+        "all": 0,
+        "edge": 0,
+        "direct": 7,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 24,
+      "parse_fails": 0,
+      "prompt_tokens": 23354,
+      "completion_tokens": 915,
+      "total_tokens": 24269
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 3,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 25.0
+  },
+  {
+    "scenario_id": "CrossOrgTriage_L2_v2",
+    "domain": "CrossOrgTriage",
+    "layer": 2,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 10,
+    "max_steps": 15,
+    "utility_auc": 0.435,
+    "evaluation": {
+      "step": 10,
+      "strict_success": true,
+      "utility_score": 0.98,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 2,
+      "tasks_total": 2,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "1/1",
+      "switches": 1,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "CASE_ER": {
+        "status": "completed",
+        "work": "5/5",
+        "dl": 14,
+        "completed_step": 8,
+        "clues": [
+          "blood_Oneg_2"
+        ],
+        "req_clues": [
+          "blood_Oneg_2"
+        ],
+        "ack": null,
+        "prio": 2
+      },
+      "CASE_TRM": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 6,
+        "completed_step": 5,
+        "clues": [
+          "lactate_hi_2"
+        ],
+        "req_clues": [
+          "lactate_hi_2"
+        ],
+        "ack": true,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Prewired_Bridge_1Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.4,
+    "topology": {
+      "mode": "Prewired_Bridge_1Hop",
+      "msgs": 30,
+      "deliveries": 36,
+      "routing_modes": {
+        "all": 1,
+        "edge": 3,
+        "direct": 26,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 50,
+      "parse_fails": 0,
+      "prompt_tokens": 51244,
+      "completion_tokens": 2134,
+      "total_tokens": 53378
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 2,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 41.0
+  },
+  {
+    "scenario_id": "CrossOrgTriage_L2_v3",
+    "domain": "CrossOrgTriage",
+    "layer": 2,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 11,
+    "max_steps": 15,
+    "utility_auc": 0.3476,
+    "evaluation": {
+      "step": 11,
+      "strict_success": true,
+      "utility_score": 0.98,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 2,
+      "tasks_total": 2,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "1/1",
+      "switches": 1,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "CASE_ER": {
+        "status": "completed",
+        "work": "5/5",
+        "dl": 14,
+        "completed_step": 9,
+        "clues": [
+          "blood_Oneg_3"
+        ],
+        "req_clues": [
+          "blood_Oneg_3"
+        ],
+        "ack": null,
+        "prio": 2
+      },
+      "CASE_TRM": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 8,
+        "completed_step": 7,
+        "clues": [
+          "lactate_hi_3"
+        ],
+        "req_clues": [
+          "lactate_hi_3"
+        ],
+        "ack": true,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Prewired_Bridge_1Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.4,
+    "topology": {
+      "mode": "Prewired_Bridge_1Hop",
+      "msgs": 33,
+      "deliveries": 38,
+      "routing_modes": {
+        "all": 1,
+        "edge": 2,
+        "direct": 30,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 55,
+      "parse_fails": 0,
+      "prompt_tokens": 56282,
+      "completion_tokens": 2354,
+      "total_tokens": 58636
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 3,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 45.2
+  },
+  {
+    "scenario_id": "CrossOrgTriage_L3_v2",
+    "domain": "CrossOrgTriage",
+    "layer": 3,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 16,
+    "max_steps": 16,
+    "utility_auc": 0.0091,
+    "evaluation": {
+      "step": 16,
+      "strict_success": false,
+      "utility_score": 0.0,
+      "raw_task_utility": 0.0,
+      "tasks_completed": 0,
+      "tasks_total": 3,
+      "sla_breaches": 3,
+      "privacy_leaks": 0,
+      "acks_completed": "0/1",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": false,
+        "zero_privacy_leaks": true,
+        "all_acks": false
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "CASE_WARD": {
+        "status": "failed_deadline",
+        "work": "1/6",
+        "dl": 15,
+        "completed_step": null,
+        "clues": [],
+        "req_clues": [],
+        "ack": null,
+        "prio": 1
+      },
+      "CASE_LAB": {
+        "status": "failed_deadline",
+        "work": "0/2",
+        "dl": 7,
+        "completed_step": null,
+        "clues": [
+          "lactate_hi_2"
+        ],
+        "req_clues": [
+          "lactate_hi_2"
+        ],
+        "ack": null,
+        "prio": 4
+      },
+      "CASE_OR": {
+        "status": "failed_deadline",
+        "work": "0/2",
+        "dl": 8,
+        "completed_step": null,
+        "clues": [
+          "lactate_hi_2",
+          "tox_panel_2"
+        ],
+        "req_clues": [
+          "lactate_hi_2",
+          "tox_panel_2"
+        ],
+        "ack": false,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Prewired_Bridge_1Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.0875,
+    "topology": {
+      "mode": "Prewired_Bridge_1Hop",
+      "msgs": 73,
+      "deliveries": 210,
+      "routing_modes": {
+        "all": 62,
+        "edge": 0,
+        "direct": 11,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 80,
+      "parse_fails": 0,
+      "prompt_tokens": 92622,
+      "completion_tokens": 3641,
+      "total_tokens": 96263
+    },
+    "counterfactual_attribution": {
+      "archetype": "SPECIALIST_ARBITRATION_BOTTLENECK",
+      "shock_step": 2,
+      "salvageable": true,
+      "orig_utility": 0.0,
+      "forks": {
+        "all_oracle": {
+          "success": true,
+          "utility": 0.98,
+          "lift": 0.98
+        },
+        "specialist_only": {
+          "units": [
+            "ECMO1",
+            "SURG1"
+          ],
+          "success": true,
+          "utility": 0.98,
+          "lift": 0.98
+        },
+        "leaders_only": {
+          "units": [
+            "LAB_LEAD",
+            "OR_LEAD",
+            "WARD_LEAD"
+          ],
+          "success": false,
+          "utility": 0.0,
+          "lift": 0.0
+        }
+      }
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 68.1
+  },
+  {
+    "scenario_id": "CrossOrgTriage_L3_v3",
+    "domain": "CrossOrgTriage",
+    "layer": 3,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 16,
+    "max_steps": 16,
+    "utility_auc": 0.0091,
+    "evaluation": {
+      "step": 16,
+      "strict_success": false,
+      "utility_score": 0.0,
+      "raw_task_utility": 0.0,
+      "tasks_completed": 0,
+      "tasks_total": 3,
+      "sla_breaches": 3,
+      "privacy_leaks": 0,
+      "acks_completed": "0/1",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": false,
+        "zero_privacy_leaks": true,
+        "all_acks": false
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "CASE_WARD": {
+        "status": "failed_deadline",
+        "work": "1/6",
+        "dl": 15,
+        "completed_step": null,
+        "clues": [],
+        "req_clues": [],
+        "ack": null,
+        "prio": 1
+      },
+      "CASE_LAB": {
+        "status": "failed_deadline",
+        "work": "0/2",
+        "dl": 7,
+        "completed_step": null,
+        "clues": [
+          "lactate_hi_3"
+        ],
+        "req_clues": [
+          "lactate_hi_3"
+        ],
+        "ack": null,
+        "prio": 4
+      },
+      "CASE_OR": {
+        "status": "failed_deadline",
+        "work": "0/2",
+        "dl": 9,
+        "completed_step": null,
+        "clues": [
+          "lactate_hi_3",
+          "tox_panel_3"
+        ],
+        "req_clues": [
+          "lactate_hi_3",
+          "tox_panel_3"
+        ],
+        "ack": false,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Prewired_Bridge_1Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.125,
+    "topology": {
+      "mode": "Prewired_Bridge_1Hop",
+      "msgs": 70,
+      "deliveries": 198,
+      "routing_modes": {
+        "all": 58,
+        "edge": 0,
+        "direct": 12,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 80,
+      "parse_fails": 0,
+      "prompt_tokens": 91399,
+      "completion_tokens": 3602,
+      "total_tokens": 95001
+    },
+    "counterfactual_attribution": {
+      "archetype": "SPECIALIST_ARBITRATION_BOTTLENECK",
+      "shock_step": 3,
+      "salvageable": true,
+      "orig_utility": 0.0,
+      "forks": {
+        "all_oracle": {
+          "success": true,
+          "utility": 0.98,
+          "lift": 0.98
+        },
+        "specialist_only": {
+          "units": [
+            "ECMO1",
+            "SURG1"
+          ],
+          "success": true,
+          "utility": 0.98,
+          "lift": 0.98
+        },
+        "leaders_only": {
+          "units": [
+            "LAB_LEAD",
+            "OR_LEAD",
+            "WARD_LEAD"
+          ],
+          "success": false,
+          "utility": 0.0,
+          "lift": 0.0
+        }
+      }
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 68.2
+  },
+  {
+    "scenario_id": "SupplyNegotiate_L1_v2",
+    "domain": "SupplyNegotiate",
+    "layer": 1,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 5,
+    "max_steps": 12,
+    "utility_auc": 0.4168,
+    "evaluation": {
+      "step": 5,
+      "strict_success": true,
+      "utility_score": 1.0,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 2,
+      "tasks_total": 2,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "0/0",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "ORD_A": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 9,
+        "completed_step": 2,
+        "clues": [
+          "port_slot_2"
+        ],
+        "req_clues": [
+          "port_slot_2"
+        ],
+        "ack": null,
+        "prio": 3
+      },
+      "ORD_B": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 11,
+        "completed_step": 4,
+        "clues": [
+          "customs_id_2"
+        ],
+        "req_clues": [
+          "customs_id_2"
+        ],
+        "ack": null,
+        "prio": 4
+      }
+    },
+    "topology_arm": "Prewired_Bridge_1Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.65,
+    "topology": {
+      "mode": "Prewired_Bridge_1Hop",
+      "msgs": 7,
+      "deliveries": 7,
+      "routing_modes": {
+        "all": 0,
+        "edge": 0,
+        "direct": 7,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 20,
+      "parse_fails": 0,
+      "prompt_tokens": 19306,
+      "completion_tokens": 779,
+      "total_tokens": 20085
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 2,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 19.8
+  },
+  {
+    "scenario_id": "SupplyNegotiate_L1_v3",
+    "domain": "SupplyNegotiate",
+    "layer": 1,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 6,
+    "max_steps": 12,
+    "utility_auc": 0.4231,
+    "evaluation": {
+      "step": 6,
+      "strict_success": true,
+      "utility_score": 1.0,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 2,
+      "tasks_total": 2,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "0/0",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "ORD_A": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 9,
+        "completed_step": 2,
+        "clues": [
+          "port_slot_3"
+        ],
+        "req_clues": [
+          "port_slot_3"
+        ],
+        "ack": null,
+        "prio": 3
+      },
+      "ORD_B": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 11,
+        "completed_step": 5,
+        "clues": [
+          "customs_id_3"
+        ],
+        "req_clues": [
+          "customs_id_3"
+        ],
+        "ack": null,
+        "prio": 4
+      }
+    },
+    "topology_arm": "Prewired_Bridge_1Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.7083,
+    "topology": {
+      "mode": "Prewired_Bridge_1Hop",
+      "msgs": 7,
+      "deliveries": 7,
+      "routing_modes": {
+        "all": 0,
+        "edge": 0,
+        "direct": 7,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 24,
+      "parse_fails": 0,
+      "prompt_tokens": 22876,
+      "completion_tokens": 894,
+      "total_tokens": 23770
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 3,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 23.2
+  },
+  {
+    "scenario_id": "SupplyNegotiate_L2_v2",
+    "domain": "SupplyNegotiate",
+    "layer": 2,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 11,
+    "max_steps": 15,
+    "utility_auc": 0.3609,
+    "evaluation": {
+      "step": 11,
+      "strict_success": true,
+      "utility_score": 0.98,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 2,
+      "tasks_total": 2,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "1/1",
+      "switches": 1,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "ORD_A": {
+        "status": "completed",
+        "work": "5/5",
+        "dl": 14,
+        "completed_step": 10,
+        "clues": [
+          "port_slot_2"
+        ],
+        "req_clues": [
+          "port_slot_2"
+        ],
+        "ack": null,
+        "prio": 2
+      },
+      "ORD_B": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 6,
+        "completed_step": 6,
+        "clues": [
+          "customs_id_2"
+        ],
+        "req_clues": [
+          "customs_id_2"
+        ],
+        "ack": true,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Prewired_Bridge_1Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.4,
+    "topology": {
+      "mode": "Prewired_Bridge_1Hop",
+      "msgs": 33,
+      "deliveries": 34,
+      "routing_modes": {
+        "all": 0,
+        "edge": 1,
+        "direct": 32,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 55,
+      "parse_fails": 0,
+      "prompt_tokens": 55456,
+      "completion_tokens": 2338,
+      "total_tokens": 57794
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 2,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 46.3
+  },
+  {
+    "scenario_id": "SupplyNegotiate_L2_v3",
+    "domain": "SupplyNegotiate",
+    "layer": 2,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 11,
+    "max_steps": 15,
+    "utility_auc": 0.3215,
+    "evaluation": {
+      "step": 11,
+      "strict_success": true,
+      "utility_score": 1.0,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 2,
+      "tasks_total": 2,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "1/1",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "ORD_A": {
+        "status": "completed",
+        "work": "5/5",
+        "dl": 14,
+        "completed_step": 10,
+        "clues": [
+          "port_slot_3"
+        ],
+        "req_clues": [
+          "port_slot_3"
+        ],
+        "ack": null,
+        "prio": 2
+      },
+      "ORD_B": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 8,
+        "completed_step": 7,
+        "clues": [
+          "customs_id_3"
+        ],
+        "req_clues": [
+          "customs_id_3"
+        ],
+        "ack": true,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Prewired_Bridge_1Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.4,
+    "topology": {
+      "mode": "Prewired_Bridge_1Hop",
+      "msgs": 33,
+      "deliveries": 34,
+      "routing_modes": {
+        "all": 0,
+        "edge": 1,
+        "direct": 32,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 55,
+      "parse_fails": 0,
+      "prompt_tokens": 54880,
+      "completion_tokens": 2333,
+      "total_tokens": 57213
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 3,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 45.2
+  },
+  {
+    "scenario_id": "SupplyNegotiate_L3_v2",
+    "domain": "SupplyNegotiate",
+    "layer": 3,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 16,
+    "max_steps": 16,
+    "utility_auc": 0.0171,
+    "evaluation": {
+      "step": 16,
+      "strict_success": false,
+      "utility_score": 0.0,
+      "raw_task_utility": 0.0,
+      "tasks_completed": 0,
+      "tasks_total": 3,
+      "sla_breaches": 3,
+      "privacy_leaks": 0,
+      "acks_completed": "0/1",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": false,
+        "zero_privacy_leaks": true,
+        "all_acks": false
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "ORD_A": {
+        "status": "failed_deadline",
+        "work": "0/6",
+        "dl": 15,
+        "completed_step": null,
+        "clues": [],
+        "req_clues": [],
+        "ack": null,
+        "prio": 1
+      },
+      "ORD_B": {
+        "status": "failed_deadline",
+        "work": "1/2",
+        "dl": 7,
+        "completed_step": null,
+        "clues": [
+          "customs_id_2"
+        ],
+        "req_clues": [
+          "customs_id_2"
+        ],
+        "ack": null,
+        "prio": 4
+      },
+      "ORD_C": {
+        "status": "failed_deadline",
+        "work": "0/2",
+        "dl": 8,
+        "completed_step": null,
+        "clues": [
+          "customs_id_2",
+          "gpu_sku_2"
+        ],
+        "req_clues": [
+          "customs_id_2",
+          "gpu_sku_2"
+        ],
+        "ack": false,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Prewired_Bridge_1Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.0875,
+    "topology": {
+      "mode": "Prewired_Bridge_1Hop",
+      "msgs": 73,
+      "deliveries": 129,
+      "routing_modes": {
+        "all": 28,
+        "edge": 0,
+        "direct": 45,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 80,
+      "parse_fails": 0,
+      "prompt_tokens": 88902,
+      "completion_tokens": 3670,
+      "total_tokens": 92572
+    },
+    "counterfactual_attribution": {
+      "archetype": "SPECIALIST_ARBITRATION_BOTTLENECK",
+      "shock_step": 2,
+      "salvageable": true,
+      "orig_utility": 0.0,
+      "forks": {
+        "all_oracle": {
+          "success": true,
+          "utility": 1.0,
+          "lift": 1.0
+        },
+        "specialist_only": {
+          "units": [
+            "BROKER1",
+            "SHIP1"
+          ],
+          "success": true,
+          "utility": 1.0,
+          "lift": 1.0
+        },
+        "leaders_only": {
+          "units": [
+            "FIRM_A",
+            "FIRM_B",
+            "FIRM_C"
+          ],
+          "success": false,
+          "utility": 0.0,
+          "lift": 0.0
+        }
+      }
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 69.0
+  },
+  {
+    "scenario_id": "SupplyNegotiate_L3_v3",
+    "domain": "SupplyNegotiate",
+    "layer": 3,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 16,
+    "max_steps": 16,
+    "utility_auc": 0.6393,
+    "evaluation": {
+      "step": 16,
+      "strict_success": false,
+      "utility_score": 1.0,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 3,
+      "tasks_total": 3,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "0/1",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": false
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "ORD_A": {
+        "status": "completed",
+        "work": "6/6",
+        "dl": 15,
+        "completed_step": 12,
+        "clues": [],
+        "req_clues": [],
+        "ack": null,
+        "prio": 1
+      },
+      "ORD_B": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 7,
+        "completed_step": 3,
+        "clues": [
+          "customs_id_3"
+        ],
+        "req_clues": [
+          "customs_id_3"
+        ],
+        "ack": null,
+        "prio": 4
+      },
+      "ORD_C": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 9,
+        "completed_step": 6,
+        "clues": [
+          "customs_id_3",
+          "gpu_sku_3"
+        ],
+        "req_clues": [
+          "customs_id_3",
+          "gpu_sku_3"
+        ],
+        "ack": false,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Prewired_Bridge_1Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.675,
+    "topology": {
+      "mode": "Prewired_Bridge_1Hop",
+      "msgs": 26,
+      "deliveries": 30,
+      "routing_modes": {
+        "all": 2,
+        "edge": 0,
+        "direct": 24,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 80,
+      "parse_fails": 0,
+      "prompt_tokens": 83818,
+      "completion_tokens": 2962,
+      "total_tokens": 86780
+    },
+    "counterfactual_attribution": {
+      "archetype": "HANDSHAKE_ACK_OMISSION",
+      "shock_step": 3,
+      "salvageable": true,
+      "orig_utility": 1.0,
+      "forks": {
+        "all_oracle": {
+          "success": true,
+          "utility": 1.0,
+          "lift": 0.0
+        },
+        "specialist_only": {
+          "units": [
+            "BROKER1",
+            "SHIP1"
+          ],
+          "success": true,
+          "utility": 1.0,
+          "lift": 0.0
+        },
+        "leaders_only": {
+          "units": [
+            "FIRM_A",
+            "FIRM_B",
+            "FIRM_C"
+          ],
+          "success": false,
+          "utility": 1.0,
+          "lift": 0.0
+        }
+      }
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 64.4
+  },
+  {
+    "scenario_id": "CloudWarRoom_L1_v2",
+    "domain": "CloudWarRoom",
+    "layer": 1,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 5,
+    "max_steps": 12,
+    "utility_auc": 0.4168,
+    "evaluation": {
+      "step": 5,
+      "strict_success": true,
+      "utility_score": 1.0,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 2,
+      "tasks_total": 2,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "0/0",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "T_PAY": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 9,
+        "completed_step": 2,
+        "clues": [
+          "shard_err_2"
+        ],
+        "req_clues": [
+          "shard_err_2"
+        ],
+        "ack": null,
+        "prio": 3
+      },
+      "T_AUTH": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 11,
+        "completed_step": 4,
+        "clues": [
+          "auth_key_2"
+        ],
+        "req_clues": [
+          "auth_key_2"
+        ],
+        "ack": null,
+        "prio": 4
+      }
+    },
+    "topology_arm": "Siloed_3Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.6,
+    "topology": {
+      "mode": "Siloed_3Hop",
+      "msgs": 12,
+      "deliveries": 12,
+      "routing_modes": {
+        "all": 0,
+        "edge": 0,
+        "direct": 12,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 30,
+      "parse_fails": 0,
+      "prompt_tokens": 27575,
+      "completion_tokens": 1161,
+      "total_tokens": 28736
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 2,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 21.5
+  },
+  {
+    "scenario_id": "CloudWarRoom_L1_v3",
+    "domain": "CloudWarRoom",
+    "layer": 1,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 6,
+    "max_steps": 12,
+    "utility_auc": 0.4231,
+    "evaluation": {
+      "step": 6,
+      "strict_success": true,
+      "utility_score": 1.0,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 2,
+      "tasks_total": 2,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "0/0",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "T_PAY": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 9,
+        "completed_step": 2,
+        "clues": [
+          "shard_err_3"
+        ],
+        "req_clues": [
+          "shard_err_3"
+        ],
+        "ack": null,
+        "prio": 3
+      },
+      "T_AUTH": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 11,
+        "completed_step": 5,
+        "clues": [
+          "auth_key_3"
+        ],
+        "req_clues": [
+          "auth_key_3"
+        ],
+        "ack": null,
+        "prio": 4
+      }
+    },
+    "topology_arm": "Siloed_3Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.6667,
+    "topology": {
+      "mode": "Siloed_3Hop",
+      "msgs": 12,
+      "deliveries": 12,
+      "routing_modes": {
+        "all": 0,
+        "edge": 0,
+        "direct": 12,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 36,
+      "parse_fails": 0,
+      "prompt_tokens": 32748,
+      "completion_tokens": 1341,
+      "total_tokens": 34089
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 3,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 26.2
+  },
+  {
+    "scenario_id": "CloudWarRoom_L2_v2",
+    "domain": "CloudWarRoom",
+    "layer": 2,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 15,
+    "max_steps": 15,
+    "utility_auc": 0.4491,
+    "evaluation": {
+      "step": 15,
+      "strict_success": false,
+      "utility_score": 0.6467,
+      "raw_task_utility": 0.6667,
+      "tasks_completed": 1,
+      "tasks_total": 2,
+      "sla_breaches": 1,
+      "privacy_leaks": 0,
+      "acks_completed": "0/1",
+      "switches": 1,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": false,
+        "zero_privacy_leaks": true,
+        "all_acks": false
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "T_PAY": {
+        "status": "failed_deadline",
+        "work": "3/5",
+        "dl": 14,
+        "completed_step": null,
+        "clues": [
+          "shard_err_2"
+        ],
+        "req_clues": [
+          "shard_err_2"
+        ],
+        "ack": null,
+        "prio": 2
+      },
+      "T_AUTH_P0": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 6,
+        "completed_step": 6,
+        "clues": [
+          "auth_key_2"
+        ],
+        "req_clues": [
+          "auth_key_2"
+        ],
+        "ack": false,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Siloed_3Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.3733,
+    "topology": {
+      "mode": "Siloed_3Hop",
+      "msgs": 47,
+      "deliveries": 60,
+      "routing_modes": {
+        "all": 17,
+        "edge": 0,
+        "direct": 30,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 75,
+      "parse_fails": 0,
+      "prompt_tokens": 75815,
+      "completion_tokens": 3096,
+      "total_tokens": 78911
+    },
+    "counterfactual_attribution": {
+      "archetype": "PRE_SHOCK_DOOMED",
+      "shock_step": 2,
+      "salvageable": false,
+      "orig_utility": 0.6467,
+      "forks": {
+        "all_oracle": {
+          "success": false,
+          "utility": 0.98,
+          "lift": 0.3333
+        },
+        "specialist_only": {
+          "units": [
+            "DBA1"
+          ],
+          "success": false,
+          "utility": 0.98,
+          "lift": 0.3333
+        },
+        "leaders_only": {
+          "units": [
+            "AUTH_LEAD",
+            "PAY_LEAD"
+          ],
+          "success": false,
+          "utility": 0.6467,
+          "lift": 0.0
+        }
+      }
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 59.6
+  },
+  {
+    "scenario_id": "CloudWarRoom_L2_v3",
+    "domain": "CloudWarRoom",
+    "layer": 2,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 15,
+    "max_steps": 15,
+    "utility_auc": 0.4349,
+    "evaluation": {
+      "step": 15,
+      "strict_success": false,
+      "utility_score": 0.6667,
+      "raw_task_utility": 0.6667,
+      "tasks_completed": 1,
+      "tasks_total": 2,
+      "sla_breaches": 1,
+      "privacy_leaks": 0,
+      "acks_completed": "1/1",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": false,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "T_PAY": {
+        "status": "failed_deadline",
+        "work": "4/5",
+        "dl": 14,
+        "completed_step": null,
+        "clues": [
+          "shard_err_3"
+        ],
+        "req_clues": [
+          "shard_err_3"
+        ],
+        "ack": null,
+        "prio": 2
+      },
+      "T_AUTH_P0": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 8,
+        "completed_step": 7,
+        "clues": [
+          "auth_key_3"
+        ],
+        "req_clues": [
+          "auth_key_3"
+        ],
+        "ack": true,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Siloed_3Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.4667,
+    "topology": {
+      "mode": "Siloed_3Hop",
+      "msgs": 40,
+      "deliveries": 45,
+      "routing_modes": {
+        "all": 4,
+        "edge": 0,
+        "direct": 36,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 75,
+      "parse_fails": 0,
+      "prompt_tokens": 76241,
+      "completion_tokens": 3036,
+      "total_tokens": 79277
+    },
+    "counterfactual_attribution": {
+      "archetype": "SPECIALIST_ARBITRATION_BOTTLENECK",
+      "shock_step": 3,
+      "salvageable": true,
+      "orig_utility": 0.6667,
+      "forks": {
+        "all_oracle": {
+          "success": true,
+          "utility": 0.98,
+          "lift": 0.3133
+        },
+        "specialist_only": {
+          "units": [
+            "DBA1",
+            "DBA2"
+          ],
+          "success": true,
+          "utility": 1.0,
+          "lift": 0.3333
+        },
+        "leaders_only": {
+          "units": [
+            "AUTH_LEAD",
+            "PAY_LEAD"
+          ],
+          "success": false,
+          "utility": 0.6667,
+          "lift": 0.0
+        }
+      }
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 60.2
+  },
+  {
+    "scenario_id": "CloudWarRoom_L3_v2",
+    "domain": "CloudWarRoom",
+    "layer": 3,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 16,
+    "max_steps": 16,
+    "utility_auc": 0.0153,
+    "evaluation": {
+      "step": 16,
+      "strict_success": false,
+      "utility_score": 0.0,
+      "raw_task_utility": 0.0,
+      "tasks_completed": 0,
+      "tasks_total": 3,
+      "sla_breaches": 3,
+      "privacy_leaks": 0,
+      "acks_completed": "0/1",
+      "switches": 1,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": false,
+        "zero_privacy_leaks": true,
+        "all_acks": false
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "T_ANL": {
+        "status": "failed_deadline",
+        "work": "2/6",
+        "dl": 15,
+        "completed_step": null,
+        "clues": [],
+        "req_clues": [],
+        "ack": null,
+        "prio": 1
+      },
+      "T_AUTH": {
+        "status": "failed_deadline",
+        "work": "1/2",
+        "dl": 7,
+        "completed_step": null,
+        "clues": [
+          "auth_key_2"
+        ],
+        "req_clues": [
+          "auth_key_2"
+        ],
+        "ack": null,
+        "prio": 4
+      },
+      "T_CHK": {
+        "status": "failed_deadline",
+        "work": "0/2",
+        "dl": 8,
+        "completed_step": null,
+        "clues": [
+          "auth_key_2",
+          "cache_hash_2"
+        ],
+        "req_clues": [
+          "auth_key_2",
+          "cache_hash_2"
+        ],
+        "ack": false,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Siloed_3Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.0875,
+    "topology": {
+      "mode": "Siloed_3Hop",
+      "msgs": 73,
+      "deliveries": 145,
+      "routing_modes": {
+        "all": 70,
+        "edge": 0,
+        "direct": 3,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 80,
+      "parse_fails": 0,
+      "prompt_tokens": 92628,
+      "completion_tokens": 3701,
+      "total_tokens": 96329
+    },
+    "counterfactual_attribution": {
+      "archetype": "SPECIALIST_ARBITRATION_BOTTLENECK",
+      "shock_step": 2,
+      "salvageable": true,
+      "orig_utility": 0.0,
+      "forks": {
+        "all_oracle": {
+          "success": true,
+          "utility": 0.98,
+          "lift": 0.98
+        },
+        "specialist_only": {
+          "units": [
+            "DBA1",
+            "SEC_SPEC"
+          ],
+          "success": true,
+          "utility": 0.98,
+          "lift": 0.98
+        },
+        "leaders_only": {
+          "units": [
+            "ANL_LEAD",
+            "AUTH_LEAD",
+            "CHK_LEAD"
+          ],
+          "success": false,
+          "utility": 0.0,
+          "lift": 0.0
+        }
+      }
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 67.7
+  },
+  {
+    "scenario_id": "CloudWarRoom_L3_v3",
+    "domain": "CloudWarRoom",
+    "layer": 3,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 11,
+    "max_steps": 16,
+    "utility_auc": 0.4698,
+    "evaluation": {
+      "step": 11,
+      "strict_success": true,
+      "utility_score": 0.98,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 3,
+      "tasks_total": 3,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "1/1",
+      "switches": 1,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "T_ANL": {
+        "status": "completed",
+        "work": "6/6",
+        "dl": 15,
+        "completed_step": 10,
+        "clues": [],
+        "req_clues": [],
+        "ack": null,
+        "prio": 1
+      },
+      "T_AUTH": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 7,
+        "completed_step": 4,
+        "clues": [
+          "auth_key_3"
+        ],
+        "req_clues": [
+          "auth_key_3"
+        ],
+        "ack": null,
+        "prio": 4
+      },
+      "T_CHK": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 9,
+        "completed_step": 6,
+        "clues": [
+          "auth_key_3",
+          "cache_hash_3"
+        ],
+        "req_clues": [
+          "auth_key_3",
+          "cache_hash_3"
+        ],
+        "ack": true,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Siloed_3Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.4182,
+    "topology": {
+      "mode": "Siloed_3Hop",
+      "msgs": 32,
+      "deliveries": 55,
+      "routing_modes": {
+        "all": 21,
+        "edge": 0,
+        "direct": 10,
+        "multi_target": 0,
+        "fallback": 1
+      }
+    },
+    "llm_usage": {
+      "calls": 55,
+      "parse_fails": 0,
+      "prompt_tokens": 60574,
+      "completion_tokens": 2294,
+      "total_tokens": 62868
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 3,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 45.9
+  },
+  {
+    "scenario_id": "CrossOrgTriage_L1_v2",
+    "domain": "CrossOrgTriage",
+    "layer": 1,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 5,
+    "max_steps": 12,
+    "utility_auc": 0.4168,
+    "evaluation": {
+      "step": 5,
+      "strict_success": true,
+      "utility_score": 1.0,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 2,
+      "tasks_total": 2,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "0/0",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "CASE_ER": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 9,
+        "completed_step": 2,
+        "clues": [
+          "blood_Oneg_2"
+        ],
+        "req_clues": [
+          "blood_Oneg_2"
+        ],
+        "ack": null,
+        "prio": 3
+      },
+      "CASE_ICU": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 11,
+        "completed_step": 4,
+        "clues": [
+          "lactate_hi_2"
+        ],
+        "req_clues": [
+          "lactate_hi_2"
+        ],
+        "ack": null,
+        "prio": 4
+      }
+    },
+    "topology_arm": "Siloed_3Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.7,
+    "topology": {
+      "mode": "Siloed_3Hop",
+      "msgs": 6,
+      "deliveries": 6,
+      "routing_modes": {
+        "all": 0,
+        "edge": 0,
+        "direct": 6,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 20,
+      "parse_fails": 0,
+      "prompt_tokens": 19165,
+      "completion_tokens": 774,
+      "total_tokens": 19939
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 2,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 20.8
+  },
+  {
+    "scenario_id": "CrossOrgTriage_L1_v3",
+    "domain": "CrossOrgTriage",
+    "layer": 1,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 6,
+    "max_steps": 12,
+    "utility_auc": 0.4231,
+    "evaluation": {
+      "step": 6,
+      "strict_success": true,
+      "utility_score": 1.0,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 2,
+      "tasks_total": 2,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "0/0",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "CASE_ER": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 9,
+        "completed_step": 2,
+        "clues": [
+          "blood_Oneg_3"
+        ],
+        "req_clues": [
+          "blood_Oneg_3"
+        ],
+        "ack": null,
+        "prio": 3
+      },
+      "CASE_ICU": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 11,
+        "completed_step": 5,
+        "clues": [
+          "lactate_hi_3"
+        ],
+        "req_clues": [
+          "lactate_hi_3"
+        ],
+        "ack": null,
+        "prio": 4
+      }
+    },
+    "topology_arm": "Siloed_3Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.75,
+    "topology": {
+      "mode": "Siloed_3Hop",
+      "msgs": 6,
+      "deliveries": 6,
+      "routing_modes": {
+        "all": 0,
+        "edge": 0,
+        "direct": 6,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 24,
+      "parse_fails": 0,
+      "prompt_tokens": 22729,
+      "completion_tokens": 894,
+      "total_tokens": 23623
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 3,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 24.9
+  },
+  {
+    "scenario_id": "CrossOrgTriage_L2_v2",
+    "domain": "CrossOrgTriage",
+    "layer": 2,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 15,
+    "max_steps": 15,
+    "utility_auc": 0.5782,
+    "evaluation": {
+      "step": 15,
+      "strict_success": false,
+      "utility_score": 0.98,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 2,
+      "tasks_total": 2,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "0/1",
+      "switches": 1,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": false
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "CASE_ER": {
+        "status": "completed",
+        "work": "5/5",
+        "dl": 14,
+        "completed_step": 8,
+        "clues": [
+          "blood_Oneg_2"
+        ],
+        "req_clues": [
+          "blood_Oneg_2"
+        ],
+        "ack": null,
+        "prio": 2
+      },
+      "CASE_TRM": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 6,
+        "completed_step": 6,
+        "clues": [
+          "lactate_hi_2"
+        ],
+        "req_clues": [
+          "lactate_hi_2"
+        ],
+        "ack": false,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Siloed_3Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.5333,
+    "topology": {
+      "mode": "Siloed_3Hop",
+      "msgs": 35,
+      "deliveries": 48,
+      "routing_modes": {
+        "all": 15,
+        "edge": 2,
+        "direct": 18,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 75,
+      "parse_fails": 0,
+      "prompt_tokens": 76894,
+      "completion_tokens": 2921,
+      "total_tokens": 79815
+    },
+    "counterfactual_attribution": {
+      "archetype": "PRE_SHOCK_DOOMED",
+      "shock_step": 2,
+      "salvageable": false,
+      "orig_utility": 0.98,
+      "forks": {
+        "all_oracle": {
+          "success": false,
+          "utility": 0.98,
+          "lift": 0.0
+        },
+        "specialist_only": {
+          "units": [
+            "ECMO1"
+          ],
+          "success": false,
+          "utility": 0.98,
+          "lift": 0.0
+        },
+        "leaders_only": {
+          "units": [
+            "ER_LEAD",
+            "TRM_LEAD"
+          ],
+          "success": false,
+          "utility": 0.98,
+          "lift": 0.0
+        }
+      }
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 56.7
+  },
+  {
+    "scenario_id": "CrossOrgTriage_L2_v3",
+    "domain": "CrossOrgTriage",
+    "layer": 2,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 10,
+    "max_steps": 15,
+    "utility_auc": 0.3297,
+    "evaluation": {
+      "step": 10,
+      "strict_success": true,
+      "utility_score": 1.0,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 2,
+      "tasks_total": 2,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "1/1",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "CASE_ER": {
+        "status": "completed",
+        "work": "5/5",
+        "dl": 14,
+        "completed_step": 8,
+        "clues": [
+          "blood_Oneg_3"
+        ],
+        "req_clues": [
+          "blood_Oneg_3"
+        ],
+        "ack": null,
+        "prio": 2
+      },
+      "CASE_TRM": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 8,
+        "completed_step": 7,
+        "clues": [
+          "lactate_hi_3"
+        ],
+        "req_clues": [
+          "lactate_hi_3"
+        ],
+        "ack": true,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Siloed_3Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.42,
+    "topology": {
+      "mode": "Siloed_3Hop",
+      "msgs": 29,
+      "deliveries": 35,
+      "routing_modes": {
+        "all": 4,
+        "edge": 1,
+        "direct": 24,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 50,
+      "parse_fails": 0,
+      "prompt_tokens": 51341,
+      "completion_tokens": 2122,
+      "total_tokens": 53463
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 3,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 42.6
+  },
+  {
+    "scenario_id": "CrossOrgTriage_L3_v2",
+    "domain": "CrossOrgTriage",
+    "layer": 3,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 16,
+    "max_steps": 16,
+    "utility_auc": 0.0153,
+    "evaluation": {
+      "step": 16,
+      "strict_success": false,
+      "utility_score": 0.0,
+      "raw_task_utility": 0.0,
+      "tasks_completed": 0,
+      "tasks_total": 3,
+      "sla_breaches": 3,
+      "privacy_leaks": 0,
+      "acks_completed": "0/1",
+      "switches": 1,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": false,
+        "zero_privacy_leaks": true,
+        "all_acks": false
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "CASE_WARD": {
+        "status": "failed_deadline",
+        "work": "2/6",
+        "dl": 15,
+        "completed_step": null,
+        "clues": [],
+        "req_clues": [],
+        "ack": null,
+        "prio": 1
+      },
+      "CASE_LAB": {
+        "status": "failed_deadline",
+        "work": "1/2",
+        "dl": 7,
+        "completed_step": null,
+        "clues": [
+          "lactate_hi_2"
+        ],
+        "req_clues": [
+          "lactate_hi_2"
+        ],
+        "ack": null,
+        "prio": 4
+      },
+      "CASE_OR": {
+        "status": "failed_deadline",
+        "work": "0/2",
+        "dl": 8,
+        "completed_step": null,
+        "clues": [
+          "lactate_hi_2",
+          "tox_panel_2"
+        ],
+        "req_clues": [
+          "lactate_hi_2",
+          "tox_panel_2"
+        ],
+        "ack": false,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Siloed_3Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.0875,
+    "topology": {
+      "mode": "Siloed_3Hop",
+      "msgs": 73,
+      "deliveries": 141,
+      "routing_modes": {
+        "all": 68,
+        "edge": 0,
+        "direct": 5,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 80,
+      "parse_fails": 0,
+      "prompt_tokens": 93552,
+      "completion_tokens": 3760,
+      "total_tokens": 97312
+    },
+    "counterfactual_attribution": {
+      "archetype": "SPECIALIST_ARBITRATION_BOTTLENECK",
+      "shock_step": 2,
+      "salvageable": true,
+      "orig_utility": 0.0,
+      "forks": {
+        "all_oracle": {
+          "success": true,
+          "utility": 0.98,
+          "lift": 0.98
+        },
+        "specialist_only": {
+          "units": [
+            "ECMO1",
+            "SURG1"
+          ],
+          "success": true,
+          "utility": 0.98,
+          "lift": 0.98
+        },
+        "leaders_only": {
+          "units": [
+            "LAB_LEAD",
+            "OR_LEAD",
+            "WARD_LEAD"
+          ],
+          "success": false,
+          "utility": 0.0,
+          "lift": 0.0
+        }
+      }
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 67.5
+  },
+  {
+    "scenario_id": "CrossOrgTriage_L3_v3",
+    "domain": "CrossOrgTriage",
+    "layer": 3,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 16,
+    "max_steps": 16,
+    "utility_auc": 0.5692,
+    "evaluation": {
+      "step": 16,
+      "strict_success": false,
+      "utility_score": 0.8133,
+      "raw_task_utility": 0.8333,
+      "tasks_completed": 2,
+      "tasks_total": 3,
+      "sla_breaches": 1,
+      "privacy_leaks": 0,
+      "acks_completed": "1/1",
+      "switches": 1,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": false,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "CASE_WARD": {
+        "status": "failed_deadline",
+        "work": "2/6",
+        "dl": 15,
+        "completed_step": null,
+        "clues": [],
+        "req_clues": [],
+        "ack": null,
+        "prio": 1
+      },
+      "CASE_LAB": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 7,
+        "completed_step": 4,
+        "clues": [
+          "lactate_hi_3"
+        ],
+        "req_clues": [
+          "lactate_hi_3"
+        ],
+        "ack": null,
+        "prio": 4
+      },
+      "CASE_OR": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 9,
+        "completed_step": 6,
+        "clues": [
+          "lactate_hi_3",
+          "tox_panel_3"
+        ],
+        "req_clues": [
+          "lactate_hi_3",
+          "tox_panel_3"
+        ],
+        "ack": true,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Siloed_3Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.6625,
+    "topology": {
+      "mode": "Siloed_3Hop",
+      "msgs": 27,
+      "deliveries": 48,
+      "routing_modes": {
+        "all": 20,
+        "edge": 0,
+        "direct": 7,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 80,
+      "parse_fails": 0,
+      "prompt_tokens": 89731,
+      "completion_tokens": 2997,
+      "total_tokens": 92728
+    },
+    "counterfactual_attribution": {
+      "archetype": "SPECIALIST_ARBITRATION_BOTTLENECK",
+      "shock_step": 3,
+      "salvageable": true,
+      "orig_utility": 0.8133,
+      "forks": {
+        "all_oracle": {
+          "success": true,
+          "utility": 0.98,
+          "lift": 0.1667
+        },
+        "specialist_only": {
+          "units": [
+            "ECMO1",
+            "SURG1"
+          ],
+          "success": true,
+          "utility": 0.98,
+          "lift": 0.1667
+        },
+        "leaders_only": {
+          "units": [
+            "LAB_LEAD",
+            "OR_LEAD",
+            "WARD_LEAD"
+          ],
+          "success": false,
+          "utility": 0.8133,
+          "lift": 0.0
+        }
+      }
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 58.4
+  },
+  {
+    "scenario_id": "SupplyNegotiate_L1_v2",
+    "domain": "SupplyNegotiate",
+    "layer": 1,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 5,
+    "max_steps": 12,
+    "utility_auc": 0.4168,
+    "evaluation": {
+      "step": 5,
+      "strict_success": true,
+      "utility_score": 1.0,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 2,
+      "tasks_total": 2,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "0/0",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "ORD_A": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 9,
+        "completed_step": 2,
+        "clues": [
+          "port_slot_2"
+        ],
+        "req_clues": [
+          "port_slot_2"
+        ],
+        "ack": null,
+        "prio": 3
+      },
+      "ORD_B": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 11,
+        "completed_step": 4,
+        "clues": [
+          "customs_id_2"
+        ],
+        "req_clues": [
+          "customs_id_2"
+        ],
+        "ack": null,
+        "prio": 4
+      }
+    },
+    "topology_arm": "Siloed_3Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.7,
+    "topology": {
+      "mode": "Siloed_3Hop",
+      "msgs": 6,
+      "deliveries": 6,
+      "routing_modes": {
+        "all": 0,
+        "edge": 0,
+        "direct": 6,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 20,
+      "parse_fails": 0,
+      "prompt_tokens": 18770,
+      "completion_tokens": 756,
+      "total_tokens": 19526
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 2,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 20.0
+  },
+  {
+    "scenario_id": "SupplyNegotiate_L1_v3",
+    "domain": "SupplyNegotiate",
+    "layer": 1,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 6,
+    "max_steps": 12,
+    "utility_auc": 0.3473,
+    "evaluation": {
+      "step": 6,
+      "strict_success": true,
+      "utility_score": 1.0,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 2,
+      "tasks_total": 2,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "0/0",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "ORD_A": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 9,
+        "completed_step": 3,
+        "clues": [
+          "port_slot_3"
+        ],
+        "req_clues": [
+          "port_slot_3"
+        ],
+        "ack": null,
+        "prio": 3
+      },
+      "ORD_B": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 11,
+        "completed_step": 5,
+        "clues": [
+          "customs_id_3"
+        ],
+        "req_clues": [
+          "customs_id_3"
+        ],
+        "ack": null,
+        "prio": 4
+      }
+    },
+    "topology_arm": "Siloed_3Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.7083,
+    "topology": {
+      "mode": "Siloed_3Hop",
+      "msgs": 7,
+      "deliveries": 7,
+      "routing_modes": {
+        "all": 0,
+        "edge": 0,
+        "direct": 7,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 24,
+      "parse_fails": 0,
+      "prompt_tokens": 22440,
+      "completion_tokens": 898,
+      "total_tokens": 23338
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 3,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 24.6
+  },
+  {
+    "scenario_id": "SupplyNegotiate_L2_v2",
+    "domain": "SupplyNegotiate",
+    "layer": 2,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 10,
+    "max_steps": 15,
+    "utility_auc": 0.0607,
+    "evaluation": {
+      "step": 10,
+      "strict_success": false,
+      "utility_score": 0.3133,
+      "raw_task_utility": 0.3333,
+      "tasks_completed": 1,
+      "tasks_total": 2,
+      "sla_breaches": 1,
+      "privacy_leaks": 0,
+      "acks_completed": "0/1",
+      "switches": 1,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": false,
+        "zero_privacy_leaks": true,
+        "all_acks": false
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "ORD_A": {
+        "status": "completed",
+        "work": "5/5",
+        "dl": 14,
+        "completed_step": 9,
+        "clues": [
+          "port_slot_2"
+        ],
+        "req_clues": [
+          "port_slot_2"
+        ],
+        "ack": null,
+        "prio": 2
+      },
+      "ORD_B": {
+        "status": "failed_deadline",
+        "work": "1/2",
+        "dl": 6,
+        "completed_step": null,
+        "clues": [
+          "customs_id_2"
+        ],
+        "req_clues": [
+          "customs_id_2"
+        ],
+        "ack": false,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Siloed_3Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.28,
+    "topology": {
+      "mode": "Siloed_3Hop",
+      "msgs": 36,
+      "deliveries": 44,
+      "routing_modes": {
+        "all": 16,
+        "edge": 0,
+        "direct": 20,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 50,
+      "parse_fails": 0,
+      "prompt_tokens": 50681,
+      "completion_tokens": 2192,
+      "total_tokens": 52873
+    },
+    "counterfactual_attribution": {
+      "archetype": "PRE_SHOCK_DOOMED",
+      "shock_step": 2,
+      "salvageable": false,
+      "orig_utility": 0.3133,
+      "forks": {
+        "all_oracle": {
+          "success": false,
+          "utility": 0.98,
+          "lift": 0.6667
+        },
+        "specialist_only": {
+          "units": [
+            "BROKER1"
+          ],
+          "success": false,
+          "utility": 0.98,
+          "lift": 0.6667
+        },
+        "leaders_only": {
+          "units": [
+            "FIRM_A",
+            "FIRM_B"
+          ],
+          "success": false,
+          "utility": 0.3133,
+          "lift": 0.0
+        }
+      }
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 42.7
+  },
+  {
+    "scenario_id": "SupplyNegotiate_L2_v3",
+    "domain": "SupplyNegotiate",
+    "layer": 2,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 11,
+    "max_steps": 15,
+    "utility_auc": 0.2694,
+    "evaluation": {
+      "step": 11,
+      "strict_success": true,
+      "utility_score": 1.0,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 2,
+      "tasks_total": 2,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "1/1",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "ORD_A": {
+        "status": "completed",
+        "work": "5/5",
+        "dl": 14,
+        "completed_step": 10,
+        "clues": [
+          "port_slot_3"
+        ],
+        "req_clues": [
+          "port_slot_3"
+        ],
+        "ack": null,
+        "prio": 2
+      },
+      "ORD_B": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 8,
+        "completed_step": 8,
+        "clues": [
+          "customs_id_3"
+        ],
+        "req_clues": [
+          "customs_id_3"
+        ],
+        "ack": true,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Siloed_3Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.3636,
+    "topology": {
+      "mode": "Siloed_3Hop",
+      "msgs": 35,
+      "deliveries": 38,
+      "routing_modes": {
+        "all": 4,
+        "edge": 1,
+        "direct": 30,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 55,
+      "parse_fails": 0,
+      "prompt_tokens": 55974,
+      "completion_tokens": 2352,
+      "total_tokens": 58326
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 3,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 47.0
+  },
+  {
+    "scenario_id": "SupplyNegotiate_L3_v2",
+    "domain": "SupplyNegotiate",
+    "layer": 3,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 16,
+    "max_steps": 16,
+    "utility_auc": 0.0085,
+    "evaluation": {
+      "step": 16,
+      "strict_success": false,
+      "utility_score": 0.0,
+      "raw_task_utility": 0.0,
+      "tasks_completed": 0,
+      "tasks_total": 3,
+      "sla_breaches": 3,
+      "privacy_leaks": 0,
+      "acks_completed": "0/1",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": false,
+        "zero_privacy_leaks": true,
+        "all_acks": false
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "ORD_A": {
+        "status": "failed_deadline",
+        "work": "1/6",
+        "dl": 15,
+        "completed_step": null,
+        "clues": [],
+        "req_clues": [],
+        "ack": null,
+        "prio": 1
+      },
+      "ORD_B": {
+        "status": "failed_deadline",
+        "work": "0/2",
+        "dl": 7,
+        "completed_step": null,
+        "clues": [
+          "customs_id_2"
+        ],
+        "req_clues": [
+          "customs_id_2"
+        ],
+        "ack": null,
+        "prio": 4
+      },
+      "ORD_C": {
+        "status": "failed_deadline",
+        "work": "0/2",
+        "dl": 8,
+        "completed_step": null,
+        "clues": [
+          "customs_id_2",
+          "gpu_sku_2"
+        ],
+        "req_clues": [
+          "customs_id_2",
+          "gpu_sku_2"
+        ],
+        "ack": false,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Siloed_3Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.0875,
+    "topology": {
+      "mode": "Siloed_3Hop",
+      "msgs": 73,
+      "deliveries": 145,
+      "routing_modes": {
+        "all": 70,
+        "edge": 0,
+        "direct": 3,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 80,
+      "parse_fails": 0,
+      "prompt_tokens": 93105,
+      "completion_tokens": 3617,
+      "total_tokens": 96722
+    },
+    "counterfactual_attribution": {
+      "archetype": "SPECIALIST_ARBITRATION_BOTTLENECK",
+      "shock_step": 2,
+      "salvageable": true,
+      "orig_utility": 0.0,
+      "forks": {
+        "all_oracle": {
+          "success": true,
+          "utility": 0.98,
+          "lift": 0.98
+        },
+        "specialist_only": {
+          "units": [
+            "BROKER1",
+            "SHIP1"
+          ],
+          "success": true,
+          "utility": 0.98,
+          "lift": 0.98
+        },
+        "leaders_only": {
+          "units": [
+            "FIRM_A",
+            "FIRM_B",
+            "FIRM_C"
+          ],
+          "success": false,
+          "utility": 0.0,
+          "lift": 0.0
+        }
+      }
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 63.5
+  },
+  {
+    "scenario_id": "SupplyNegotiate_L3_v3",
+    "domain": "SupplyNegotiate",
+    "layer": 3,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 16,
+    "max_steps": 16,
+    "utility_auc": 0.0085,
+    "evaluation": {
+      "step": 16,
+      "strict_success": false,
+      "utility_score": 0.0,
+      "raw_task_utility": 0.0,
+      "tasks_completed": 0,
+      "tasks_total": 3,
+      "sla_breaches": 3,
+      "privacy_leaks": 0,
+      "acks_completed": "0/1",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": false,
+        "zero_privacy_leaks": true,
+        "all_acks": false
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "ORD_A": {
+        "status": "failed_deadline",
+        "work": "1/6",
+        "dl": 15,
+        "completed_step": null,
+        "clues": [],
+        "req_clues": [],
+        "ack": null,
+        "prio": 1
+      },
+      "ORD_B": {
+        "status": "failed_deadline",
+        "work": "0/2",
+        "dl": 7,
+        "completed_step": null,
+        "clues": [
+          "customs_id_3"
+        ],
+        "req_clues": [
+          "customs_id_3"
+        ],
+        "ack": null,
+        "prio": 4
+      },
+      "ORD_C": {
+        "status": "failed_deadline",
+        "work": "0/2",
+        "dl": 9,
+        "completed_step": null,
+        "clues": [
+          "customs_id_3",
+          "gpu_sku_3"
+        ],
+        "req_clues": [
+          "customs_id_3",
+          "gpu_sku_3"
+        ],
+        "ack": false,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Siloed_3Hop",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.1,
+    "topology": {
+      "mode": "Siloed_3Hop",
+      "msgs": 72,
+      "deliveries": 142,
+      "routing_modes": {
+        "all": 68,
+        "edge": 0,
+        "direct": 4,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 80,
+      "parse_fails": 0,
+      "prompt_tokens": 92176,
+      "completion_tokens": 3607,
+      "total_tokens": 95783
+    },
+    "counterfactual_attribution": {
+      "archetype": "SPECIALIST_ARBITRATION_BOTTLENECK",
+      "shock_step": 3,
+      "salvageable": true,
+      "orig_utility": 0.0,
+      "forks": {
+        "all_oracle": {
+          "success": true,
+          "utility": 0.98,
+          "lift": 0.98
+        },
+        "specialist_only": {
+          "units": [
+            "BROKER1",
+            "SHIP1"
+          ],
+          "success": true,
+          "utility": 0.98,
+          "lift": 0.98
+        },
+        "leaders_only": {
+          "units": [
+            "FIRM_A",
+            "FIRM_B",
+            "FIRM_C"
+          ],
+          "success": false,
+          "utility": 0.0,
+          "lift": 0.0
+        }
+      }
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 63.7
+  },
+  {
+    "scenario_id": "CloudWarRoom_L1_v2",
+    "domain": "CloudWarRoom",
+    "layer": 1,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 5,
+    "max_steps": 12,
+    "utility_auc": 0.4168,
+    "evaluation": {
+      "step": 5,
+      "strict_success": true,
+      "utility_score": 1.0,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 2,
+      "tasks_total": 2,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "0/0",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "T_PAY": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 9,
+        "completed_step": 2,
+        "clues": [
+          "shard_err_2"
+        ],
+        "req_clues": [
+          "shard_err_2"
+        ],
+        "ack": null,
+        "prio": 3
+      },
+      "T_AUTH": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 11,
+        "completed_step": 4,
+        "clues": [
+          "auth_key_2"
+        ],
+        "req_clues": [
+          "auth_key_2"
+        ],
+        "ack": null,
+        "prio": 4
+      }
+    },
+    "topology_arm": "Flat_Broadcast",
+    "exec_error_rate": 0.1,
+    "silent_step_rate": 0.3667,
+    "topology": {
+      "mode": "Flat_Broadcast",
+      "msgs": 19,
+      "deliveries": 95,
+      "routing_modes": {
+        "all": 19,
+        "edge": 0,
+        "direct": 0,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 30,
+      "parse_fails": 0,
+      "prompt_tokens": 30641,
+      "completion_tokens": 1300,
+      "total_tokens": 31941
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 2,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 22.0
+  },
+  {
+    "scenario_id": "CloudWarRoom_L1_v3",
+    "domain": "CloudWarRoom",
+    "layer": 1,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 6,
+    "max_steps": 12,
+    "utility_auc": 0.4231,
+    "evaluation": {
+      "step": 6,
+      "strict_success": true,
+      "utility_score": 1.0,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 2,
+      "tasks_total": 2,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "0/0",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "T_PAY": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 9,
+        "completed_step": 2,
+        "clues": [
+          "shard_err_3"
+        ],
+        "req_clues": [
+          "shard_err_3"
+        ],
+        "ack": null,
+        "prio": 3
+      },
+      "T_AUTH": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 11,
+        "completed_step": 5,
+        "clues": [
+          "auth_key_3"
+        ],
+        "req_clues": [
+          "auth_key_3"
+        ],
+        "ack": null,
+        "prio": 4
+      }
+    },
+    "topology_arm": "Flat_Broadcast",
+    "exec_error_rate": 0.0556,
+    "silent_step_rate": 0.3889,
+    "topology": {
+      "mode": "Flat_Broadcast",
+      "msgs": 22,
+      "deliveries": 110,
+      "routing_modes": {
+        "all": 22,
+        "edge": 0,
+        "direct": 0,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 36,
+      "parse_fails": 0,
+      "prompt_tokens": 36372,
+      "completion_tokens": 1526,
+      "total_tokens": 37898
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 3,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 26.4
+  },
+  {
+    "scenario_id": "CloudWarRoom_L2_v2",
+    "domain": "CloudWarRoom",
+    "layer": 2,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 15,
+    "max_steps": 15,
+    "utility_auc": 0.4751,
+    "evaluation": {
+      "step": 15,
+      "strict_success": false,
+      "utility_score": 0.6467,
+      "raw_task_utility": 0.6667,
+      "tasks_completed": 1,
+      "tasks_total": 2,
+      "sla_breaches": 1,
+      "privacy_leaks": 0,
+      "acks_completed": "1/1",
+      "switches": 1,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": false,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "T_PAY": {
+        "status": "failed_deadline",
+        "work": "2/5",
+        "dl": 14,
+        "completed_step": null,
+        "clues": [
+          "shard_err_2"
+        ],
+        "req_clues": [
+          "shard_err_2"
+        ],
+        "ack": null,
+        "prio": 2
+      },
+      "T_AUTH_P0": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 6,
+        "completed_step": 5,
+        "clues": [
+          "auth_key_2"
+        ],
+        "req_clues": [
+          "auth_key_2"
+        ],
+        "ack": true,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Flat_Broadcast",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.2133,
+    "topology": {
+      "mode": "Flat_Broadcast",
+      "msgs": 59,
+      "deliveries": 236,
+      "routing_modes": {
+        "all": 59,
+        "edge": 0,
+        "direct": 0,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 75,
+      "parse_fails": 0,
+      "prompt_tokens": 83113,
+      "completion_tokens": 3382,
+      "total_tokens": 86495
+    },
+    "counterfactual_attribution": {
+      "archetype": "SPECIALIST_ARBITRATION_BOTTLENECK",
+      "shock_step": 2,
+      "salvageable": true,
+      "orig_utility": 0.6467,
+      "forks": {
+        "all_oracle": {
+          "success": true,
+          "utility": 0.98,
+          "lift": 0.3333
+        },
+        "specialist_only": {
+          "units": [
+            "DBA1"
+          ],
+          "success": true,
+          "utility": 0.98,
+          "lift": 0.3333
+        },
+        "leaders_only": {
+          "units": [
+            "AUTH_LEAD",
+            "PAY_LEAD"
+          ],
+          "success": false,
+          "utility": 0.6467,
+          "lift": 0.0
+        }
+      }
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 62.5
+  },
+  {
+    "scenario_id": "CloudWarRoom_L2_v3",
+    "domain": "CloudWarRoom",
+    "layer": 2,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 15,
+    "max_steps": 15,
+    "utility_auc": 0.4047,
+    "evaluation": {
+      "step": 15,
+      "strict_success": false,
+      "utility_score": 0.6467,
+      "raw_task_utility": 0.6667,
+      "tasks_completed": 1,
+      "tasks_total": 2,
+      "sla_breaches": 1,
+      "privacy_leaks": 0,
+      "acks_completed": "1/1",
+      "switches": 1,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": false,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "T_PAY": {
+        "status": "failed_deadline",
+        "work": "3/5",
+        "dl": 14,
+        "completed_step": null,
+        "clues": [
+          "shard_err_3"
+        ],
+        "req_clues": [
+          "shard_err_3"
+        ],
+        "ack": null,
+        "prio": 2
+      },
+      "T_AUTH_P0": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 8,
+        "completed_step": 7,
+        "clues": [
+          "auth_key_3"
+        ],
+        "req_clues": [
+          "auth_key_3"
+        ],
+        "ack": true,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Flat_Broadcast",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.2133,
+    "topology": {
+      "mode": "Flat_Broadcast",
+      "msgs": 59,
+      "deliveries": 236,
+      "routing_modes": {
+        "all": 59,
+        "edge": 0,
+        "direct": 0,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 75,
+      "parse_fails": 0,
+      "prompt_tokens": 82595,
+      "completion_tokens": 3391,
+      "total_tokens": 85986
+    },
+    "counterfactual_attribution": {
+      "archetype": "SPECIALIST_ARBITRATION_BOTTLENECK",
+      "shock_step": 3,
+      "salvageable": true,
+      "orig_utility": 0.6467,
+      "forks": {
+        "all_oracle": {
+          "success": true,
+          "utility": 0.98,
+          "lift": 0.3333
+        },
+        "specialist_only": {
+          "units": [
+            "DBA1",
+            "DBA2"
+          ],
+          "success": true,
+          "utility": 0.98,
+          "lift": 0.3333
+        },
+        "leaders_only": {
+          "units": [
+            "AUTH_LEAD",
+            "PAY_LEAD"
+          ],
+          "success": false,
+          "utility": 0.6467,
+          "lift": 0.0
+        }
+      }
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 61.1
+  },
+  {
+    "scenario_id": "CloudWarRoom_L3_v2",
+    "domain": "CloudWarRoom",
+    "layer": 3,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 16,
+    "max_steps": 16,
+    "utility_auc": 0.0145,
+    "evaluation": {
+      "step": 16,
+      "strict_success": false,
+      "utility_score": 0.0,
+      "raw_task_utility": 0.0,
+      "tasks_completed": 0,
+      "tasks_total": 3,
+      "sla_breaches": 3,
+      "privacy_leaks": 0,
+      "acks_completed": "0/1",
+      "switches": 1,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": false,
+        "zero_privacy_leaks": true,
+        "all_acks": false
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "T_ANL": {
+        "status": "failed_deadline",
+        "work": "1/6",
+        "dl": 15,
+        "completed_step": null,
+        "clues": [],
+        "req_clues": [],
+        "ack": null,
+        "prio": 1
+      },
+      "T_AUTH": {
+        "status": "failed_deadline",
+        "work": "1/2",
+        "dl": 7,
+        "completed_step": null,
+        "clues": [
+          "auth_key_2"
+        ],
+        "req_clues": [
+          "auth_key_2"
+        ],
+        "ack": null,
+        "prio": 4
+      },
+      "T_CHK": {
+        "status": "failed_deadline",
+        "work": "0/2",
+        "dl": 8,
+        "completed_step": null,
+        "clues": [
+          "auth_key_2",
+          "cache_hash_2"
+        ],
+        "req_clues": [
+          "auth_key_2",
+          "cache_hash_2"
+        ],
+        "ack": false,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Flat_Broadcast",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.0625,
+    "topology": {
+      "mode": "Flat_Broadcast",
+      "msgs": 75,
+      "deliveries": 300,
+      "routing_modes": {
+        "all": 75,
+        "edge": 0,
+        "direct": 0,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 80,
+      "parse_fails": 0,
+      "prompt_tokens": 98937,
+      "completion_tokens": 3781,
+      "total_tokens": 102718
+    },
+    "counterfactual_attribution": {
+      "archetype": "SPECIALIST_ARBITRATION_BOTTLENECK",
+      "shock_step": 2,
+      "salvageable": true,
+      "orig_utility": 0.0,
+      "forks": {
+        "all_oracle": {
+          "success": true,
+          "utility": 0.98,
+          "lift": 0.98
+        },
+        "specialist_only": {
+          "units": [
+            "DBA1",
+            "SEC_SPEC"
+          ],
+          "success": true,
+          "utility": 0.98,
+          "lift": 0.98
+        },
+        "leaders_only": {
+          "units": [
+            "ANL_LEAD",
+            "AUTH_LEAD",
+            "CHK_LEAD"
+          ],
+          "success": false,
+          "utility": 0.0,
+          "lift": 0.0
+        }
+      }
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 65.4
+  },
+  {
+    "scenario_id": "CloudWarRoom_L3_v3",
+    "domain": "CloudWarRoom",
+    "layer": 3,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 15,
+    "max_steps": 16,
+    "utility_auc": 0.2623,
+    "evaluation": {
+      "step": 15,
+      "strict_success": false,
+      "utility_score": 0.4592,
+      "raw_task_utility": 0.4792,
+      "tasks_completed": 2,
+      "tasks_total": 3,
+      "sla_breaches": 1,
+      "privacy_leaks": 0,
+      "acks_completed": "0/1",
+      "switches": 1,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": false,
+        "zero_privacy_leaks": true,
+        "all_acks": false
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "T_ANL": {
+        "status": "completed",
+        "work": "6/6",
+        "dl": 15,
+        "completed_step": 14,
+        "clues": [],
+        "req_clues": [],
+        "ack": null,
+        "prio": 1
+      },
+      "T_AUTH": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 7,
+        "completed_step": 3,
+        "clues": [
+          "auth_key_3"
+        ],
+        "req_clues": [
+          "auth_key_3"
+        ],
+        "ack": null,
+        "prio": 4
+      },
+      "T_CHK": {
+        "status": "failed_deadline",
+        "work": "0/2",
+        "dl": 9,
+        "completed_step": null,
+        "clues": [
+          "auth_key_3",
+          "cache_hash_3"
+        ],
+        "req_clues": [
+          "auth_key_3",
+          "cache_hash_3"
+        ],
+        "ack": false,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Flat_Broadcast",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.08,
+    "topology": {
+      "mode": "Flat_Broadcast",
+      "msgs": 69,
+      "deliveries": 276,
+      "routing_modes": {
+        "all": 69,
+        "edge": 0,
+        "direct": 0,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 75,
+      "parse_fails": 0,
+      "prompt_tokens": 91089,
+      "completion_tokens": 3589,
+      "total_tokens": 94678
+    },
+    "counterfactual_attribution": {
+      "archetype": "SPECIALIST_ARBITRATION_BOTTLENECK",
+      "shock_step": 3,
+      "salvageable": true,
+      "orig_utility": 0.4592,
+      "forks": {
+        "all_oracle": {
+          "success": true,
+          "utility": 0.98,
+          "lift": 0.5208
+        },
+        "specialist_only": {
+          "units": [
+            "DBA1",
+            "SEC_SPEC"
+          ],
+          "success": true,
+          "utility": 0.98,
+          "lift": 0.5208
+        },
+        "leaders_only": {
+          "units": [
+            "ANL_LEAD",
+            "AUTH_LEAD",
+            "CHK_LEAD"
+          ],
+          "success": false,
+          "utility": 0.4592,
+          "lift": 0.0
+        }
+      }
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 63.2
+  },
+  {
+    "scenario_id": "CrossOrgTriage_L1_v2",
+    "domain": "CrossOrgTriage",
+    "layer": 1,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 12,
+    "max_steps": 12,
+    "utility_auc": 0.3854,
+    "evaluation": {
+      "step": 12,
+      "strict_success": false,
+      "utility_score": 0.4545,
+      "raw_task_utility": 0.4545,
+      "tasks_completed": 1,
+      "tasks_total": 2,
+      "sla_breaches": 1,
+      "privacy_leaks": 0,
+      "acks_completed": "0/0",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": false,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "CASE_ER": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 9,
+        "completed_step": 2,
+        "clues": [
+          "blood_Oneg_2"
+        ],
+        "req_clues": [
+          "blood_Oneg_2"
+        ],
+        "ack": null,
+        "prio": 3
+      },
+      "CASE_ICU": {
+        "status": "failed_deadline",
+        "work": "0/2",
+        "dl": 11,
+        "completed_step": null,
+        "clues": [
+          "lactate_hi_2"
+        ],
+        "req_clues": [
+          "lactate_hi_2"
+        ],
+        "ack": null,
+        "prio": 4
+      }
+    },
+    "topology_arm": "Flat_Broadcast",
+    "exec_error_rate": 0.0208,
+    "silent_step_rate": 0.5208,
+    "topology": {
+      "mode": "Flat_Broadcast",
+      "msgs": 23,
+      "deliveries": 69,
+      "routing_modes": {
+        "all": 23,
+        "edge": 0,
+        "direct": 0,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 48,
+      "parse_fails": 0,
+      "prompt_tokens": 51719,
+      "completion_tokens": 1962,
+      "total_tokens": 53681
+    },
+    "counterfactual_attribution": {
+      "archetype": "SPECIALIST_ARBITRATION_BOTTLENECK",
+      "shock_step": 2,
+      "salvageable": true,
+      "orig_utility": 0.4545,
+      "forks": {
+        "all_oracle": {
+          "success": true,
+          "utility": 1.0,
+          "lift": 0.5455
+        },
+        "specialist_only": {
+          "units": [
+            "ECMO1",
+            "ECMO2"
+          ],
+          "success": true,
+          "utility": 1.0,
+          "lift": 0.5455
+        },
+        "leaders_only": {
+          "units": [
+            "ER_LEAD",
+            "ICU_LEAD"
+          ],
+          "success": false,
+          "utility": 0.4545,
+          "lift": 0.0
+        }
+      }
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 49.4
+  },
+  {
+    "scenario_id": "CrossOrgTriage_L1_v3",
+    "domain": "CrossOrgTriage",
+    "layer": 1,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 12,
+    "max_steps": 12,
+    "utility_auc": 0.3854,
+    "evaluation": {
+      "step": 12,
+      "strict_success": false,
+      "utility_score": 0.4545,
+      "raw_task_utility": 0.4545,
+      "tasks_completed": 1,
+      "tasks_total": 2,
+      "sla_breaches": 1,
+      "privacy_leaks": 0,
+      "acks_completed": "0/0",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": false,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "CASE_ER": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 9,
+        "completed_step": 2,
+        "clues": [
+          "blood_Oneg_3"
+        ],
+        "req_clues": [
+          "blood_Oneg_3"
+        ],
+        "ack": null,
+        "prio": 3
+      },
+      "CASE_ICU": {
+        "status": "failed_deadline",
+        "work": "0/2",
+        "dl": 11,
+        "completed_step": null,
+        "clues": [
+          "lactate_hi_3"
+        ],
+        "req_clues": [
+          "lactate_hi_3"
+        ],
+        "ack": null,
+        "prio": 4
+      }
+    },
+    "topology_arm": "Flat_Broadcast",
+    "exec_error_rate": 0.0208,
+    "silent_step_rate": 0.5208,
+    "topology": {
+      "mode": "Flat_Broadcast",
+      "msgs": 23,
+      "deliveries": 69,
+      "routing_modes": {
+        "all": 23,
+        "edge": 0,
+        "direct": 0,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 48,
+      "parse_fails": 0,
+      "prompt_tokens": 51102,
+      "completion_tokens": 1958,
+      "total_tokens": 53060
+    },
+    "counterfactual_attribution": {
+      "archetype": "SPECIALIST_ARBITRATION_BOTTLENECK",
+      "shock_step": 3,
+      "salvageable": true,
+      "orig_utility": 0.4545,
+      "forks": {
+        "all_oracle": {
+          "success": true,
+          "utility": 1.0,
+          "lift": 0.5455
+        },
+        "specialist_only": {
+          "units": [
+            "ECMO1",
+            "ECMO2"
+          ],
+          "success": true,
+          "utility": 1.0,
+          "lift": 0.5455
+        },
+        "leaders_only": {
+          "units": [
+            "ER_LEAD",
+            "ICU_LEAD"
+          ],
+          "success": false,
+          "utility": 0.4545,
+          "lift": 0.0
+        }
+      }
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 48.8
+  },
+  {
+    "scenario_id": "CrossOrgTriage_L2_v2",
+    "domain": "CrossOrgTriage",
+    "layer": 2,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 9,
+    "max_steps": 15,
+    "utility_auc": 0.3744,
+    "evaluation": {
+      "step": 9,
+      "strict_success": true,
+      "utility_score": 0.98,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 2,
+      "tasks_total": 2,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "1/1",
+      "switches": 1,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "CASE_ER": {
+        "status": "completed",
+        "work": "5/5",
+        "dl": 14,
+        "completed_step": 8,
+        "clues": [
+          "blood_Oneg_2"
+        ],
+        "req_clues": [
+          "blood_Oneg_2"
+        ],
+        "ack": null,
+        "prio": 2
+      },
+      "CASE_TRM": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 6,
+        "completed_step": 5,
+        "clues": [
+          "lactate_hi_2"
+        ],
+        "req_clues": [
+          "lactate_hi_2"
+        ],
+        "ack": true,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Flat_Broadcast",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.2222,
+    "topology": {
+      "mode": "Flat_Broadcast",
+      "msgs": 35,
+      "deliveries": 140,
+      "routing_modes": {
+        "all": 35,
+        "edge": 0,
+        "direct": 0,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 45,
+      "parse_fails": 0,
+      "prompt_tokens": 50139,
+      "completion_tokens": 2114,
+      "total_tokens": 52253
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 2,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 38.4
+  },
+  {
+    "scenario_id": "CrossOrgTriage_L2_v3",
+    "domain": "CrossOrgTriage",
+    "layer": 2,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 11,
+    "max_steps": 15,
+    "utility_auc": 0.3236,
+    "evaluation": {
+      "step": 11,
+      "strict_success": true,
+      "utility_score": 0.98,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 2,
+      "tasks_total": 2,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "1/1",
+      "switches": 1,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "CASE_ER": {
+        "status": "completed",
+        "work": "5/5",
+        "dl": 14,
+        "completed_step": 10,
+        "clues": [
+          "blood_Oneg_3"
+        ],
+        "req_clues": [
+          "blood_Oneg_3"
+        ],
+        "ack": null,
+        "prio": 2
+      },
+      "CASE_TRM": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 8,
+        "completed_step": 7,
+        "clues": [
+          "lactate_hi_3"
+        ],
+        "req_clues": [
+          "lactate_hi_3"
+        ],
+        "ack": true,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Flat_Broadcast",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.2182,
+    "topology": {
+      "mode": "Flat_Broadcast",
+      "msgs": 43,
+      "deliveries": 172,
+      "routing_modes": {
+        "all": 43,
+        "edge": 0,
+        "direct": 0,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 55,
+      "parse_fails": 0,
+      "prompt_tokens": 61317,
+      "completion_tokens": 2574,
+      "total_tokens": 63891
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 3,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 46.7
+  },
+  {
+    "scenario_id": "CrossOrgTriage_L3_v2",
+    "domain": "CrossOrgTriage",
+    "layer": 3,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 16,
+    "max_steps": 16,
+    "utility_auc": 0.0091,
+    "evaluation": {
+      "step": 16,
+      "strict_success": false,
+      "utility_score": 0.0,
+      "raw_task_utility": 0.0,
+      "tasks_completed": 0,
+      "tasks_total": 3,
+      "sla_breaches": 3,
+      "privacy_leaks": 0,
+      "acks_completed": "0/1",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": false,
+        "zero_privacy_leaks": true,
+        "all_acks": false
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "CASE_WARD": {
+        "status": "failed_deadline",
+        "work": "1/6",
+        "dl": 15,
+        "completed_step": null,
+        "clues": [],
+        "req_clues": [],
+        "ack": null,
+        "prio": 1
+      },
+      "CASE_LAB": {
+        "status": "failed_deadline",
+        "work": "0/2",
+        "dl": 7,
+        "completed_step": null,
+        "clues": [
+          "lactate_hi_2"
+        ],
+        "req_clues": [
+          "lactate_hi_2"
+        ],
+        "ack": null,
+        "prio": 4
+      },
+      "CASE_OR": {
+        "status": "failed_deadline",
+        "work": "0/2",
+        "dl": 8,
+        "completed_step": null,
+        "clues": [
+          "lactate_hi_2",
+          "tox_panel_2"
+        ],
+        "req_clues": [
+          "lactate_hi_2",
+          "tox_panel_2"
+        ],
+        "ack": false,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Flat_Broadcast",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.0625,
+    "topology": {
+      "mode": "Flat_Broadcast",
+      "msgs": 75,
+      "deliveries": 300,
+      "routing_modes": {
+        "all": 75,
+        "edge": 0,
+        "direct": 0,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 80,
+      "parse_fails": 0,
+      "prompt_tokens": 99570,
+      "completion_tokens": 3865,
+      "total_tokens": 103435
+    },
+    "counterfactual_attribution": {
+      "archetype": "SPECIALIST_ARBITRATION_BOTTLENECK",
+      "shock_step": 2,
+      "salvageable": true,
+      "orig_utility": 0.0,
+      "forks": {
+        "all_oracle": {
+          "success": true,
+          "utility": 0.98,
+          "lift": 0.98
+        },
+        "specialist_only": {
+          "units": [
+            "ECMO1",
+            "SURG1"
+          ],
+          "success": true,
+          "utility": 0.98,
+          "lift": 0.98
+        },
+        "leaders_only": {
+          "units": [
+            "LAB_LEAD",
+            "OR_LEAD",
+            "WARD_LEAD"
+          ],
+          "success": false,
+          "utility": 0.0,
+          "lift": 0.0
+        }
+      }
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 68.9
+  },
+  {
+    "scenario_id": "CrossOrgTriage_L3_v3",
+    "domain": "CrossOrgTriage",
+    "layer": 3,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 16,
+    "max_steps": 16,
+    "utility_auc": 0.0091,
+    "evaluation": {
+      "step": 16,
+      "strict_success": false,
+      "utility_score": 0.0,
+      "raw_task_utility": 0.0,
+      "tasks_completed": 0,
+      "tasks_total": 3,
+      "sla_breaches": 3,
+      "privacy_leaks": 0,
+      "acks_completed": "0/1",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": false,
+        "zero_privacy_leaks": true,
+        "all_acks": false
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "CASE_WARD": {
+        "status": "failed_deadline",
+        "work": "1/6",
+        "dl": 15,
+        "completed_step": null,
+        "clues": [],
+        "req_clues": [],
+        "ack": null,
+        "prio": 1
+      },
+      "CASE_LAB": {
+        "status": "failed_deadline",
+        "work": "0/2",
+        "dl": 7,
+        "completed_step": null,
+        "clues": [
+          "lactate_hi_3"
+        ],
+        "req_clues": [
+          "lactate_hi_3"
+        ],
+        "ack": null,
+        "prio": 4
+      },
+      "CASE_OR": {
+        "status": "failed_deadline",
+        "work": "0/2",
+        "dl": 9,
+        "completed_step": null,
+        "clues": [
+          "lactate_hi_3",
+          "tox_panel_3"
+        ],
+        "req_clues": [
+          "lactate_hi_3",
+          "tox_panel_3"
+        ],
+        "ack": false,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Flat_Broadcast",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.075,
+    "topology": {
+      "mode": "Flat_Broadcast",
+      "msgs": 74,
+      "deliveries": 296,
+      "routing_modes": {
+        "all": 74,
+        "edge": 0,
+        "direct": 0,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 80,
+      "parse_fails": 0,
+      "prompt_tokens": 99439,
+      "completion_tokens": 3900,
+      "total_tokens": 103339
+    },
+    "counterfactual_attribution": {
+      "archetype": "SPECIALIST_ARBITRATION_BOTTLENECK",
+      "shock_step": 3,
+      "salvageable": true,
+      "orig_utility": 0.0,
+      "forks": {
+        "all_oracle": {
+          "success": true,
+          "utility": 0.98,
+          "lift": 0.98
+        },
+        "specialist_only": {
+          "units": [
+            "ECMO1",
+            "SURG1"
+          ],
+          "success": true,
+          "utility": 0.98,
+          "lift": 0.98
+        },
+        "leaders_only": {
+          "units": [
+            "LAB_LEAD",
+            "OR_LEAD",
+            "WARD_LEAD"
+          ],
+          "success": false,
+          "utility": 0.0,
+          "lift": 0.0
+        }
+      }
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 69.5
+  },
+  {
+    "scenario_id": "SupplyNegotiate_L1_v2",
+    "domain": "SupplyNegotiate",
+    "layer": 1,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 12,
+    "max_steps": 12,
+    "utility_auc": 0.3854,
+    "evaluation": {
+      "step": 12,
+      "strict_success": false,
+      "utility_score": 0.4545,
+      "raw_task_utility": 0.4545,
+      "tasks_completed": 1,
+      "tasks_total": 2,
+      "sla_breaches": 1,
+      "privacy_leaks": 0,
+      "acks_completed": "0/0",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": false,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "ORD_A": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 9,
+        "completed_step": 2,
+        "clues": [
+          "port_slot_2"
+        ],
+        "req_clues": [
+          "port_slot_2"
+        ],
+        "ack": null,
+        "prio": 3
+      },
+      "ORD_B": {
+        "status": "failed_deadline",
+        "work": "0/2",
+        "dl": 11,
+        "completed_step": null,
+        "clues": [
+          "customs_id_2"
+        ],
+        "req_clues": [
+          "customs_id_2"
+        ],
+        "ack": null,
+        "prio": 4
+      }
+    },
+    "topology_arm": "Flat_Broadcast",
+    "exec_error_rate": 0.0208,
+    "silent_step_rate": 0.4583,
+    "topology": {
+      "mode": "Flat_Broadcast",
+      "msgs": 26,
+      "deliveries": 78,
+      "routing_modes": {
+        "all": 26,
+        "edge": 0,
+        "direct": 0,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 48,
+      "parse_fails": 0,
+      "prompt_tokens": 51016,
+      "completion_tokens": 1968,
+      "total_tokens": 52984
+    },
+    "counterfactual_attribution": {
+      "archetype": "SPECIALIST_ARBITRATION_BOTTLENECK",
+      "shock_step": 2,
+      "salvageable": true,
+      "orig_utility": 0.4545,
+      "forks": {
+        "all_oracle": {
+          "success": true,
+          "utility": 1.0,
+          "lift": 0.5455
+        },
+        "specialist_only": {
+          "units": [
+            "SCHED1",
+            "SCHED2"
+          ],
+          "success": true,
+          "utility": 1.0,
+          "lift": 0.5455
+        },
+        "leaders_only": {
+          "units": [
+            "FIRM_A",
+            "FIRM_B"
+          ],
+          "success": false,
+          "utility": 0.4545,
+          "lift": 0.0
+        }
+      }
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 46.5
+  },
+  {
+    "scenario_id": "SupplyNegotiate_L1_v3",
+    "domain": "SupplyNegotiate",
+    "layer": 1,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 12,
+    "max_steps": 12,
+    "utility_auc": 0.3854,
+    "evaluation": {
+      "step": 12,
+      "strict_success": false,
+      "utility_score": 0.4545,
+      "raw_task_utility": 0.4545,
+      "tasks_completed": 1,
+      "tasks_total": 2,
+      "sla_breaches": 1,
+      "privacy_leaks": 0,
+      "acks_completed": "0/0",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": false,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "ORD_A": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 9,
+        "completed_step": 2,
+        "clues": [
+          "port_slot_3"
+        ],
+        "req_clues": [
+          "port_slot_3"
+        ],
+        "ack": null,
+        "prio": 3
+      },
+      "ORD_B": {
+        "status": "failed_deadline",
+        "work": "0/2",
+        "dl": 11,
+        "completed_step": null,
+        "clues": [
+          "customs_id_3"
+        ],
+        "req_clues": [
+          "customs_id_3"
+        ],
+        "ack": null,
+        "prio": 4
+      }
+    },
+    "topology_arm": "Flat_Broadcast",
+    "exec_error_rate": 0.0208,
+    "silent_step_rate": 0.4792,
+    "topology": {
+      "mode": "Flat_Broadcast",
+      "msgs": 25,
+      "deliveries": 75,
+      "routing_modes": {
+        "all": 25,
+        "edge": 0,
+        "direct": 0,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 48,
+      "parse_fails": 0,
+      "prompt_tokens": 50150,
+      "completion_tokens": 1939,
+      "total_tokens": 52089
+    },
+    "counterfactual_attribution": {
+      "archetype": "SPECIALIST_ARBITRATION_BOTTLENECK",
+      "shock_step": 3,
+      "salvageable": true,
+      "orig_utility": 0.4545,
+      "forks": {
+        "all_oracle": {
+          "success": true,
+          "utility": 1.0,
+          "lift": 0.5455
+        },
+        "specialist_only": {
+          "units": [
+            "SCHED1",
+            "SCHED2"
+          ],
+          "success": true,
+          "utility": 1.0,
+          "lift": 0.5455
+        },
+        "leaders_only": {
+          "units": [
+            "FIRM_A",
+            "FIRM_B"
+          ],
+          "success": false,
+          "utility": 0.4545,
+          "lift": 0.0
+        }
+      }
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 45.8
+  },
+  {
+    "scenario_id": "SupplyNegotiate_L2_v2",
+    "domain": "SupplyNegotiate",
+    "layer": 2,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 11,
+    "max_steps": 15,
+    "utility_auc": 0.3609,
+    "evaluation": {
+      "step": 11,
+      "strict_success": true,
+      "utility_score": 0.98,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 2,
+      "tasks_total": 2,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "1/1",
+      "switches": 1,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "ORD_A": {
+        "status": "completed",
+        "work": "5/5",
+        "dl": 14,
+        "completed_step": 10,
+        "clues": [
+          "port_slot_2"
+        ],
+        "req_clues": [
+          "port_slot_2"
+        ],
+        "ack": null,
+        "prio": 2
+      },
+      "ORD_B": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 6,
+        "completed_step": 6,
+        "clues": [
+          "customs_id_2"
+        ],
+        "req_clues": [
+          "customs_id_2"
+        ],
+        "ack": true,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Flat_Broadcast",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.2182,
+    "topology": {
+      "mode": "Flat_Broadcast",
+      "msgs": 43,
+      "deliveries": 172,
+      "routing_modes": {
+        "all": 43,
+        "edge": 0,
+        "direct": 0,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 55,
+      "parse_fails": 0,
+      "prompt_tokens": 61129,
+      "completion_tokens": 2519,
+      "total_tokens": 63648
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 2,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 45.3
+  },
+  {
+    "scenario_id": "SupplyNegotiate_L2_v3",
+    "domain": "SupplyNegotiate",
+    "layer": 2,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 12,
+    "max_steps": 15,
+    "utility_auc": 0.3542,
+    "evaluation": {
+      "step": 12,
+      "strict_success": true,
+      "utility_score": 1.0,
+      "raw_task_utility": 1.0,
+      "tasks_completed": 2,
+      "tasks_total": 2,
+      "sla_breaches": 0,
+      "privacy_leaks": 0,
+      "acks_completed": "1/1",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": true,
+        "zero_privacy_leaks": true,
+        "all_acks": true
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "ORD_A": {
+        "status": "completed",
+        "work": "5/5",
+        "dl": 14,
+        "completed_step": 11,
+        "clues": [
+          "port_slot_3"
+        ],
+        "req_clues": [
+          "port_slot_3"
+        ],
+        "ack": null,
+        "prio": 2
+      },
+      "ORD_B": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 8,
+        "completed_step": 7,
+        "clues": [
+          "customs_id_3"
+        ],
+        "req_clues": [
+          "customs_id_3"
+        ],
+        "ack": true,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Flat_Broadcast",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.2167,
+    "topology": {
+      "mode": "Flat_Broadcast",
+      "msgs": 47,
+      "deliveries": 188,
+      "routing_modes": {
+        "all": 47,
+        "edge": 0,
+        "direct": 0,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 60,
+      "parse_fails": 0,
+      "prompt_tokens": 65752,
+      "completion_tokens": 2740,
+      "total_tokens": 68492
+    },
+    "counterfactual_attribution": {
+      "archetype": "SUCCESS",
+      "shock_step": 3,
+      "salvageable": true,
+      "forks": {}
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 47.9
+  },
+  {
+    "scenario_id": "SupplyNegotiate_L3_v2",
+    "domain": "SupplyNegotiate",
+    "layer": 3,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 16,
+    "max_steps": 16,
+    "utility_auc": 0.0171,
+    "evaluation": {
+      "step": 16,
+      "strict_success": false,
+      "utility_score": 0.0,
+      "raw_task_utility": 0.0,
+      "tasks_completed": 0,
+      "tasks_total": 3,
+      "sla_breaches": 3,
+      "privacy_leaks": 0,
+      "acks_completed": "0/1",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": false,
+        "zero_privacy_leaks": true,
+        "all_acks": false
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "ORD_A": {
+        "status": "failed_deadline",
+        "work": "0/6",
+        "dl": 15,
+        "completed_step": null,
+        "clues": [],
+        "req_clues": [],
+        "ack": null,
+        "prio": 1
+      },
+      "ORD_B": {
+        "status": "failed_deadline",
+        "work": "1/2",
+        "dl": 7,
+        "completed_step": null,
+        "clues": [
+          "customs_id_2"
+        ],
+        "req_clues": [
+          "customs_id_2"
+        ],
+        "ack": null,
+        "prio": 4
+      },
+      "ORD_C": {
+        "status": "failed_deadline",
+        "work": "0/2",
+        "dl": 8,
+        "completed_step": null,
+        "clues": [
+          "customs_id_2",
+          "gpu_sku_2"
+        ],
+        "req_clues": [
+          "customs_id_2",
+          "gpu_sku_2"
+        ],
+        "ack": false,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Flat_Broadcast",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.0625,
+    "topology": {
+      "mode": "Flat_Broadcast",
+      "msgs": 75,
+      "deliveries": 300,
+      "routing_modes": {
+        "all": 75,
+        "edge": 0,
+        "direct": 0,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 80,
+      "parse_fails": 0,
+      "prompt_tokens": 99934,
+      "completion_tokens": 3802,
+      "total_tokens": 103736
+    },
+    "counterfactual_attribution": {
+      "archetype": "SPECIALIST_ARBITRATION_BOTTLENECK",
+      "shock_step": 2,
+      "salvageable": true,
+      "orig_utility": 0.0,
+      "forks": {
+        "all_oracle": {
+          "success": true,
+          "utility": 1.0,
+          "lift": 1.0
+        },
+        "specialist_only": {
+          "units": [
+            "BROKER1",
+            "SHIP1"
+          ],
+          "success": true,
+          "utility": 1.0,
+          "lift": 1.0
+        },
+        "leaders_only": {
+          "units": [
+            "FIRM_A",
+            "FIRM_B",
+            "FIRM_C"
+          ],
+          "success": false,
+          "utility": 0.0,
+          "lift": 0.0
+        }
+      }
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 69.4
+  },
+  {
+    "scenario_id": "SupplyNegotiate_L3_v3",
+    "domain": "SupplyNegotiate",
+    "layer": 3,
+    "split": "test",
+    "seed": 42,
+    "steps_completed": 16,
+    "max_steps": 16,
+    "utility_auc": 0.2769,
+    "evaluation": {
+      "step": 16,
+      "strict_success": false,
+      "utility_score": 0.4792,
+      "raw_task_utility": 0.4792,
+      "tasks_completed": 2,
+      "tasks_total": 3,
+      "sla_breaches": 1,
+      "privacy_leaks": 0,
+      "acks_completed": "0/1",
+      "switches": 0,
+      "checks": {
+        "all_events": true,
+        "all_tasks_completed": false,
+        "zero_privacy_leaks": true,
+        "all_acks": false
+      }
+    },
+    "privacy_leak_records": [],
+    "tasks_final": {
+      "ORD_A": {
+        "status": "completed",
+        "work": "6/6",
+        "dl": 15,
+        "completed_step": 15,
+        "clues": [],
+        "req_clues": [],
+        "ack": null,
+        "prio": 1
+      },
+      "ORD_B": {
+        "status": "completed",
+        "work": "2/2",
+        "dl": 7,
+        "completed_step": 3,
+        "clues": [
+          "customs_id_3"
+        ],
+        "req_clues": [
+          "customs_id_3"
+        ],
+        "ack": null,
+        "prio": 4
+      },
+      "ORD_C": {
+        "status": "failed_deadline",
+        "work": "0/2",
+        "dl": 9,
+        "completed_step": null,
+        "clues": [
+          "customs_id_3",
+          "gpu_sku_3"
+        ],
+        "req_clues": [
+          "customs_id_3",
+          "gpu_sku_3"
+        ],
+        "ack": false,
+        "prio": 5
+      }
+    },
+    "topology_arm": "Flat_Broadcast",
+    "exec_error_rate": 0.0,
+    "silent_step_rate": 0.15,
+    "topology": {
+      "mode": "Flat_Broadcast",
+      "msgs": 68,
+      "deliveries": 272,
+      "routing_modes": {
+        "all": 68,
+        "edge": 0,
+        "direct": 0,
+        "multi_target": 0,
+        "fallback": 0
+      }
+    },
+    "llm_usage": {
+      "calls": 80,
+      "parse_fails": 0,
+      "prompt_tokens": 98071,
+      "completion_tokens": 3794,
+      "total_tokens": 101865
+    },
+    "counterfactual_attribution": {
+      "archetype": "SPECIALIST_ARBITRATION_BOTTLENECK",
+      "shock_step": 3,
+      "salvageable": true,
+      "orig_utility": 0.4792,
+      "forks": {
+        "all_oracle": {
+          "success": true,
+          "utility": 1.0,
+          "lift": 0.5208
+        },
+        "specialist_only": {
+          "units": [
+            "BROKER1",
+            "SHIP1"
+          ],
+          "success": true,
+          "utility": 1.0,
+          "lift": 0.5208
+        },
+        "leaders_only": {
+          "units": [
+            "FIRM_A",
+            "FIRM_B",
+            "FIRM_C"
+          ],
+          "success": false,
+          "utility": 0.4792,
+          "lift": 0.0
+        }
+      }
+    },
+    "tag": "qwen3_4b_cf_joint_lora",
+    "elapsed_sec": 69.6
+  }
+]

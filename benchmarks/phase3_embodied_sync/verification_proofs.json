@@ -1,0 +1,165 @@
+{
+  "by_task": {
+    "PINCER_CONTAINMENT:DUAL_FRONT": {
+      "Single_Body_Omniscient": {
+        "success_rate": 0.0,
+        "preservation": 0.3
+      },
+      "NoComm_Local_Greedy": {
+        "success_rate": 0.0,
+        "preservation": 0.525
+      },
+      "Oracle_ALWAYS_PREEMPT": {
+        "success_rate": 1.0,
+        "preservation": 1.0
+      },
+      "Oracle_NEVER_PREEMPT": {
+        "success_rate": 1.0,
+        "preservation": 1.0
+      },
+      "Oracle_ADAPTIVE_COORD": {
+        "success_rate": 1.0,
+        "preservation": 1.0
+      }
+    },
+    "RENDEZVOUS_AIRLIFT:CROSS_RIVER": {
+      "Single_Body_Omniscient": {
+        "success_rate": 0.0,
+        "preservation": 0.225
+      },
+      "NoComm_Local_Greedy": {
+        "success_rate": 0.0,
+        "preservation": 0.415
+      },
+      "Oracle_ALWAYS_PREEMPT": {
+        "success_rate": 1.0,
+        "preservation": 1.0
+      },
+      "Oracle_NEVER_PREEMPT": {
+        "success_rate": 1.0,
+        "preservation": 1.0
+      },
+      "Oracle_ADAPTIVE_COORD": {
+        "success_rate": 1.0,
+        "preservation": 1.0
+      }
+    },
+    "FOG_SCOUT_TRACK:HIDDEN_MOVING": {
+      "Single_Body_Omniscient": {
+        "success_rate": 0.0,
+        "preservation": 0.225
+      },
+      "NoComm_Local_Greedy": {
+        "success_rate": 0.5,
+        "preservation": 0.6125
+      },
+      "Oracle_ALWAYS_PREEMPT": {
+        "success_rate": 1.0,
+        "preservation": 1.0
+      },
+      "Oracle_NEVER_PREEMPT": {
+        "success_rate": 1.0,
+        "preservation": 1.0
+      },
+      "Oracle_ADAPTIVE_COORD": {
+        "success_rate": 1.0,
+        "preservation": 1.0
+      }
+    },
+    "SHOCK_DECISION_FLIP:PREEMPT_URGENT": {
+      "Single_Body_Omniscient": {
+        "success_rate": 0.0,
+        "preservation": 0.3
+      },
+      "NoComm_Local_Greedy": {
+        "success_rate": 0.0,
+        "preservation": 0.525
+      },
+      "Oracle_ALWAYS_PREEMPT": {
+        "success_rate": 0.1,
+        "preservation": 0.9250299999999999
+      },
+      "Oracle_NEVER_PREEMPT": {
+        "success_rate": 0.0,
+        "preservation": 0.775
+      },
+      "Oracle_ADAPTIVE_COORD": {
+        "success_rate": 1.0,
+        "preservation": 1.0
+      }
+    },
+    "SHOCK_DECISION_FLIP:HOLD_PRIMARY": {
+      "Single_Body_Omniscient": {
+        "success_rate": 0.0,
+        "preservation": 0.525
+      },
+      "NoComm_Local_Greedy": {
+        "success_rate": 0.0,
+        "preservation": 0.75
+      },
+      "Oracle_ALWAYS_PREEMPT": {
+        "success_rate": 0.0,
+        "preservation": 0.55
+      },
+      "Oracle_NEVER_PREEMPT": {
+        "success_rate": 0.9,
+        "preservation": 0.98
+      },
+      "Oracle_ADAPTIVE_COORD": {
+        "success_rate": 0.9,
+        "preservation": 0.98
+      }
+    },
+    "SHOCK_DECISION_FLIP:FALSE_SMOKE_ALARM": {
+      "Single_Body_Omniscient": {
+        "success_rate": 0.0,
+        "preservation": 0.525
+      },
+      "NoComm_Local_Greedy": {
+        "success_rate": 1.0,
+        "preservation": 1.0
+      },
+      "Oracle_ALWAYS_PREEMPT": {
+        "success_rate": 0.1,
+        "preservation": 0.7975
+      },
+      "Oracle_NEVER_PREEMPT": {
+        "success_rate": 1.0,
+        "preservation": 1.0
+      },
+      "Oracle_ADAPTIVE_COORD": {
+        "success_rate": 1.0,
+        "preservation": 1.0
+      }
+    },
+    "ATTRITION_HANDOFF:UNIT_FAILURE": {
+      "Single_Body_Omniscient": {
+        "success_rate": 0.0,
+        "preservation": 0.0
+      },
+      "NoComm_Local_Greedy": {
+        "success_rate": 0.0,
+        "preservation": 0.7
+      },
+      "Oracle_ALWAYS_PREEMPT": {
+        "success_rate": 1.0,
+        "preservation": 1.0
+      },
+      "Oracle_NEVER_PREEMPT": {
+        "success_rate": 1.0,
+        "preservation": 1.0
+      },
+      "Oracle_ADAPTIVE_COORD": {
+        "success_rate": 1.0,
+        "preservation": 1.0
+      }
+    }
+  },
+  "decision_flip_3way": {
+    "Single_Body_Omniscient": 0.0,
+    "NoComm_Local_Greedy": 0.0,
+    "Oracle_ALWAYS_PREEMPT": 0.0,
+    "Oracle_NEVER_PREEMPT": 0.0,
+    "Oracle_ADAPTIVE_COORD": 0.9
+  }
+}

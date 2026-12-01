@@ -1,0 +1,934 @@
+{
+  "hygiene": {
+    "total_indexed": 8875,
+    "crashed_1row_excluded": 285,
+    "old_variant_excluded": 303,
+    "invalid_hv_config_excluded": 50,
+    "noop_runs": 68,
+    "deduplicated_valid_runs": 7467,
+    "duplicate_runs_collapsed": 702
+  },
+  "by_method": {
+    "Embodied": {
+      "n_runs": 1000,
+      "all_completion_rate": 0.16,
+      "all_progress": 0.3615068253968254,
+      "exact_progress": 0.5648544146825396,
+      "exact_completion_rate": 0.25,
+      "exact_auc": 0.36232263971560846,
+      "fire_early_clear_rate": 0.0,
+      "fire_extinguished_mean": 14.472222222222221,
+      "static_completion": 0.15526315789473685,
+      "dynamic_completion": 0.175,
+      "exact_static_progress": 0.5789233821733822,
+      "exact_dynamic_progress": 0.5038888888888889,
+      "mean_tokens_M": 18.700325034000002,
+      "mean_api_calls": 3822.038,
+      "mean_idle_rate": 0.6971706444833475,
+      "mean_replans": 0.0,
+      "progress_per_1M_tokens": 0.019331579784819336
+    },
+    "COELA": {
+      "n_runs": 1000,
+      "all_completion_rate": 0.121,
+      "all_progress": 0.26738349206349205,
+      "exact_progress": 0.41778670634920634,
+      "exact_completion_rate": 0.1890625,
+      "exact_auc": 0.28399242228835975,
+      "fire_early_clear_rate": 0.0,
+      "fire_extinguished_mean": 8.208333333333334,
+      "static_completion": 0.1368421052631579,
+      "dynamic_completion": 0.07083333333333333,
+      "exact_static_progress": 0.4540067155067155,
+      "exact_dynamic_progress": 0.26083333333333336,
+      "mean_tokens_M": 7.952902435,
+      "mean_api_calls": 2573.402,
+      "mean_idle_rate": 0.3268246670849879,
+      "mean_replans": 0.0,
+      "progress_per_1M_tokens": 0.033620869141655955
+    },
+    "CAMON": {
+      "n_runs": 1000,
+      "all_completion_rate": 0.225,
+      "all_progress": 0.33843460317460317,
+      "exact_progress": 0.5288040674603175,
+      "exact_completion_rate": 0.3515625,
+      "exact_auc": 0.35328073247354497,
+      "fire_early_clear_rate": 0.0,
+      "fire_extinguished_mean": 18.383333333333333,
+      "static_completion": 0.24078947368421053,
+      "dynamic_completion": 0.175,
+      "exact_static_progress": 0.5434639804639805,
+      "exact_dynamic_progress": 0.4652777777777778,
+      "mean_tokens_M": 20.151012566000002,
+      "mean_api_calls": 2084.342,
+      "mean_idle_rate": 0.10995138234467658,
+      "mean_replans": 0.0,
+      "progress_per_1M_tokens": 0.01679491797576616
+    },
+    "HMAS_2": {
+      "n_runs": 1000,
+      "all_completion_rate": 0.092,
+      "all_progress": 0.22967333333333334,
+      "exact_progress": 0.3588645833333334,
+      "exact_completion_rate": 0.14375,
+      "exact_auc": 0.2659131225198413,
+      "fire_early_clear_rate": 0.0,
+      "fire_extinguished_mean": 7.175,
+      "static_completion": 0.10263157894736842,
+      "dynamic_completion": 0.058333333333333334,
+      "exact_static_progress": 0.3937948717948718,
+      "exact_dynamic_progress": 0.2075,
+      "mean_tokens_M": 24.915740409,
+      "mean_api_calls": 3759.024,
+      "mean_idle_rate": 0.12824583288392585,
+      "mean_replans": 51.163,
+      "progress_per_1M_tokens": 0.009218001534900055
+    },
+    "WILDFIRE": {
+      "n_runs": 1000,
+      "all_completion_rate": 0.372,
+      "all_progress": 0.520854126984127,
+      "exact_progress": 0.7044595734126984,
+      "exact_completion_rate": 0.471875,
+      "exact_auc": 0.4554606241732804,
+      "fire_early_clear_rate": 0.19444444444444445,
+      "fire_extinguished_mean": 23.22222222222222,
+      "static_completion": 0.3960526315789474,
+      "dynamic_completion": 0.29583333333333334,
+      "exact_static_progress": 0.7268348595848595,
+      "exact_dynamic_progress": 0.6075,
+      "mean_tokens_M": 6.834013444999999,
+      "mean_api_calls": 2265.791,
+      "mean_idle_rate": 0.23246337510265286,
+      "mean_replans": 35.458,
+      "progress_per_1M_tokens": 0.07621496960401826
+    },
+    "WILDFIRE_default_teamconfig": {
+      "n_runs": 497,
+      "all_completion_rate": 0.3682092555331992,
+      "all_progress": 0.5331672575133339,
+      "exact_progress": 0.7191928296029243,
+      "exact_completion_rate": 0.4605678233438486,
+      "exact_auc": 0.46200065928930284,
+      "fire_early_clear_rate": 0.20555555555555555,
+      "fire_extinguished_mean": 19.383333333333333,
+      "static_completion": 0.3915343915343915,
+      "dynamic_completion": 0.29411764705882354,
+      "exact_static_progress": 0.7328842131167712,
+      "exact_dynamic_progress": 0.659322033898305,
+      "mean_tokens_M": 6.748967356136822,
+      "mean_api_calls": 2243.9014084507044,
+      "mean_idle_rate": 0.22765533659771728,
+      "mean_replans": 39.02414486921529,
+      "progress_per_1M_tokens": 0.07899982758525659
+    },
+    "WILDFIRE_llm_generated_teamconfig": {
+      "n_runs": 490,
+      "all_completion_rate": 0.24489795918367346,
+      "all_progress": 0.36210139293812765,
+      "exact_progress": 0.5933177980412023,
+      "exact_completion_rate": 0.34893617021276596,
+      "exact_auc": 0.35975356748846116,
+      "fire_early_clear_rate": 0.14901960784313725,
+      "fire_extinguished_mean": 15.43921568627451,
+      "static_completion": 0.20821917808219179,
+      "dynamic_completion": 0.352,
+      "exact_static_progress": 0.5544241622574956,
+      "exact_dynamic_progress": 0.7206060606060606,
+      "mean_tokens_M": 11.92514632244898,
+      "mean_api_calls": 3296.069387755102,
+      "mean_idle_rate": 0.40103260365969723,
+      "mean_replans": 23.706122448979592,
+      "progress_per_1M_tokens": 0.03036452410285944
+    },
+    "WILDFIRE_llm_generated_teamconfig_no_critic": {
+      "n_runs": 625,
+      "all_completion_rate": 0.2176,
+      "all_progress": 0.3514415238095238,
+      "exact_progress": 0.5265244996549344,
+      "exact_completion_rate": 0.28405797101449276,
+      "exact_auc": 0.2997675316310099,
+      "fire_early_clear_rate": 0.1357142857142857,
+      "fire_extinguished_mean": 13.742857142857142,
+      "static_completion": 0.17634408602150536,
+      "dynamic_completion": 0.3375,
+      "exact_static_progress": 0.4945549450549451,
+      "exact_dynamic_progress": 0.6243137254901961,
+      "mean_tokens_M": 10.4920309696,
+      "mean_api_calls": 2861.52,
+      "mean_idle_rate": 0.4589480963150088,
+      "mean_replans": 21.9184,
+      "progress_per_1M_tokens": 0.03349604331399741
+    },
+    "WILDFIRE_llm_generated_only_horizontal": {
+      "n_runs": 315,
+      "all_completion_rate": 0.16507936507936508,
+      "all_progress": 0.2953509700176367,
+      "exact_progress": 0.49679693486590043,
+      "exact_completion_rate": 0.21379310344827587,
+      "exact_auc": 0.2937468527640941,
+      "fire_early_clear_rate": 0.12352941176470589,
+      "fire_extinguished_mean": 16.51764705882353,
+      "static_completion": 0.13877551020408163,
+      "dynamic_completion": 0.2571428571428571,
+      "exact_static_progress": 0.4677962962962963,
+      "exact_dynamic_progress": 0.636,
+      "mean_tokens_M": 13.481140780952382,
+      "mean_api_calls": 3631.9968253968254,
+      "mean_idle_rate": 0.47108379949529894,
+      "mean_replans": 27.796825396825398,
+      "progress_per_1M_tokens": 0.02190845528702887
+    },
+    "WILDFIRE_llm_generated_only_vertical": {
+      "n_runs": 540,
+      "all_completion_rate": 0.2796296296296296,
+      "all_progress": 0.49396061140505587,
+      "exact_progress": 0.6218468253968255,
+      "exact_completion_rate": 0.3325,
+      "exact_auc": 0.41936731746031747,
+      "fire_early_clear_rate": 0.12857142857142856,
+      "fire_extinguished_mean": 33.114285714285714,
+      "static_completion": 0.25,
+      "dynamic_completion": 0.38333333333333336,
+      "exact_static_progress": 0.6513177293516277,
+      "exact_dynamic_progress": 0.5390476190476191,
+      "mean_tokens_M": 10.210395483333334,
+      "mean_api_calls": 2923.035185185185,
+      "mean_idle_rate": 0.38454588857745176,
+      "mean_replans": 12.633333333333333,
+      "progress_per_1M_tokens": 0.04837820554662738
+    }
+  },
+  "paired_common5_triples_count": 1000,
+  "paired_core5": {
+    "Embodied": {
+      "n_common_triples": 1000,
+      "completion": 0.16,
+      "exact_progress": 0.5648544146825396,
+      "static_comp": 0.15526315789473685,
+      "dynamic_comp": 0.175,
+      "tokens_M": 18.700325034000002,
+      "api_calls": 3822.038,
+      "idle_rate": 0.6971706444833475
+    },
+    "COELA": {
+      "n_common_triples": 1000,
+      "completion": 0.121,
+      "exact_progress": 0.41778670634920634,
+      "static_comp": 0.1368421052631579,
+      "dynamic_comp": 0.07083333333333333,
+      "tokens_M": 7.952902435,
+      "api_calls": 2573.402,
+      "idle_rate": 0.3268246670849879
+    },
+    "CAMON": {
+      "n_common_triples": 1000,
+      "completion": 0.225,
+      "exact_progress": 0.5288040674603175,
+      "static_comp": 0.24078947368421053,
+      "dynamic_comp": 0.175,
+      "tokens_M": 20.151012566000002,
+      "api_calls": 2084.342,
+      "idle_rate": 0.10995138234467658
+    },
+    "HMAS_2": {
+      "n_common_triples": 1000,
+      "completion": 0.092,
+      "exact_progress": 0.3588645833333334,
+      "static_comp": 0.10263157894736842,
+      "dynamic_comp": 0.058333333333333334,
+      "tokens_M": 24.915740409,
+      "api_calls": 3759.024,
+      "idle_rate": 0.12824583288392585
+    },
+    "WILDFIRE": {
+      "n_common_triples": 1000,
+      "completion": 0.372,
+      "exact_progress": 0.7044595734126984,
+      "static_comp": 0.3960526315789474,
+      "dynamic_comp": 0.29583333333333334,
+      "tokens_M": 6.834013444999999,
+      "api_calls": 2265.791,
+      "idle_rate": 0.23246337510265286
+    }
+  },
+  "model_x_method": {
+    "deepseek": {
+      "Embodied": {
+        "n": 125,
+        "completion": 0.184,
+        "exact_progress": 0.7096904761904762,
+        "static_comp": 0.14736842105263157,
+        "dynamic_comp": 0.3,
+        "tokens_M": 15.863084192,
+        "idle_rate": 0.6646816416450124
+      },
+      "COELA": {
+        "n": 125,
+        "completion": 0.096,
+        "exact_progress": 0.40176388888888886,
+        "static_comp": 0.11578947368421053,
+        "dynamic_comp": 0.03333333333333333,
+        "tokens_M": 7.378707512,
+        "idle_rate": 0.5177252470331156
+      },
+      "CAMON": {
+        "n": 125,
+        "completion": 0.296,
+        "exact_progress": 0.6096309523809523,
+        "static_comp": 0.3263157894736842,
+        "dynamic_comp": 0.2,
+        "tokens_M": 11.713376984,
+        "idle_rate": 0.056212045257859
+      },
+      "HMAS_2": {
+        "n": 125,
+        "completion": 0.152,
+        "exact_progress": 0.5386170634920635,
+        "static_comp": 0.16842105263157894,
+        "dynamic_comp": 0.1,
+        "tokens_M": 16.923313464,
+        "idle_rate": 0.09617890233742865
+      },
+      "WILDFIRE": {
+        "n": 125,
+        "completion": 0.36,
+        "exact_progress": 0.688236111111111,
+        "static_comp": 0.3894736842105263,
+        "dynamic_comp": 0.26666666666666666,
+        "tokens_M": 7.099144519999999,
+        "idle_rate": 0.1835787132014433
+      },
+      "WILDFIRE_llm_generated_teamconfig": {
+        "n": 50,
+        "completion": 0.26,
+        "exact_progress": 0.6036,
+        "static_comp": 0.2,
+        "dynamic_comp": 0.5,
+        "tokens_M": 17.18727202,
+        "idle_rate": 0.48474736362378457
+      }
+    },
+    "ernie": {
+      "Embodied": {
+        "n": 125,
+        "completion": 0.008,
+        "exact_progress": 0.16879166666666667,
+        "static_comp": 0.010526315789473684,
+        "dynamic_comp": 0.0,
+        "tokens_M": 46.884681376,
+        "idle_rate": 0.8749849544973545
+      },
+      "COELA": {
+        "n": 125,
+        "completion": 0.024,
+        "exact_progress": 0.20231150793650793,
+        "static_comp": 0.031578947368421054,
+        "dynamic_comp": 0.0,
+        "tokens_M": 10.147345768,
+        "idle_rate": 0.40492075918367343
+      },
+      "CAMON": {
+        "n": 125,
+        "completion": 0.056,
+        "exact_progress": 0.24422619047619049,
+        "static_comp": 0.06315789473684211,
+        "dynamic_comp": 0.03333333333333333,
+        "tokens_M": 28.133410648,
+        "idle_rate": 0.42703846650305755
+      },
+      "HMAS_2": {
+        "n": 125,
+        "completion": 0.016,
+        "exact_progress": 0.14754166666666665,
+        "static_comp": 0.021052631578947368,
+        "dynamic_comp": 0.0,
+        "tokens_M": 22.426405824,
+        "idle_rate": 0.37389710476190474
+      },
+      "WILDFIRE": {
+        "n": 125,
+        "completion": 0.176,
+        "exact_progress": 0.4566706349206349,
+        "static_comp": 0.2,
+        "dynamic_comp": 0.1,
+        "tokens_M": 7.864365592,
+        "idle_rate": 0.2207443384516689
+      },
+      "WILDFIRE_llm_generated_teamconfig": {
+        "n": 95,
+        "completion": 0.11578947368421053,
+        "exact_progress": 0.4535365079365079,
+        "static_comp": 0.09333333333333334,
+        "dynamic_comp": 0.2,
+        "tokens_M": 10.069123263157895,
+        "idle_rate": 0.4876946221735527
+      }
+    },
+    "gemma": {
+      "Embodied": {
+        "n": 125,
+        "completion": 0.336,
+        "exact_progress": 0.8812678571428572,
+        "static_comp": 0.3368421052631579,
+        "dynamic_comp": 0.3333333333333333,
+        "tokens_M": 10.666316440000001,
+        "idle_rate": 0.6250878876616488
+      },
+      "COELA": {
+        "n": 125,
+        "completion": 0.28,
+        "exact_progress": 0.5931448412698412,
+        "static_comp": 0.28421052631578947,
+        "dynamic_comp": 0.26666666666666666,
+        "tokens_M": 7.360911912000001,
+        "idle_rate": 0.3250427557984048
+      },
+      "CAMON": {
+        "n": 125,
+        "completion": 0.312,
+        "exact_progress": 0.6642837301587302,
+        "static_comp": 0.3263157894736842,
+        "dynamic_comp": 0.26666666666666666,
+        "tokens_M": 13.641838864,
+        "idle_rate": 0.06933206768313069
+      },
+      "HMAS_2": {
+        "n": 125,
+        "completion": 0.16,
+        "exact_progress": 0.5927619047619047,
+        "static_comp": 0.14736842105263157,
+        "dynamic_comp": 0.2,
+        "tokens_M": 18.228309959999997,
+        "idle_rate": 0.11742497218559964
+      },
+      "WILDFIRE": {
+        "n": 125,
+        "completion": 0.536,
+        "exact_progress": 0.777811507936508,
+        "static_comp": 0.5789473684210527,
+        "dynamic_comp": 0.4,
+        "tokens_M": 5.425745248,
+        "idle_rate": 0.31091150078068175
+      },
+      "WILDFIRE_llm_generated_teamconfig": {
+        "n": 25,
+        "completion": 0.28,
+        "exact_progress": 0.5333333333333333,
+        "static_comp": 0.0,
+        "dynamic_comp": 0.7,
+        "tokens_M": 6.8166124,
+        "idle_rate": 0.421985879498923
+      }
+    },
+    "glm": {
+      "Embodied": {
+        "n": 125,
+        "completion": 0.304,
+        "exact_progress": 0.7854424603174603,
+        "static_comp": 0.30526315789473685,
+        "dynamic_comp": 0.3,
+        "tokens_M": 15.394674528,
+        "idle_rate": 0.6344129023575312
+      },
+      "COELA": {
+        "n": 125,
+        "completion": 0.184,
+        "exact_progress": 0.555061507936508,
+        "static_comp": 0.2,
+        "dynamic_comp": 0.13333333333333333,
+        "tokens_M": 7.161136528,
+        "idle_rate": 0.40513456409239323
+      },
+      "CAMON": {
+        "n": 125,
+        "completion": 0.32,
+        "exact_progress": 0.7130337301587302,
+        "static_comp": 0.3368421052631579,
+        "dynamic_comp": 0.26666666666666666,
+        "tokens_M": 15.072163104,
+        "idle_rate": 0.06716480945966427
+      },
+      "HMAS_2": {
+        "n": 125,
+        "completion": 0.168,
+        "exact_progress": 0.5567460317460318,
+        "static_comp": 0.17894736842105263,
+        "dynamic_comp": 0.13333333333333333,
+        "tokens_M": 28.213239464,
+        "idle_rate": 0.027786221188335476
+      },
+      "WILDFIRE": {
+        "n": 125,
+        "completion": 0.488,
+        "exact_progress": 0.8647678571428571,
+        "static_comp": 0.5052631578947369,
+        "dynamic_comp": 0.43333333333333335,
+        "tokens_M": 6.876719728,
+        "idle_rate": 0.09776708317621613
+      },
+      "WILDFIRE_llm_generated_teamconfig": {
+        "n": 85,
+        "completion": 0.4,
+        "exact_progress": 0.8328333333333333,
+        "static_comp": 0.4307692307692308,
+        "dynamic_comp": 0.3,
+        "tokens_M": 10.648907011764706,
+        "idle_rate": 0.2999181798433117
+      }
+    },
+    "gpt": {
+      "Embodied": {
+        "n": 125,
+        "completion": 0.096,
+        "exact_progress": 0.4627301587301587,
+        "static_comp": 0.12631578947368421,
+        "dynamic_comp": 0.0,
+        "tokens_M": 14.648392152,
+        "idle_rate": 0.7189586025111494
+      },
+      "COELA": {
+        "n": 125,
+        "completion": 0.152,
+        "exact_progress": 0.4137440476190476,
+        "static_comp": 0.2,
+        "dynamic_comp": 0.0,
+        "tokens_M": 9.300516272000001,
+        "idle_rate": 0.16095226553995418
+      },
+      "CAMON": {
+        "n": 125,
+        "completion": 0.224,
+        "exact_progress": 0.4897559523809524,
+        "static_comp": 0.2631578947368421,
+        "dynamic_comp": 0.1,
+        "tokens_M": 29.25943396,
+        "idle_rate": 0.13170087344389012
+      },
+      "HMAS_2": {
+        "n": 125,
+        "completion": 0.08,
+        "exact_progress": 0.2367638888888889,
+        "static_comp": 0.10526315789473684,
+        "dynamic_comp": 0.0,
+        "tokens_M": 32.309205016,
+        "idle_rate": 0.2692698686506476
+      },
+      "WILDFIRE": {
+        "n": 125,
+        "completion": 0.528,
+        "exact_progress": 0.8793194444444443,
+        "static_comp": 0.5894736842105263,
+        "dynamic_comp": 0.3333333333333333,
+        "tokens_M": 5.570826792,
+        "idle_rate": 0.28406253273771276
+      },
+      "WILDFIRE_llm_generated_teamconfig": {
+        "n": 65,
+        "completion": 0.36923076923076925,
+        "exact_progress": 0.7476190476190476,
+        "static_comp": 0.375,
+        "dynamic_comp": 0.36,
+        "tokens_M": 11.524869923076922,
+        "idle_rate": 0.2757420749193341
+      }
+    },
+    "llama": {
+      "Embodied": {
+        "n": 125,
+        "completion": 0.096,
+        "exact_progress": 0.43367460317460316,
+        "static_comp": 0.07368421052631578,
+        "dynamic_comp": 0.16666666666666666,
+        "tokens_M": 15.95326344,
+        "idle_rate": 0.6684681498495174
+      },
+      "COELA": {
+        "n": 125,
+        "completion": 0.048,
+        "exact_progress": 0.28460515873015874,
+        "static_comp": 0.05263157894736842,
+        "dynamic_comp": 0.03333333333333333,
+        "tokens_M": 7.661795135999999,
+        "idle_rate": 0.3291763272723625
+      },
+      "CAMON": {
+        "n": 125,
+        "completion": 0.168,
+        "exact_progress": 0.48179960317460313,
+        "static_comp": 0.18947368421052632,
+        "dynamic_comp": 0.1,
+        "tokens_M": 36.631693568,
+        "idle_rate": 0.026433547842071935
+      },
+      "HMAS_2": {
+        "n": 125,
+        "completion": 0.08,
+        "exact_progress": 0.3521369047619048,
+        "static_comp": 0.09473684210526316,
+        "dynamic_comp": 0.03333333333333333,
+        "tokens_M": 35.791385655999996,
+        "idle_rate": 0.0636822046745525
+      },
+      "WILDFIRE": {
+        "n": 125,
+        "completion": 0.208,
+        "exact_progress": 0.5628452380952381,
+        "static_comp": 0.22105263157894736,
+        "dynamic_comp": 0.16666666666666666,
+        "tokens_M": 7.249757488,
+        "idle_rate": 0.25129005422867656
+      },
+      "WILDFIRE_llm_generated_teamconfig": {
+        "n": 50,
+        "completion": 0.06,
+        "exact_progress": 0.14142857142857143,
+        "static_comp": 0.022222222222222223,
+        "dynamic_comp": 0.4,
+        "tokens_M": 14.4189588,
+        "idle_rate": 0.5986529673551396
+      }
+    },
+    "nemotron": {
+      "Embodied": {
+        "n": 125,
+        "completion": 0.072,
+        "exact_progress": 0.44815476190476194,
+        "static_comp": 0.05263157894736842,
+        "dynamic_comp": 0.13333333333333333,
+        "tokens_M": 15.93308108,
+        "idle_rate": 0.7095707320385818
+      },
+      "COELA": {
+        "n": 125,
+        "completion": 0.08,
+        "exact_progress": 0.4074702380952381,
+        "static_comp": 0.10526315789473684,
+        "dynamic_comp": 0.0,
+        "tokens_M": 7.8622650400000005,
+        "idle_rate": 0.18596311183834102
+      },
+      "CAMON": {
+        "n": 125,
+        "completion": 0.224,
+        "exact_progress": 0.5128809523809524,
+        "static_comp": 0.23157894736842105,
+        "dynamic_comp": 0.2,
+        "tokens_M": 12.745798696,
+        "idle_rate": 0.0661827256626249
+      },
+      "HMAS_2": {
+        "n": 125,
+        "completion": 0.024,
+        "exact_progress": 0.1479186507936508,
+        "static_comp": 0.031578947368421054,
+        "dynamic_comp": 0.0,
+        "tokens_M": 25.821192095999997,
+        "idle_rate": 0.03249350204081632
+      },
+      "WILDFIRE": {
+        "n": 125,
+        "completion": 0.312,
+        "exact_progress": 0.6586984126984128,
+        "static_comp": 0.3157894736842105,
+        "dynamic_comp": 0.3,
+        "tokens_M": 7.333710192,
+        "idle_rate": 0.3222824933777165
+      },
+      "WILDFIRE_llm_generated_teamconfig": {
+        "n": 75,
+        "completion": 0.25333333333333335,
+        "exact_progress": 0.6624444444444445,
+        "static_comp": 0.21818181818181817,
+        "dynamic_comp": 0.35,
+        "tokens_M": 11.926805693333334,
+        "idle_rate": 0.30156355076840946
+      }
+    },
+    "qwen": {
+      "Embodied": {
+        "n": 125,
+        "completion": 0.184,
+        "exact_progress": 0.6290833333333333,
+        "static_comp": 0.18947368421052632,
+        "dynamic_comp": 0.16666666666666666,
+        "tokens_M": 14.259107064,
+        "idle_rate": 0.6812002853059851
+      },
+      "COELA": {
+        "n": 125,
+        "completion": 0.104,
+        "exact_progress": 0.4841924603174603,
+        "static_comp": 0.10526315789473684,
+        "dynamic_comp": 0.1,
+        "tokens_M": 6.750541312,
+        "idle_rate": 0.28568230592165866
+      },
+      "CAMON": {
+        "n": 125,
+        "completion": 0.2,
+        "exact_progress": 0.5148214285714285,
+        "static_comp": 0.18947368421052632,
+        "dynamic_comp": 0.23333333333333334,
+        "tokens_M": 14.010384704,
+        "idle_rate": 0.03554652290511421
+      },
+      "HMAS_2": {
+        "n": 125,
+        "completion": 0.056,
+        "exact_progress": 0.2984305555555556,
+        "static_comp": 0.07368421052631578,
+        "dynamic_comp": 0.0,
+        "tokens_M": 19.612871791999996,
+        "idle_rate": 0.045233887232121815
+      },
+      "WILDFIRE": {
+        "n": 125,
+        "completion": 0.368,
+        "exact_progress": 0.7473273809523809,
+        "static_comp": 0.3684210526315789,
+        "dynamic_comp": 0.36666666666666664,
+        "tokens_M": 7.251837999999999,
+        "idle_rate": 0.189070284867107
+      },
+      "WILDFIRE_llm_generated_teamconfig": {
+        "n": 45,
+        "completion": 0.2,
+        "exact_progress": 0.574047619047619,
+        "static_comp": 0.16666666666666666,
+        "dynamic_comp": 0.26666666666666666,
+        "tokens_M": 13.049868199999999,
+        "idle_rate": 0.4315950374727986
+      }
+    }
+  },
+  "paired_disruption": {
+    "Scout": {
+      "Embodied": {
+        "static_n": 80,
+        "dynamic_n": 40,
+        "static_progress": 0.31875,
+        "dynamic_progress": 0.4,
+        "disruption_delta": 0.08125000000000004
+      },
+      "COELA": {
+        "static_n": 80,
+        "dynamic_n": 40,
+        "static_progress": 0.24375,
+        "dynamic_progress": 0.1375,
+        "disruption_delta": -0.10624999999999998
+      },
+      "CAMON": {
+        "static_n": 80,
+        "dynamic_n": 40,
+        "static_progress": 0.53125,
+        "dynamic_progress": 0.4,
+        "disruption_delta": -0.13124999999999998
+      },
+      "HMAS_2": {
+        "static_n": 80,
+        "dynamic_n": 40,
+        "static_progress": 0.3875,
+        "dynamic_progress": 0.3,
+        "disruption_delta": -0.08750000000000002
+      },
+      "WILDFIRE": {
+        "static_n": 80,
+        "dynamic_n": 40,
+        "static_progress": 0.64375,
+        "dynamic_progress": 0.5125,
+        "disruption_delta": -0.1312500000000001
+      },
+      "WILDFIRE_llm_generated_teamconfig": {
+        "static_n": 10,
+        "dynamic_n": 10,
+        "static_progress": 1.0,
+        "dynamic_progress": 0.7,
+        "disruption_delta": -0.30000000000000004
+      }
+    },
+    "Transport": {
+      "Embodied": {
+        "static_n": 80,
+        "dynamic_n": 40,
+        "static_progress": 0.7625,
+        "dynamic_progress": 0.75,
+        "disruption_delta": -0.012499999999999956
+      },
+      "COELA": {
+        "static_n": 80,
+        "dynamic_n": 40,
+        "static_progress": 0.6385416666666667,
+        "dynamic_progress": 0.6,
+        "disruption_delta": -0.038541666666666696
+      },
+      "CAMON": {
+        "static_n": 80,
+        "dynamic_n": 40,
+        "static_progress": 0.6958333333333333,
+        "dynamic_progress": 0.8474999999999999,
+        "disruption_delta": 0.15166666666666662
+      },
+      "HMAS_2": {
+        "static_n": 80,
+        "dynamic_n": 40,
+        "static_progress": 0.18854166666666666,
+        "dynamic_progress": 0.14750000000000002,
+        "disruption_delta": -0.04104166666666664
+      },
+      "WILDFIRE": {
+        "static_n": 80,
+        "dynamic_n": 40,
+        "static_progress": 0.8197916666666666,
+        "dynamic_progress": 0.805,
+        "disruption_delta": -0.014791666666666536
+      },
+      "WILDFIRE_llm_generated_teamconfig": {
+        "static_n": 30,
+        "dynamic_n": 35,
+        "static_progress": 0.5805555555555556,
+        "dynamic_progress": 0.82,
+        "disruption_delta": 0.23944444444444435
+      }
+    },
+    "Rescue": {
+      "Embodied": {
+        "static_n": 80,
+        "dynamic_n": 40,
+        "static_progress": 0.21625,
+        "dynamic_progress": 0.3616666666666667,
+        "disruption_delta": 0.1454166666666667
+      },
+      "COELA": {
+        "static_n": 80,
+        "dynamic_n": 40,
+        "static_progress": 0.0,
+        "dynamic_progress": 0.045,
+        "disruption_delta": 0.045
+      },
+      "CAMON": {
+        "static_n": 80,
+        "dynamic_n": 40,
+        "static_progress": 0.013750000000000002,
+        "dynamic_progress": 0.14833333333333334,
+        "disruption_delta": 0.13458333333333333
+      },
+      "HMAS_2": {
+        "static_n": 80,
+        "dynamic_n": 40,
+        "static_progress": 0.03875,
+        "dynamic_progress": 0.175,
+        "disruption_delta": 0.13624999999999998
+      },
+      "WILDFIRE": {
+        "static_n": 80,
+        "dynamic_n": 40,
+        "static_progress": 0.32625000000000004,
+        "dynamic_progress": 0.505,
+        "disruption_delta": 0.17874999999999996
+      },
+      "WILDFIRE_llm_generated_teamconfig": {
+        "static_n": 60,
+        "dynamic_n": 10,
+        "static_progress": 0.14666666666666667,
+        "dynamic_progress": 0.39333333333333337,
+        "disruption_delta": 0.2466666666666667
+      }
+    },
+    "Fire_Extinguish": {
+      "Embodied": {
+        "static_n": 80,
+        "dynamic_n": 80,
+        "static_progress": 0.0,
+        "dynamic_progress": 0.0,
+        "disruption_delta": 0.0
+      },
+      "COELA": {
+        "static_n": 80,
+        "dynamic_n": 80,
+        "static_progress": 0.0,
+        "dynamic_progress": 0.0,
+        "disruption_delta": 0.0
+      },
+      "CAMON": {
+        "static_n": 80,
+        "dynamic_n": 80,
+        "static_progress": 0.0,
+        "dynamic_progress": 0.0,
+        "disruption_delta": 0.0
+      },
+      "HMAS_2": {
+        "static_n": 80,
+        "dynamic_n": 80,
+        "static_progress": 0.0,
+        "dynamic_progress": 0.0,
+        "disruption_delta": 0.0
+      },
+      "WILDFIRE": {
+        "static_n": 80,
+        "dynamic_n": 80,
+        "static_progress": 0.2,
+        "dynamic_progress": 0.2875,
+        "disruption_delta": 0.08749999999999997
+      },
+      "WILDFIRE_llm_generated_teamconfig": {
+        "static_n": 55,
+        "dynamic_n": 50,
+        "static_progress": 0.18181818181818182,
+        "dynamic_progress": 0.28,
+        "disruption_delta": 0.0981818181818182
+      }
+    },
+    "Fire_Contain": {
+      "Embodied": {
+        "static_n": 40,
+        "dynamic_n": 40,
+        "static_progress": 0.0,
+        "dynamic_progress": 0.0,
+        "disruption_delta": 0.0
+      },
+      "COELA": {
+        "static_n": 40,
+        "dynamic_n": 40,
+        "static_progress": 0.0,
+        "dynamic_progress": 0.0,
+        "disruption_delta": 0.0
+      },
+      "CAMON": {
+        "static_n": 40,
+        "dynamic_n": 40,
+        "static_progress": 0.0,
+        "dynamic_progress": 0.0,
+        "disruption_delta": 0.0
+      },
+      "HMAS_2": {
+        "static_n": 40,
+        "dynamic_n": 40,
+        "static_progress": 0.0,
+        "dynamic_progress": 0.0,
+        "disruption_delta": 0.0
+      },
+      "WILDFIRE": {
+        "static_n": 40,
+        "dynamic_n": 40,
+        "static_progress": 0.375,
+        "dynamic_progress": 0.025,
+        "disruption_delta": -0.35
+      },
+      "WILDFIRE_llm_generated_teamconfig": {
+        "static_n": 20,
+        "dynamic_n": 20,
+        "static_progress": 0.3,
+        "dynamic_progress": 0.0,
+        "disruption_delta": -0.3
+      }
+    }
+  },
+  "hmas_replan_diagnostic": {
+    "success_mean_replans": 11.934782608695652,
+    "fail_mean_replans": 55.13766519823788,
+    "success_n": 92,
+    "fail_n": 908
+  }
+}

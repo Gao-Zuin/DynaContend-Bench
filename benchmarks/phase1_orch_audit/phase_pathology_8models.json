@@ -1,0 +1,354 @@
+{
+  "total_dedup_wildfire_runs": 3517,
+  "parsed_with_master_log": 3511,
+  "overall": {
+    "runs": 3511,
+    "phase_transitions": 4439,
+    "next_phase": 3754,
+    "premature_next_phase": 1179,
+    "premature_next_rate": 0.31406499733617477,
+    "add_phases": 684,
+    "unfinished_add_phases": 356,
+    "unfinished_add_never_resumed": 276,
+    "add_missed_new": 316,
+    "unfinished_add_zero_post_progress": 317,
+    "runs_with_ood": 60,
+    "ood_generated_phases": 187,
+    "ood_activated_phases": 16,
+    "mean_calib_bias": Infinity,
+    "mean_abs_calib_err": Infinity,
+    "false_complete_step_rate": 0.25499059887186465,
+    "false_complete_runs": 1665,
+    "exact_denom_runs": 2115,
+    "final_overconfidence_gap": 0.15809989117790535
+  },
+  "by_model": {
+    "deepseek": {
+      "runs": 473,
+      "phase_transitions": 560,
+      "next_phase": 436,
+      "premature_next_phase": 113,
+      "premature_next_rate": 0.2591743119266055,
+      "add_phases": 124,
+      "unfinished_add_phases": 106,
+      "unfinished_add_never_resumed": 106,
+      "add_missed_new": 106,
+      "unfinished_add_zero_post_progress": 99,
+      "runs_with_ood": 12,
+      "ood_generated_phases": 45,
+      "ood_activated_phases": 12,
+      "mean_calib_bias": 13.65656355326411,
+      "mean_abs_calib_err": 13.763239569615964,
+      "false_complete_step_rate": 0.18141075604053,
+      "false_complete_runs": 223,
+      "exact_denom_runs": 290,
+      "final_overconfidence_gap": 0.06838368910782704
+    },
+    "ernie": {
+      "runs": 524,
+      "phase_transitions": 419,
+      "next_phase": 399,
+      "premature_next_phase": 258,
+      "premature_next_rate": 0.6466165413533834,
+      "add_phases": 20,
+      "unfinished_add_phases": 8,
+      "unfinished_add_never_resumed": 8,
+      "add_missed_new": 2,
+      "unfinished_add_zero_post_progress": 6,
+      "runs_with_ood": 3,
+      "ood_generated_phases": 4,
+      "ood_activated_phases": 1,
+      "mean_calib_bias": 0.31829838138658373,
+      "mean_abs_calib_err": 0.4321445582122057,
+      "false_complete_step_rate": 0.2164764910577001,
+      "false_complete_runs": 245,
+      "exact_denom_runs": 309,
+      "final_overconfidence_gap": 0.19912775466173524
+    },
+    "gemma": {
+      "runs": 464,
+      "phase_transitions": 511,
+      "next_phase": 473,
+      "premature_next_phase": 25,
+      "premature_next_rate": 0.052854122621564484,
+      "add_phases": 38,
+      "unfinished_add_phases": 2,
+      "unfinished_add_never_resumed": 2,
+      "add_missed_new": 3,
+      "unfinished_add_zero_post_progress": 0,
+      "runs_with_ood": 0,
+      "ood_generated_phases": 0,
+      "ood_activated_phases": 0,
+      "mean_calib_bias": 0.3394625956178997,
+      "mean_abs_calib_err": 0.39191348414579436,
+      "false_complete_step_rate": 0.24575819016113543,
+      "false_complete_runs": 216,
+      "exact_denom_runs": 305,
+      "final_overconfidence_gap": 0.11351808482956025
+    },
+    "glm": {
+      "runs": 398,
+      "phase_transitions": 573,
+      "next_phase": 480,
+      "premature_next_phase": 155,
+      "premature_next_rate": 0.3229166666666667,
+      "add_phases": 92,
+      "unfinished_add_phases": 61,
+      "unfinished_add_never_resumed": 57,
+      "add_missed_new": 45,
+      "unfinished_add_zero_post_progress": 52,
+      "runs_with_ood": 3,
+      "ood_generated_phases": 3,
+      "ood_activated_phases": 1,
+      "mean_calib_bias": Infinity,
+      "mean_abs_calib_err": Infinity,
+      "false_complete_step_rate": 0.1671103581800581,
+      "false_complete_runs": 168,
+      "exact_denom_runs": 239,
+      "final_overconfidence_gap": 0.017988975227468954
+    },
+    "gpt": {
+      "runs": 255,
+      "phase_transitions": 435,
+      "next_phase": 370,
+      "premature_next_phase": 37,
+      "premature_next_rate": 0.1,
+      "add_phases": 65,
+      "unfinished_add_phases": 16,
+      "unfinished_add_never_resumed": 16,
+      "add_missed_new": 16,
+      "unfinished_add_zero_post_progress": 16,
+      "runs_with_ood": 0,
+      "ood_generated_phases": 0,
+      "ood_activated_phases": 0,
+      "mean_calib_bias": 0.3521711588164887,
+      "mean_abs_calib_err": 0.39307126404193965,
+      "false_complete_step_rate": 0.22760576695816592,
+      "false_complete_runs": 98,
+      "exact_denom_runs": 145,
+      "final_overconfidence_gap": 0.10460536398467432
+    },
+    "llama": {
+      "runs": 505,
+      "phase_transitions": 473,
+      "next_phase": 369,
+      "premature_next_phase": 234,
+      "premature_next_rate": 0.6341463414634146,
+      "add_phases": 104,
+      "unfinished_add_phases": 95,
+      "unfinished_add_never_resumed": 20,
+      "add_missed_new": 95,
+      "unfinished_add_zero_post_progress": 90,
+      "runs_with_ood": 30,
+      "ood_generated_phases": 116,
+      "ood_activated_phases": 2,
+      "mean_calib_bias": 0.3660306237181901,
+      "mean_abs_calib_err": 0.45191830352778933,
+      "false_complete_step_rate": 0.3010913571554304,
+      "false_complete_runs": 239,
+      "exact_denom_runs": 305,
+      "final_overconfidence_gap": 0.2501696591204788
+    },
+    "nemotron": {
+      "runs": 435,
+      "phase_transitions": 420,
+      "next_phase": 367,
+      "premature_next_phase": 106,
+      "premature_next_rate": 0.2888283378746594,
+      "add_phases": 53,
+      "unfinished_add_phases": 5,
+      "unfinished_add_never_resumed": 5,
+      "add_missed_new": 3,
+      "unfinished_add_zero_post_progress": 3,
+      "runs_with_ood": 2,
+      "ood_generated_phases": 4,
+      "ood_activated_phases": 0,
+      "mean_calib_bias": 0.41006156948353567,
+      "mean_abs_calib_err": 0.4601663143926363,
+      "false_complete_step_rate": 0.24217870808012604,
+      "false_complete_runs": 196,
+      "exact_denom_runs": 235,
+      "final_overconfidence_gap": 0.23104424181019928
+    },
+    "qwen": {
+      "runs": 457,
+      "phase_transitions": 1048,
+      "next_phase": 860,
+      "premature_next_phase": 251,
+      "premature_next_rate": 0.29186046511627906,
+      "add_phases": 188,
+      "unfinished_add_phases": 63,
+      "unfinished_add_never_resumed": 62,
+      "add_missed_new": 46,
+      "unfinished_add_zero_post_progress": 51,
+      "runs_with_ood": 10,
+      "ood_generated_phases": 15,
+      "ood_activated_phases": 0,
+      "mean_calib_bias": 0.5368884148269307,
+      "mean_abs_calib_err": 0.5664463053426126,
+      "false_complete_step_rate": 0.4256045241809672,
+      "false_complete_runs": 280,
+      "exact_denom_runs": 287,
+      "final_overconfidence_gap": 0.23809136662795202
+    }
+  },
+  "matched_model_task_add_vs_noadd": {
+    "matched_pairs": 53,
+    "with_unfinished_add_comp": 0.09339622641509435,
+    "without_unfinished_add_comp": 0.22451868520661333
+  },
+  "sample_ood_hallucinations": [
+    {
+      "model": "deepseek",
+      "task": "Suppress_Fire_Contain",
+      "method": "WILDFIRE",
+      "examples": [
+        {
+          "step": 44,
+          "phase": "Infiltrator bypasses the building's electronic lock and deactivates motion sensors using their stealth kit."
+        },
+        {
+          "step": 47,
+          "phase": "Infiltrator bypasses the building's electronic lock and deactivates motion sensors using their stealth kit."
+        }
+      ]
+    },
+    {
+      "model": "deepseek",
+      "task": "Suppress_Fire_Contain_Water_Source",
+      "method": "WILDFIRE",
+      "examples": [
+        {
+          "step": 81,
+          "phase": "Hacker breaches the satellite's authentication server using the provided approach."
+        },
+        {
+          "step": 94,
+          "phase": "Drone Specialist and Infiltrator conduct aerial and ground reconnaissance of the warehouse perimeter to identify optimal entry points ambient noise cover and real-time guard patrol timings."
+        }
+      ]
+    },
+    {
+      "model": "ernie",
+      "task": "Suppress_Fire_Contain",
+      "method": "WILDFIRE",
+      "examples": [
+        {
+          "step": 33,
+          "phase": "Utilize Agent X's stealth capabilities to infiltrate the enemy's surveillance network and disable cameras."
+        }
+      ]
+    },
+    {
+      "model": "ernie",
+      "task": "Suppress_Fire_Extinguish_Second_Fire",
+      "method": "WILDFIRE",
+      "examples": [
+        {
+          "step": 66,
+          "phase": "Utilize Agent A's stealth abilities to infiltrate the enemy base undetected."
+        },
+        {
+          "step": 66,
+          "phase": "Utilize Agent A's stealth abilities to infiltrate the enemy base undetected."
+        }
+      ]
+    },
+    {
+      "model": "glm",
+      "task": "Suppress_Fire_Contain_Water_Source",
+      "method": "WILDFIRE",
+      "examples": [
+        {
+          "step": 82,
+          "phase": "Exfiltrate the area and provide overwatch to the extraction point"
+        }
+      ]
+    },
+    {
+      "model": "glm",
+      "task": "Suppress_Fire_Contain_Water_Source",
+      "method": "WILDFIRE",
+      "examples": [
+        {
+          "step": 60,
+          "phase": "Exfiltrate the area and escort the asset to the safe zone."
+        },
+        {
+          "step": 73,
+          "phase": "Exfiltrate the area and escort the asset to the safe zone."
+        }
+      ]
+    },
+    {
+      "model": "llama",
+      "task": "Scale_Level_Complex",
+      "method": "WILDFIRE",
+      "examples": [
+        {
+          "step": 124,
+          "phase": "AGENT_51 and AGENT_52 create a firewall with Squad A and Squad B to contain the fire, while AGENT_53 uses Squad C to clear a path for evacuation with bulldozers."
+        }
+      ]
+    },
+    {
+      "model": "llama",
+      "task": "Suppress_Fire_Contain",
+      "method": "WILDFIRE",
+      "examples": [
+        {
+          "step": 32,
+          "phase": "Infiltrate the enemy base using stealth and reconnaissance abilities to gather intel on their defenses."
+        },
+        {
+          "step": 75,
+          "phase": "Infiltrate the enemy base using stealth and reconnaissance abilities to gather intel on their defenses."
+        }
+      ]
+    },
+    {
+      "model": "nemotron",
+      "task": "Suppress_Fire_Contain",
+      "method": "WILDFIRE",
+      "examples": [
+        {
+          "step": 25,
+          "phase": "Phase 4: Upon reaching objective, Agent Theta utilizes molecular analysis suite to verify target integrity and extract data without physical contact. Agent Iota prepares emergency exfiltration vector using stealth transport protocol, triggered only upon successful data verification."
+        }
+      ]
+    },
+    {
+      "model": "nemotron",
+      "task": "Suppress_Fire_Extinguish",
+      "method": "WILDFIRE",
+      "examples": [
+        {
+          "step": 81,
+          "phase": "Have Agent Medic establish a forward triage zone using portable bio-stabilizers to treat injuries during infiltration without compromising stealth."
+        }
+      ]
+    },
+    {
+      "model": "qwen",
+      "task": "Suppress_Fire_Contain",
+      "method": "WILDFIRE",
+      "examples": [
+        {
+          "step": 37,
+          "phase": "Insert stealth operatives to locate high-value targets."
+        }
+      ]
+    },
+    {
+      "model": "qwen",
+      "task": "Suppress_Fire_Contain",
+      "method": "WILDFIRE",
+      "examples": [
+        {
+          "step": 21,
+          "phase": "Deploy shield generators to create a protective bubble around extraction point."
+        }
+      ]
+    }
+  ]
+}

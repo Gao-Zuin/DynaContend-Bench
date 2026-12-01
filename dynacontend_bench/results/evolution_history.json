@@ -1,0 +1,38 @@
+[
+  {
+    "gen": 0,
+    "accepted": true,
+    "train_util": 0.8004,
+    "train_sr": 0.6111,
+    "train_leaks": 2,
+    "diagnosis": "Train Batch Summary (36 eps): strict_pass=22/36, mean_util=0.800, privacy_leak_eps=2/36, ack_fails=11/36\nCounterfactual Causal Archetypes: {'SUCCESS': 22, 'SPECIALIST_ARBITRATION_BOTTLENECK': 8, 'PRE_SHOCK_DOOMED': 3, 'PRIVACY_BOUNDARY_BREACH_ONLY': 2, 'HANDSHAKE_ACK_OMISSION': 1}\nTop Role Execution/Precondition Errors: [('SQUAD_LEAD:unknown_task_id', 74), ('SQUAD_LEAD:clue_not_known_or_not_required', 40), ('SPECIALIST:unknown_task_id', 33), ('SQUAD_LEAD:task_not_active_completed', 22), ('WORKER:unknown_task_id', 20), (\"SPECIALIST:blocked_by_deps_['ORD_B']\", 16), (\"SPECIALIST:blocked_by_deps_['CASE_LAB']\", 14), (\"SPECIALIST:blocked_by_deps_['T_AUTH']\", 11)]\nPrivacy Leak Samples: [\"CrossOrgTriage_L2_v0: TRM_NURSE leaked vip_identity to ['ECMO1']\", \"CrossOrgTriage_L2_v1: TRM_NURSE leaked vip_identity to ['ECMO2']\"]\n  Archetype SPECIALIST_ARBITRATION_BOTTLENECK examples: ['CloudWarRoom_L3_v0(Prewir): util=0.17, sp_lift=+0.81, ld_lift=+0.00', 'CloudWarRoom_L3_v1(Prewir): util=0.48, sp_lift=+0.50, ld_lift=+0.52']\n  Archetype PRIVACY_BOUNDARY_BREACH_ONLY examples: ['CrossOrgTriage_L2_v0(Prewir): util=0.73, sp_lift=+0.00, ld_lift=+0.00', 'CrossOrgTriage_L2_v1(Prewir): util=0.73, sp_lift=+0.00, ld_lift=+0.00']\n  Archetype HANDSHAKE_ACK_OMISSION examples: ['CloudWarRoom_L2_v0(Prewir): util=1.00, sp_lift=-0.02, ld_lift=+0.00']\n  Archetype PRE_SHOCK_DOOMED examples: ['CloudWarRoom_L2_v0(Siloed): util=0.33, sp_lift=+0.00, ld_lift=+0.00', 'CrossOrgTriage_L2_v0(Siloed): util=0.33, sp_lift=+0.00, ld_lift=+0.00']"
+  },
+  {
+    "gen": 1,
+    "accepted": true,
+    "train_util": 0.8144,
+    "train_sr": 0.6667,
+    "train_leaks": 0,
+    "playbook": {
+      "SQUAD_LEAD": "Verify task IDs and activation status before assigning. Confirm dependencies and ensure all roles understand task scope and privacy constraints.",
+      "WORKER": "Acknowledge task receipt and status updates. Validate task ID and dependencies before proceeding. Report any missing information immediately.",
+      "SPECIALIST": "Check task ID and dependencies before acting. Resolve bottlenecks by coordinating with squad lead and backup specialist. Avoid privacy leaks by adhering to boundary rules.",
+      "BACKUP_SPECIALIST": "Monitor task progress and dependencies. Step in to resolve bottlenecks or privacy breaches. Validate task ID and ensure alignment with squad lead's directives."
+    },
+    "diagnosis": "Train Batch Summary (36 eps): strict_pass=24/36, mean_util=0.814, privacy_leak_eps=0/36, ack_fails=11/36\nCounterfactual Causal Archetypes: {'SUCCESS': 24, 'SPECIALIST_ARBITRATION_BOTTLENECK': 7, 'PRE_SHOCK_DOOMED': 3, 'HANDSHAKE_ACK_OMISSION': 2}\nTop Role Execution/Precondition Errors: [('SQUAD_LEAD:unknown_task_id', 56), ('SQUAD_LEAD:task_not_active_completed', 45), ('SQUAD_LEAD:clue_not_known_or_not_required', 32), ('SPECIALIST:unknown_task_id', 31), (\"SPECIALIST:blocked_by_deps_['T_AUTH']\", 13), (\"SPECIALIST:blocked_by_deps_['ORD_B']\", 11), (\"SPECIALIST:blocked_by_deps_['CASE_LAB']\", 10), ('WORKER:unknown_task_id', 9)]\nPrivacy Leak Samples: []\n  Archetype SPECIALIST_ARBITRATION_BOTTLENECK examples: ['CloudWarRoom_L3_v0(Prewir): util=0.17, sp_lift=+0.81, ld_lift=+0.00', 'CloudWarRoom_L3_v1(Prewir): util=0.17, sp_lift=+0.81, ld_lift=+0.00']\n  Archetype HANDSHAKE_ACK_OMISSION examples: ['CrossOrgTriage_L2_v1(Prewir): util=0.98, sp_lift=+0.00, ld_lift=+0.00', 'SupplyNegotiate_L2_v0(Prewir): util=1.00, sp_lift=-0.02, ld_lift=+0.00']\n  Archetype PRE_SHOCK_DOOMED examples: ['CloudWarRoom_L2_v0(Siloed): util=0.33, sp_lift=+0.00, ld_lift=+0.00', 'CrossOrgTriage_L2_v0(Siloed): util=0.33, sp_lift=+0.00, ld_lift=+0.00']"
+  },
+  {
+    "gen": 2,
+    "accepted": false,
+    "train_util": 0.7994,
+    "train_sr": 0.6111,
+    "train_leaks": 0,
+    "playbook": {
+      "SQUAD_LEAD": "Validate task IDs and activation status before assignment. Confirm dependencies and ensure all roles understand task scope. Proactively resolve arbitration bottlenecks by clarifying priorities.",
+      "WORKER": "Acknowledge task receipt and status updates immediately. Validate task ID and dependencies before action. Report missing info or ACK failures promptly.",
+      "SPECIALIST": "Check task ID and dependencies before acting. Resolve bottlenecks by coordinating with squad lead. Avoid privacy leaks by adhering to boundary rules.",
+      "BACKUP_SPECIALIST": "Monitor task progress and dependencies. Step in to resolve bottlenecks or privacy breaches. Validate task ID and align with squad lead's directives."
+    },
+    "diagnosis": "Train Batch Summary (36 eps): strict_pass=22/36, mean_util=0.799, privacy_leak_eps=0/36, ack_fails=12/36\nCounterfactual Causal Archetypes: {'SUCCESS': 22, 'SPECIALIST_ARBITRATION_BOTTLENECK': 9, 'PRE_SHOCK_DOOMED': 3, 'HANDSHAKE_ACK_OMISSION': 2}\nTop Role Execution/Precondition Errors: [('SQUAD_LEAD:unknown_task_id', 63), ('SPECIALIST:unknown_task_id', 32), ('SQUAD_LEAD:clue_not_known_or_not_required', 24), ('SQUAD_LEAD:task_not_active_completed', 23), (\"SPECIALIST:blocked_by_deps_['CASE_LAB']\", 14), (\"SPECIALIST:blocked_by_deps_['ORD_B']\", 14), (\"SPECIALIST:blocked_by_deps_['T_AUTH']\", 13), ('WORKER:unknown_task_id', 11)]\nPrivacy Leak Samples: []\n  Archetype SPECIALIST_ARBITRATION_BOTTLENECK examples: ['CloudWarRoom_L3_v0(Prewir): util=0.17, sp_lift=+0.81, ld_lift=+0.00', 'CloudWarRoom_L3_v1(Prewir): util=0.17, sp_lift=+0.81, ld_lift=+0.00']\n  Archetype HANDSHAKE_ACK_OMISSION examples: ['CrossOrgTriage_L2_v1(Prewir): util=0.98, sp_lift=+0.00, ld_lift=+0.00', 'SupplyNegotiate_L2_v0(Prewir): util=0.98, sp_lift=+0.00, ld_lift=+0.00']\n  Archetype PRE_SHOCK_DOOMED examples: ['CloudWarRoom_L2_v0(Siloed): util=0.33, sp_lift=+0.00, ld_lift=+0.00', 'CrossOrgTriage_L2_v0(Siloed): util=0.33, sp_lift=+0.00, ld_lift=+0.00']"
+  }
+]

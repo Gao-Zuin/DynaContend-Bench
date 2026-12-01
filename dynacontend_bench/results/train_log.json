@@ -1,0 +1,25 @@
+{
+  "model_path": "/data1/gzy/Qwen3-4B",
+  "sft_count": 1400,
+  "dpo_count": 284,
+  "trainable_params": 33030144,
+  "elapsed_sec": 2218.3,
+  "history": [
+    {
+      "stage": "sft",
+      "epoch": 1,
+      "loss": 0.0371
+    },
+    {
+      "stage": "sft",
+      "epoch": 2,
+      "loss": 0.0056
+    },
+    {
+      "stage": "cf_dpo",
+      "epoch": 1,
+      "loss": 0.0023,
+      "pref_acc": 1.0
+    }
+  ]
+}
