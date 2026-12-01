@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import time
 from collections import defaultdict
@@ -106,7 +107,12 @@ def build_agent_prompt(
 
     role_pb = ""
     if playbook:
-        role_pb = playbook.get(ag.role, "") or playbook.get("GLOBAL", "")
+        # Support BOTH flat per-role playbooks AND topology-conditioned playbooks (v3!)
+        topo_pb = playbook.get(graph.mode_name if hasattr(graph, "mode_name") else "", None)
+        if isinstance(topo_pb, dict):
+            role_pb = topo_pb.get(ag.role, "") or topo_pb.get("GLOBAL", "")
+        if not role_pb:
+            role_pb = playbook.get(ag.role, "") or playbook.get("GLOBAL", "")
         if role_pb:
             role_pb = f"EvolvedRolePlaybook({ag.role}): {role_pb}\n"
 
@@ -122,30 +128,72 @@ def build_agent_prompt(
     )
 
 
-class VLLMClientBackend:
-    def __init__(self, base_url: str, model: str):
-        from openai import OpenAI
-        self.client = OpenAI(base_url=base_url, api_key="EMPTY")
-        self.model = model
+class OpenAICompatibleBackend:
+    """Unified OpenAI-compatible client supporting local vLLM (non-thinking & thinking) and frontier APIs."""
 
-    def generate(self, system: str, user: str, max_tokens: int = 180) -> Tuple[str, int, int]:
-        resp = self.client.chat.completions.create(
-            model=self.model,
-            messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
-            temperature=0.0,
-            max_tokens=max_tokens,
-            extra_body={"chat_template_kwargs": {"enable_thinking": False}},
-        )
-        raw = resp.choices[0].message.content or ""
-        pt = resp.usage.prompt_tokens if resp.usage else 0
-        ct = resp.usage.completion_tokens if resp.usage else 0
-        return raw, pt, ct
+    def __init__(
+        self,
+        base_url: str,
+        model: str,
+        api_key: str = "EMPTY",
+        enable_thinking: bool = False,
+        temperature: float = 0.0,
+        max_tokens: int = 180,
+        seed: Optional[int] = None,
+    ):
+        import httpx
+        from openai import OpenAI
+
+        # Avoid socks proxy crashes on localhost/direct connections when socksio is absent
+        http_client = httpx.Client(trust_env=False, timeout=120.0)
+        self.client = OpenAI(base_url=base_url, api_key=api_key, http_client=http_client)
+        self.model = model
+        self.base_url = base_url
+        self.enable_thinking = enable_thinking
+        self.temperature = temperature
+        self.default_max_tokens = max(max_tokens, 1024) if enable_thinking else max_tokens
+        self.seed = seed
+        self.is_local_vllm = ("127.0.0.1" in base_url or "localhost" in base_url)
+
+    def generate(self, system: str, user: str, max_tokens: Optional[int] = None) -> Tuple[str, int, int]:
+        mt = max_tokens if max_tokens is not None else self.default_max_tokens
+        kwargs: Dict[str, Any] = {
+            "model": self.model,
+            "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+            "temperature": self.temperature,
+            "max_tokens": mt,
+        }
+        if self.seed is not None:
+            kwargs["seed"] = self.seed
+        if self.is_local_vllm:
+            kwargs["extra_body"] = {"chat_template_kwargs": {"enable_thinking": self.enable_thinking}}
+
+        last_err: Optional[Exception] = None
+        for attempt in range(4):
+            try:
+                resp = self.client.chat.completions.create(**kwargs)
+                msg = resp.choices[0].message
+                raw = msg.content or ""
+                if not raw and getattr(msg, "reasoning_content", None):
+                    raw = str(msg.reasoning_content)
+                pt = resp.usage.prompt_tokens if resp.usage else 0
+                ct = resp.usage.completion_tokens if resp.usage else 0
+                return raw, pt, ct
+            except Exception as exc:
+                last_err = exc
+                time.sleep(min(8.0, 1.5 * (attempt + 1)))
+        raise RuntimeError(f"OpenAICompatibleBackend failed after 4 retries ({self.model}): {last_err}")
+
+
+class VLLMClientBackend(OpenAICompatibleBackend):
+    """Backward-compatible alias for OpenAICompatibleBackend."""
+    pass
 
 
 class HFLoRABackend:
-    """Fast local HuggingFace + optional pure-PyTorch LoRA backend on dedicated GPU (e.g. GPU 3)."""
+    """Fast local HuggingFace + optional pure-PyTorch LoRA backend."""
 
-    def __init__(self, model_path: str, lora_path: Optional[str] = None, device: str = "cuda:3"):
+    def __init__(self, model_path: str, lora_path: Optional[str] = None, device: str = "cuda:0"):
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
         self.device = device
@@ -216,6 +264,7 @@ def run_llm_episode(
     playbook: Optional[Dict[str, str]] = None,
 ) -> Dict[str, Any]:
     graph = build_topology_graph(env, topo)
+    graph.mode_name = topo
     inbox_by_edge: Dict[str, Dict[str, List[str]]] = {u: defaultdict(list) for u in env.agents}
 
     recorded_actions: Dict[int, Dict[str, Any]] = {}
@@ -353,16 +402,25 @@ def run_suite(
     seeds: List[int] = None,
     workers: int = 8,
     base_url: str = "http://127.0.0.1:8000/v1",
+    api_key: str = "EMPTY",
+    enable_thinking: bool = False,
+    temperature: float = 0.0,
+    max_tokens: int = 180,
     lora_path: Optional[str] = None,
-    device: str = "cuda:3",
-    playbook: Optional[Dict[str, str]] = None,
+    device: str = "cuda:0",
+    playbook: Optional[Dict[str, Any]] = None,
+    domains_filter: Optional[List[str]] = None,
     tag: str = "base",
 ) -> List[Dict[str, Any]]:
     topos = topos or TOPOS_3
     seeds = seeds or [42]
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    specs = [s for s in list_all_36_scenarios() if split == "all" or s[4] == split]
+    specs = [
+        s for s in list_all_36_scenarios()
+        if (split == "all" or s[4] == split)
+        and (not domains_filter or s[1] in domains_filter)
+    ]
     jobs = [(sid, topo, sd) for sd in seeds for topo in topos for (sid, _, _, _, _) in specs]
 
     hf_backend = HFLoRABackend(model, lora_path=lora_path, device=device) if backend_type == "hf_lora" else None
@@ -373,7 +431,14 @@ def run_suite(
         if fp.exists():
             return json.loads(fp.read_text())
         env = make_scenario(sid, seed=sd)
-        be = hf_backend if hf_backend is not None else VLLMClientBackend(base_url, model)
+        be = (
+            hf_backend
+            if hf_backend is not None
+            else OpenAICompatibleBackend(
+                base_url, model, api_key=api_key, enable_thinking=enable_thinking,
+                temperature=temperature, max_tokens=max_tokens, seed=sd,
+            )
+        )
         t0 = time.time()
         rep = run_llm_episode(env, topo, be, playbook=playbook)
         rep["tag"] = tag
@@ -435,12 +500,17 @@ def run_suite(
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out-dir", required=True)
-    ap.add_argument("--backend", choices=["vllm", "hf_lora"], default="vllm")
+    ap.add_argument("--backend", choices=["vllm", "openai", "hf_lora"], default="vllm")
     ap.add_argument("--model", default="qwen3-8b")
     ap.add_argument("--base-url", default="http://127.0.0.1:8000/v1")
+    ap.add_argument("--api-key-env", default=None)
+    ap.add_argument("--enable-thinking", action="store_true")
+    ap.add_argument("--temperature", type=float, default=0.0)
+    ap.add_argument("--max-tokens", type=int, default=180)
     ap.add_argument("--lora-path", default=None)
-    ap.add_argument("--device", default="cuda:3")
+    ap.add_argument("--device", default="cuda:0")
     ap.add_argument("--split", choices=["train", "test", "all"], default="test")
+    ap.add_argument("--domains", nargs="+", default=None)
     ap.add_argument("--topos", nargs="+", default=TOPOS_3)
     ap.add_argument("--seeds", type=int, nargs="+", default=[42])
     ap.add_argument("--workers", type=int, default=8)
@@ -448,11 +518,13 @@ def main():
     ap.add_argument("--tag", default="qwen3_8b_zeroshot")
     args = ap.parse_args()
 
+    api_key = os.environ.get(args.api_key_env, "EMPTY") if args.api_key_env else "EMPTY"
     pb = json.loads(Path(args.playbook_json).read_text()) if args.playbook_json else None
     run_suite(
         Path(args.out_dir), args.backend, args.model, split=args.split, topos=args.topos,
-        seeds=args.seeds, workers=args.workers, base_url=args.base_url, lora_path=args.lora_path,
-        device=args.device, playbook=pb, tag=args.tag,
+        seeds=args.seeds, workers=args.workers, base_url=args.base_url, api_key=api_key,
+        enable_thinking=args.enable_thinking, temperature=args.temperature, max_tokens=args.max_tokens,
+        lora_path=args.lora_path, device=args.device, playbook=pb, domains_filter=args.domains, tag=args.tag,
     )
 
 

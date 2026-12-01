@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import random
 import time
 from collections import defaultdict
@@ -82,15 +83,23 @@ def load_lora_weights(model: nn.Module, path: str, device: str = "cuda:0"):
     assert not unexpected, f"Unexpected LoRA keys: {unexpected[:5]}"
 
 
-def build_balanced_sft_corpus() -> List[Dict[str, Any]]:
-    """Build balanced Stage-1 multi-role SFT corpus STRICTLY from the 18 TRAIN scenarios (ZERO test scenarios!)."""
-    train_specs = [s for s in list_all_36_scenarios() if s[4] == "train"]
+def build_balanced_sft_corpus(exclude_domain: Optional[str] = None, train_seeds: Tuple[int, ...] = (42,)) -> List[Dict[str, Any]]:
+    """Build balanced Stage-1 multi-role SFT corpus STRICTLY from the 18 TRAIN scenarios (ZERO test scenarios!).
+
+    v3 Fix: defaults to `train_seeds=(42,)` to eliminate exact 2x duplicate SFT trajectories;
+    supports `exclude_domain` for strict Leave-One-Domain-Out (LODO) zero-shot generalization audits.
+    """
+    train_specs = [
+        s for s in list_all_36_scenarios()
+        if s[4] == "train" and (exclude_domain is None or s[1] != exclude_domain)
+    ]
     sft_examples: List[Dict[str, Any]] = []
 
     for sid, dom, layer, var, split in train_specs:
         assert split == "train" and var in (0, 1)
+        assert exclude_domain is None or dom != exclude_domain
         for topo in ("Prewired_Bridge_1Hop", "Siloed_3Hop", "Flat_Broadcast"):
-            for sd in (42, 137):
+            for sd in train_seeds:
                 env = make_scenario(sid, seed=sd)
                 graph = build_topology_graph(env, topo)
                 inbox_by_edge: Dict[str, Dict[str, List[str]]] = {u: defaultdict(list) for u in env.agents}
@@ -322,20 +331,28 @@ def _seq_logprob(model, input_ids: torch.Tensor, labels: torch.Tensor) -> Tuple[
 def train_cf_joint_lora_v2(
     model_path: str,
     out_dir: Path,
-    device: str = "cuda:3",
+    device: str = "cuda:0",
     lr: float = 1.5e-4,
     grad_accum: int = 8,
     max_sft: int = 1600,
     max_dpo: int = 480,
+    exclude_domain: Optional[str] = None,
+    sft_only: bool = False,
+    epochs: int = 1,
 ) -> Path:
     out_dir.mkdir(parents=True, exist_ok=True)
     rng = random.Random(42)
     t0 = time.time()
 
-    sft_all = build_balanced_sft_corpus()
+    sft_all = build_balanced_sft_corpus(exclude_domain=exclude_domain, train_seeds=(42,))
     rng.shuffle(sft_all)
-    sft_data = sft_all[:max_sft]
-    print(f"Built Balanced SFT Corpus (STRICT 18 TRAIN ONLY): {len(sft_data)}/{len(sft_all)}", flush=True)
+    sft_base = sft_all[:max_sft]
+    sft_data = []
+    for _ in range(max(1, epochs)):
+        ep_chunk = list(sft_base)
+        rng.shuffle(ep_chunk)
+        sft_data.extend(ep_chunk)
+    print(f"Built Balanced SFT Corpus (STRICT TRAIN ONLY, exclude_domain={exclude_domain}): {len(sft_data)} (base={len(sft_base)}/{len(sft_all)}, epochs={epochs})", flush=True)
 
     tokenizer = AutoTokenizer.from_pretrained(model_path, trust_remote_code=True)
     if tokenizer.pad_token is None:
@@ -384,7 +401,19 @@ def train_cf_joint_lora_v2(
     sft_avg = tot_loss / max(1, len(sft_data))
     stage_summary.append({"stage": "sft_ep1", "loss": round(sft_avg, 4)})
     print(f"Finished Stage 1 Balanced SFT: avg_loss={sft_avg:.4f} ({time.time()-t0:.0f}s)", flush=True)
-    save_lora_weights(model, str(out_dir / "stage1_sft_lora_qwen3_4b.pt"))
+    sft_fp = out_dir / "stage1_sft_lora_qwen3_4b.pt"
+    save_lora_weights(model, str(sft_fp))
+    if sft_only:
+        (out_dir / "train_log.json").write_text(json.dumps({
+            "model_path": model_path, "exclude_domain": exclude_domain,
+            "sft_count": len(sft_data), "dpo_count": 0, "epochs": epochs,
+            "trainable_params": n_train, "elapsed_sec": round(time.time() - t0, 1),
+            "history": stage_summary, "step_curve": step_curve,
+        }, indent=2))
+        print(f"Saved Stage-1 SFT LoRA weights to {sft_fp} ({sft_fp.stat().st_size/1e6:.1f} MB)", flush=True)
+        del model
+        torch.cuda.empty_cache()
+        return sft_fp
 
     # === STAGE 2: On-Policy DAgger Rollout on 18 TRAIN Scenarios + Counterfactual-Weighted RPO-DPO ===
     print("\n=== Stage 2a: Harvesting REAL ON-POLICY Mistakes on 18 Train Scenarios (3 Topos = 54 eps) ===", flush=True)
@@ -462,29 +491,42 @@ def train_cf_joint_lora_v2(
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model-path", default="/data1/gzy/Qwen3-4B")
-    ap.add_argument("--out-dir", default=str(Path(__file__).resolve().parent / "runs_v2/exp3_cf_joint_lora"))
-    ap.add_argument("--device", default="cuda:3")
+    ap.add_argument("--model-path", default=os.environ.get("QWEN3_4B_PATH", "Qwen/Qwen3-4B"))
+    ap.add_argument("--out-dir", default=str(Path(__file__).resolve().parent / "runs_v3/exp3_cf_joint_lora"))
+    ap.add_argument("--device", default="cuda:0")
+    ap.add_argument("--exclude-domain", default=None, choices=[None, "IncidentContend", "PrivacyTriage", "AdversarialBroker"])
+    ap.add_argument("--sft-only", action="store_true")
+    ap.add_argument("--epochs", type=int, default=1)
+    ap.add_argument("--eval-seeds", type=int, nargs="+", default=[42])
     ap.add_argument("--skip-train", action="store_true")
     ap.add_argument("--skip-base-eval", action="store_true")
     args = ap.parse_args()
 
     out_dir = Path(args.out_dir)
-    lora_fp = out_dir / "cf_joint_lora_v2_qwen3_4b.pt"
+    lora_fp = out_dir / ("stage1_sft_lora_qwen3_4b.pt" if args.sft_only else "cf_joint_lora_v2_qwen3_4b.pt")
     if not args.skip_train or not lora_fp.exists():
-        lora_fp = train_cf_joint_lora_v2(args.model_path, out_dir, device=args.device)
+        lora_fp = train_cf_joint_lora_v2(
+            args.model_path, out_dir, device=args.device,
+            exclude_domain=args.exclude_domain, sft_only=args.sft_only, epochs=args.epochs,
+        )
 
     eval_topos = ["Prewired_Bridge_1Hop", "Siloed_3Hop", "Flat_Broadcast"]
+    domains_filter = [args.exclude_domain] if args.exclude_domain else None
+    tag_suffix = f"lodo_{args.exclude_domain}" if args.exclude_domain else "v3"
     if not args.skip_base_eval:
-        print("\n=== Evaluating Base Qwen3-4B (Zero-Shot) on 18 Held-Out Test Scenarios (v2) ===", flush=True)
+        print(f"\n=== Evaluating Base Qwen3-4B (Zero-Shot) on Held-Out Test ({tag_suffix}) ===", flush=True)
         run_suite(
             out_dir / "eval_4b_base", "hf_lora", args.model_path, split="test",
-            topos=eval_topos, seeds=[42], workers=1, lora_path=None, device=args.device, tag="qwen3_4b_base_v2"
+            topos=eval_topos, seeds=args.eval_seeds, workers=1, lora_path=None,
+            device=args.device, domains_filter=domains_filter, tag=f"qwen3_4b_base_{tag_suffix}",
         )
-    print("\n=== Evaluating CF-JointLoRA v2 + DAgger Qwen3-4B on 18 Held-Out Test Scenarios ===", flush=True)
+    print(f"\n=== Evaluating Trained Qwen3-4B LoRA on Held-Out Test ({tag_suffix}) ===", flush=True)
     run_suite(
-        out_dir / "eval_4b_cflora", "hf_lora", args.model_path, split="test",
-        topos=eval_topos, seeds=[42], workers=1, lora_path=str(lora_fp), device=args.device, tag="qwen3_4b_cflora_v2"
+        out_dir / ("eval_4b_sft" if args.sft_only else "eval_4b_cflora"),
+        "hf_lora", args.model_path, split="test",
+        topos=eval_topos, seeds=args.eval_seeds, workers=1, lora_path=str(lora_fp),
+        device=args.device, domains_filter=domains_filter,
+        tag=f"qwen3_4b_{'sft' if args.sft_only else 'cflora'}_{tag_suffix}",
     )
 
 

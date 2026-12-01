@@ -1,7 +1,7 @@
 # Phase 5 v2 红队自审逐项修复、6 门控异构基准与第 4 未见领域零样本迁移报告
 
 - **日期**：2026-12-01
-- **同步 GitHub 仓库**：`https://github.com/Gao-Zuin/DynaContend-Bench`（本地：[`/data/gzy/selfevolve/DynaContend-Bench`](file:///data/gzy/selfevolve/DynaContend-Bench)）
+- **同步 GitHub 仓库**：`https://github.com/Gao-Zuin/DynaContend-Bench`
 - **实测规模**：**378 局 v2 Held-Out Test**（5 臂）+ **48 局 100% 未见第 4 领域 `OrbitalOps` 零样本跨领域迁移** = **426 局纯净实机轨迹**
 - **论文级配图（已逐张视觉核验）**：[`fig14`](../../figures/fig14_phase5_3domain_3layer_topology.png)、[`fig15`](../../figures/fig15_phase5_selfevo_and_joint_lora.png)、[`fig16`](../../figures/fig16_phase5_counterfactual_attribution_shift.png)、[`fig17`](../../figures/fig17_phase5_cross_domain_forensics.png)、[`fig18`（新增 Step 级损失曲线）](../../figures/fig18_phase5_v2_training_loss_curves.png)
 

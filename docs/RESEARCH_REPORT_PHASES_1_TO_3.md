@@ -39,7 +39,7 @@ Multi-agent LLM literature routinely evaluates organizational complexity (hierar
 
 ## Part 1: Empirical Audit of the 8,875-Run ORCH Corpus (`CREW-Wildfire`)
 
-All scripts and exact JSON artifacts live in [phase1_orch_corpus/](file:///data/gzy/selfevolve/mas_coordination_science/phase1_orch_corpus/).
+All scripts and exact JSON artifacts live in [phase1_orch_corpus/](../benchmarks/phase1_orch_audit/).
 
 ### 1.1 Data Hygiene & Paired Head-to-Head Evaluation
 From `8,875` indexed CSV runs in `/data1/gzy/ORCH/inspection_20261026/runs_index.csv`, we exclude `68` noop runs, `303` `_old` variants, `285` 1-row crashes, `50` officially flagged invalid horizontal/vertical configs, and collapse `702` duplicate timestamps, yielding **`7,467` clean deduplicated runs** (and **`N = 1,000` exact matched `(model, task, seed)` triples** shared across all 5 core architectures).
@@ -53,7 +53,7 @@ From `8,875` indexed CSV runs in `/data1/gzy/ORCH/inspection_20261026/runs_index
 | `WILDFIRE` (ORCH) | 1,000 | 37.2% | 70.4% | 39.6% | 29.6% | 6.83 | 54.4% |
 
 ### 1.2 Deconfounding ORCH's Headline Claims
-![Benchmark Confounds in ORCH](file:///data/gzy/selfevolve/mas_coordination_science/figures/fig1_orch_benchmark_confounds.png)
+![Benchmark Confounds in ORCH](../figures/fig1_orch_benchmark_confounds.png)
 
 - **Action-Parser Confound (`phase1d_verification.json`)**: `Embodied` / `HMAS_2` suffer `22.45%` / `25.85%` `ERROR EXECUTING: N/A` on `GPT` and `68.35%` / `47.18%` on `ERNIE`, vs `0.00%` on `WILDFIRE`.
 - **Privileged Knowledge-Base Confound**: Only `ORCH` loads `knowledge_base.json` (17 wildfire mechanics rules). Removing GPT/ERNIE and evaluating on `0`-task-rule `Cut_Trees` (`N=120` paired triples):
@@ -64,7 +64,7 @@ From `8,875` indexed CSV runs in `/data1/gzy/ORCH/inspection_20261026/runs_index
 - **Human Preset vs Default Teamconfig (`N=497` paired triples)**: `WILDFIRE` vs `WILDFIRE_default_teamconfig` shows **`-0.40pp`** completion (`95% CI [-4.23, +3.22], p=0.891`) and **`-2.80pp`** exact progress (`95% CI [-6.94, +1.48], p=0.178`).
 
 ### 1.3 Coordination Theater Across 3.42 Million Message Evaluations
-![Coordination Theater Across 8 Models](file:///data/gzy/selfevolve/mas_coordination_science/figures/fig2_coordination_theater_8models.png)
+![Coordination Theater Across 8 Models](../figures/fig2_coordination_theater_8models.png)
 
 | Architecture | Runs | Coord Messages | Recipient Evals (`r=5`) | Real Align% | Permuted Null% | Net Causal Lift (`r=5`) | Net Lift (`r=3`) | 5-Step Non-Move Conv% |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -72,7 +72,7 @@ From `8,875` indexed CSV runs in `/data1/gzy/ORCH/inspection_20261026/runs_index
 | `COELA` (8 LLMs) | 400 | 77,854 | 789,866 | 4.23% | 4.18% | **+0.05pp** | +0.08pp | 17.8% |
 
 ### 1.4 Universal Managerial Overconfidence & Interruption Drift (3,511 Runs × 8 LLMs)
-![Epistemic Overconfidence and Drift](file:///data/gzy/selfevolve/mas_coordination_science/figures/fig3_epistemic_overconfidence_and_drift.png)
+![Epistemic Overconfidence and Drift](../figures/fig3_epistemic_overconfidence_and_drift.png)
 
 | Model | Master Runs | Premature `NEXT_PHASE`% | Unfinished `ADD_PHASES` | OOD Sci-Fi Runs | Mean Overconf. Bias (clean) | False-Complete Step% |
 |---|---:|---:|---:|---:|---:|---:|
@@ -91,7 +91,7 @@ From `8,875` indexed CSV runs in `/data1/gzy/ORCH/inspection_20261026/runs_index
 
 ## Part 2: Cross-Domain Causal Proof Outside Wildfire (`IncidentOps-Bench`)
 
-All code, unit tests, and 288 live trajectory logs live in [phase2_incidentops/](file:///data/gzy/selfevolve/mas_coordination_science/phase2_incidentops/).
+All code, unit tests, and 288 live trajectory logs live in [phase2_incidentops/](../benchmarks/phase2_incidentops/).
 
 ### 2.1 Environment & Experimental Design
 - **Why Outside Wildfire**: Eliminates 2D VRPTW/A* triviality and heavy Unity/Nakama installation barriers. Pure Python, millisecond simulator execution, 100% programmatic ground truth (`verify_health` + causal precondition physics), zero LLM-as-a-judge.
@@ -130,9 +130,9 @@ All code, unit tests, and 288 live trajectory logs live in [phase2_incidentops/]
 | `Hierarchical_NL` vs `Flat_Chat` | `+25.0pp` `[+10.4, +39.6]` ($p<0.0001$) | `+18.8pp` `[+6.2, +33.3]` ($p=0.010$) | `+4.2pp` `[-18.8, +25.0]` ($p=0.796$) |
 | `Direct_Grounded` vs `Flat_Chat` | `+8.3pp` `[-4.2, +20.8]` ($p=0.251$) | `+6.2pp` `[-6.2, +18.8]` ($p=0.381$) | `-6.2pp` `[-25.0, +12.5]` ($p=0.579$) |
 
-![Qwen3-8B IncidentOps Results](file:///data/gzy/selfevolve/mas_coordination_science/figures/fig4_incidentops_qwen3_8b.png)
-![Qwen3-4B IncidentOps Results](file:///data/gzy/selfevolve/mas_coordination_science/figures/fig4_incidentops_qwen3_4b.png)
-![Cross-Scale Replication 4B vs 8B](file:///data/gzy/selfevolve/mas_coordination_science/figures/fig5_incidentops_cross_scale_4b_vs_8b.png)
+![Qwen3-8B IncidentOps Results](../figures/fig4_incidentops_qwen3_8b.png)
+![Qwen3-4B IncidentOps Results](../figures/fig4_incidentops_qwen3_4b.png)
+![Cross-Scale Replication 4B vs 8B](../figures/fig5_incidentops_cross_scale_4b_vs_8b.png)
 
 ---
 
@@ -155,13 +155,13 @@ All code, unit tests, and 288 live trajectory logs live in [phase2_incidentops/]
 
 ## Reproducibility & File Index
 - **Phase 1 Scripts & Audited JSONs**:
-  - [analyze_8875_overview.py](file:///data/gzy/selfevolve/mas_coordination_science/phase1_orch_corpus/analyze_8875_overview.py) → [overview_8875_summary.json](file:///data/gzy/selfevolve/mas_coordination_science/phase1_orch_corpus/overview_8875_summary.json)
-  - [analyze_8model_phase_pathology.py](file:///data/gzy/selfevolve/mas_coordination_science/phase1_orch_corpus/analyze_8model_phase_pathology.py) → [phase_pathology_8models.json](file:///data/gzy/selfevolve/mas_coordination_science/phase1_orch_corpus/phase_pathology_8models.json)
-  - [analyze_coordination_theater_8models.py](file:///data/gzy/selfevolve/mas_coordination_science/phase1_orch_corpus/analyze_coordination_theater_8models.py) → [coordination_theater_8models.json](file:///data/gzy/selfevolve/mas_coordination_science/phase1_orch_corpus/coordination_theater_8models.json)
-  - [finalize_phase1_audit.py](file:///data/gzy/selfevolve/mas_coordination_science/phase1_orch_corpus/finalize_phase1_audit.py) → [phase1d_verification.json](file:///data/gzy/selfevolve/mas_coordination_science/phase1_orch_corpus/phase1d_verification.json)
-  - [phase1_deep_reviewer_checks.py](file:///data/gzy/selfevolve/mas_coordination_science/phase1_orch_corpus/phase1_deep_reviewer_checks.py) → [phase1e_reviewer_checks.json](file:///data/gzy/selfevolve/mas_coordination_science/phase1_orch_corpus/phase1e_reviewer_checks.json)
+  - [analyze_8875_overview.py](../benchmarks/phase1_orch_audit/analyze_8875_overview.py) → [overview_8875_summary.json](../benchmarks/phase1_orch_audit/overview_8875_summary.json)
+  - [analyze_8model_phase_pathology.py](../benchmarks/phase1_orch_audit/analyze_8model_phase_pathology.py) → [phase_pathology_8models.json](../benchmarks/phase1_orch_audit/phase_pathology_8models.json)
+  - [analyze_coordination_theater_8models.py](../benchmarks/phase1_orch_audit/analyze_coordination_theater_8models.py) → [coordination_theater_8models.json](../benchmarks/phase1_orch_audit/coordination_theater_8models.json)
+  - [finalize_phase1_audit.py](../benchmarks/phase1_orch_audit/finalize_phase1_audit.py) → [phase1d_verification.json](../benchmarks/phase1_orch_audit/phase1d_verification.json)
+  - [phase1_deep_reviewer_checks.py](../benchmarks/phase1_orch_audit/phase1_deep_reviewer_checks.py) → [phase1e_reviewer_checks.json](../benchmarks/phase1_orch_audit/phase1e_reviewer_checks.json)
 - **Phase 2 Environment, GCEL, Runners & 288 Live Trajectories**:
-  - [env.py](file:///data/gzy/selfevolve/mas_coordination_science/phase2_incidentops/env.py), [gcel.py](file:///data/gzy/selfevolve/mas_coordination_science/phase2_incidentops/gcel.py), [agents.py](file:///data/gzy/selfevolve/mas_coordination_science/phase2_incidentops/agents.py), [metrics.py](file:///data/gzy/selfevolve/mas_coordination_science/phase2_incidentops/metrics.py), [test_incidentops.py](file:///data/gzy/selfevolve/mas_coordination_science/phase2_incidentops/test_incidentops.py)
-  - `Qwen3-8B` 144-episode summary: [main_qwen3_8b_6arm/summary.json](file:///data/gzy/selfevolve/mas_coordination_science/phase2_incidentops/runs/main_qwen3_8b_6arm/summary.json)
-  - `Qwen3-4B` 144-episode summary: [main_qwen3_4b_6arm/summary.json](file:///data/gzy/selfevolve/mas_coordination_science/phase2_incidentops/runs/main_qwen3_4b_6arm/summary.json)
-- **Figures**: [figures/](file:///data/gzy/selfevolve/mas_coordination_science/figures/) (`fig1`–`fig5`)
+  - [env.py](../benchmarks/phase2_incidentops/env.py), [gcel.py](../benchmarks/phase2_incidentops/gcel.py), [agents.py](../benchmarks/phase2_incidentops/agents.py), [metrics.py](../benchmarks/phase2_incidentops/metrics.py), [test_incidentops.py](../benchmarks/phase2_incidentops/test_incidentops.py)
+  - `Qwen3-8B` 144-episode summary: [main_qwen3_8b_6arm/summary.json](../benchmarks/phase2_incidentops/runs/main_qwen3_8b_6arm/summary.json)
+  - `Qwen3-4B` 144-episode summary: [main_qwen3_4b_6arm/summary.json](../benchmarks/phase2_incidentops/runs/main_qwen3_4b_6arm/summary.json)
+- **Figures**: [figures/](../figures/) (`fig1`–`fig5`)

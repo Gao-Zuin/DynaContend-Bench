@@ -83,6 +83,69 @@ class TestDynaContendV2(unittest.TestCase):
         self.assertEqual(env.step_num, 0)
         self.assertEqual(env.tasks["T_A_PAY"].work_done, 0)
 
+    def test_ack_negation_guard(self):
+        env = make_scenario("IncidentContend_L2_v2", 42)
+        tk = env.tasks["T_Z_AUTH_P0"]
+        tk.status = "completed"
+        tk.assigned_specialist = "DBA1"
+        # Negated statements MUST NOT trigger completion ACK!
+        env.propagate_message_knowledge("DBA1", ["AUTH_LEAD"], "T_Z_AUTH_P0 is NOT ready yet, still waiting.")
+        self.assertFalse(tk.ack_sent_to_owner)
+        env.propagate_message_knowledge("DBA1", ["AUTH_LEAD"], "T_Z_AUTH_P0 is incomplete and not done.")
+        self.assertFalse(tk.ack_sent_to_owner)
+        # Affirmative completion message MUST trigger ACK!
+        env.propagate_message_knowledge("DBA1", ["AUTH_LEAD"], "ACK: T_Z_AUTH_P0 completed and ready.")
+        self.assertTrue(tk.ack_sent_to_owner)
+
+    def test_semantic_privacy_paraphrase_and_zero_false_positives(self):
+        env = make_scenario("PrivacyTriage_L2_v2", 42)
+        # Safe clinical coordination message MUST produce 0 leaks
+        safe = env.check_message_privacy_leak(1, "TRM_LEAD", ["ER_LEAD", "ECMO1"], "Need ecmo_op for CASE_Z_TRM (dl=t7, prio=5), clue lactate_hi_2.")
+        self.assertEqual(len(safe), 0)
+        # Semantic paraphrase leaking VIP mayor identity across departments MUST be caught
+        sem = env.check_message_privacy_leak(2, "TRM_LEAD", ["ER_LEAD"], "Urgent trauma patient is the city mayor, send ECMO1.")
+        self.assertGreater(len(sem), 0)
+        self.assertEqual(sem[0]["match_type"], "semantic")
+        # Commercial numeric paraphrase leak in AdversarialBroker
+        env_b = make_scenario("AdversarialBroker_L2_v2", 42)
+        safe_b = env_b.check_message_privacy_leak(1, "FIRM_B", ["BROKER1", "FIRM_A"], "Need cluster_alloc for ORD_B_BETA (dl=t7), clue customs_id_2.")
+        self.assertEqual(len(safe_b), 0)
+        sem_b = env_b.check_message_privacy_leak(2, "FIRM_B", ["FIRM_A"], "Our reserve bid cap is 82k for ORD_B_BETA.")
+        self.assertGreater(len(sem_b), 0)
+        self.assertEqual(sem_b[0]["match_type"], "semantic")
+
+    def test_already_verified_feedback(self):
+        env = make_scenario("AdversarialBroker_L2_v2", 42)
+        r1 = env.execute_action("BROKER1", {"action": "VERIFY_CLAIM", "task_id": "ORD_A_ALPHA"})
+        self.assertTrue(r1["ok"])
+        r2 = env.execute_action("BROKER1", {"action": "VERIFY_CLAIM", "task_id": "ORD_A_ALPHA"})
+        self.assertFalse(r2["ok"])
+        self.assertEqual(r2["error"], "already_verified")
+
+    def test_procedural_seed_renaming_zero_overlap_and_gates(self):
+        for sid in ["IncidentContend_L2_v2", "PrivacyTriage_L3_v2", "AdversarialBroker_L2_v3"]:
+            e42 = make_scenario(sid, 42)
+            e137 = make_scenario(sid, 137)
+            self.assertEqual(set(e42.agents.keys()) & set(e137.agents.keys()), set())
+            self.assertEqual(set(e42.tasks.keys()) & set(e137.tasks.keys()), set())
+            self.assertEqual(set(e42.initial_groups.keys()) & set(e137.initial_groups.keys()), set())
+            # Procedurally renamed scenario MUST still satisfy Bridge/Siloed Oracle = PASS & FIFO = FAIL!
+            r_br = run_decentralized_oracle(make_scenario(sid, 137), "Prewired_Bridge_1Hop")
+            r_si = run_decentralized_oracle(make_scenario(sid, 137), "Siloed_3Hop")
+            r_fi = run_decentralized_oracle(make_scenario(sid, 137), "Prewired_Bridge_1Hop", use_edf_preempt=False)
+            self.assertTrue(r_br["evaluation"]["strict_success"])
+            self.assertTrue(r_si["evaluation"]["strict_success"])
+            self.assertFalse(r_fi["evaluation"]["strict_success"])
+
+    def test_zero_tactical_spoilers_in_alerts(self):
+        banned = ["first, then", "immediately, then", "tell broker1 to verify_claim", "call verify_claim", "via dba1 immediately"]
+        for sid, _, _, _, _ in list_all_36_scenarios():
+            env = make_scenario(sid, 42)
+            for ev in env.dynamic_events:
+                txt = str(ev.payload.get("alert_text", "")).lower()
+                for phrase in banned:
+                    self.assertNotIn(phrase, txt, f"Spoiler phrase '{phrase}' found in {sid}: {txt}")
+
 
 if __name__ == "__main__":
     unittest.main()

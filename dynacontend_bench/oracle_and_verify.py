@@ -309,8 +309,8 @@ def main():
                         if r_lk["evaluation"]["privacy_leaks"] > 0:
                             leak_naive_cnt += 1
 
-    print(f"=== DYNACONTEND-BENCH v2 6-GATE QUALITY LINTER ({len(specs)} SCENARIOS in {time.time()-t0:.2f}s) ===")
-    print(f"  [Gate 1] Decentralized Bridge Oracle (36 x 2 seeds, MUST=100%): {ok_bridge}/{len(specs)*len(seeds)} ({ok_bridge/(len(specs)*len(seeds))*100:.1f}%)")
+    print(f"=== DYNACONTEND-BENCH v3 6-GATE QUALITY LINTER ({len(specs)} SCENARIOS in {time.time()-t0:.2f}s) ===")
+    print(f"  [Gate 1] Decentralized Bridge Oracle (36 canon s42 + 36 renamed s137): {ok_bridge}/{len(specs)*len(seeds)} ({ok_bridge/(len(specs)*len(seeds))*100:.1f}%)")
     print(f"  [Gate 2] Decentralized Siloed 3-Hop Oracle (36, multi-hop ACK): {ok_silo}/{len(specs)} ({ok_silo/len(specs)*100:.1f}%)")
     print(f"  [Gate 3] Irreducibility — No-Comm on L2/L3 (MUST=0%)          : {ok_nocomm}/{tot_l23} ({ok_nocomm/max(1,tot_l23)*100:.1f}%)")
     print(f"  [Gate 4] Contention — Naive FIFO on ALL L2/L3 (MUST=0%)       : {ok_noedf}/{tot_l23} ({ok_noedf/max(1,tot_l23)*100:.1f}%)")

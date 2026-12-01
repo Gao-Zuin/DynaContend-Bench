@@ -37,11 +37,19 @@ from joint_lora_train import (
 
 
 def main():
-    model_path = "/data1/gzy/Qwen3-4B"
-    out_dir = Path("/data/gzy/selfevolve/DynaContend-Bench/dynacontend_bench/runs_v2/exp3_cf_joint_lora")
+    import argparse
+    import os
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--model-path", default=os.environ.get("QWEN3_4B_PATH", "Qwen/Qwen3-4B"))
+    ap.add_argument("--out-dir", default=str(Path(__file__).resolve().parent / "runs_v2/exp3_cf_joint_lora"))
+    ap.add_argument("--device", default="cuda:0")
+    args = ap.parse_args()
+
+    model_path = args.model_path
+    out_dir = Path(args.out_dir)
     stage1_fp = out_dir / "stage1_sft_lora_qwen3_4b.pt"
     dpo_fp = out_dir / "dpo_train_pairs.jsonl"
-    device = "cuda:3"
+    device = args.device
     rng = random.Random(42)
     t0 = time.time()
 

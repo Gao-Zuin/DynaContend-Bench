@@ -1,9 +1,9 @@
 # Phase 5 自主科研综合报告：`DynaContend-Bench`（3 域 × 3 争用层级 × 3 拓扑）、反事实自进化（`CF-SelfEvo`）与真实多角色联合权重后训练（`CF-JointLoRA`）
 
 - **日期**：2026-12-01
-- **代码与评测目录**：`/data/gzy/selfevolve/mas_coordination_science/phase5_dynacontend_bench/`
-- **可复用 JSONL 数据集**：`/data/gzy/selfevolve/mas_coordination_science/phase5_dynacontend_bench/dataset_export/`（`324` 局 Held-Out Test 轨迹、`13,679` 条路由与隐私审计消息、`324` 条冲击点反事实归因、`284` 条严格 Train-Only 反事实加权 DPO 偏好对）
-- **论文级配图（均经视觉校验）**：`../mas_coordination_science/figures/fig14..fig17_*.png`
+- **代码与评测目录**：``dynacontend_bench/``
+- **可复用 JSONL 数据集**：``dynacontend_bench/dataset/``（`324` 局 Held-Out Test 轨迹、`13,679` 条路由与隐私审计消息、`324` 条冲击点反事实归因、`284` 条严格 Train-Only 反事实加权 DPO 偏好对）
+- **论文级配图（均经视觉校验）**：`../../figures/fig14..fig17_*.png`
 
 ---
 

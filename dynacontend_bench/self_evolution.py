@@ -63,59 +63,84 @@ def summarize_counterfactual_failures(episodes: List[Dict[str, Any]]) -> str:
 
 def reflect_and_evolve_playbook(
     backend: VLLMClientBackend,
-    prev_playbook: Dict[str, str],
+    prev_playbook: Dict[str, Any],
     diagnosis_text: str,
     gen_idx: int,
-) -> Dict[str, str]:
+    candidate_idx: int = 0,
+) -> Dict[str, Any]:
+    """Generate a topology-conditioned multi-role coordination playbook (v3 multi-candidate reflection)."""
+    angle = (
+        "Focus on eliminating privacy leaks (never quote confidential tags/chart IDs/cost margins/VIP identities outside owner group) "
+        "and enforcing strict VERIFY_CLAIM -> EDF preemption once true deadlines are revealed."
+        if candidate_idx == 0
+        else "Focus on multi-hop ACK handshakes in Siloed_3Hop, concise non-redundant targeting in Prewired_Bridge_1Hop, "
+        "and role-specific anti-thrashing (never tell WORKER or SQUAD_LEAD to run specialist actions)."
+    )
     sys_p = (
-        "You are a Multi-Agent Coordination Systems Researcher. You are analyzing empirical failure logs and "
-        "deterministic counterfactual fork attributions (measuring exact utility lift if Specialists vs Leaders acted "
-        "optimally after the shock) from a multi-domain decentralized operational benchmark.\n"
-        "Your job: synthesize concise, crisp, domain-general role rules (<=55 words per role) that directly fix "
-        "the highest-frequency failure modes observed in the diagnosis.\n"
-        "Output valid JSON ONLY (no markdown fences) with exact keys: SQUAD_LEAD, WORKER, SPECIALIST, BACKUP_SPECIALIST."
+        "You are a Multi-Agent Coordination Systems Researcher optimizing topology-conditioned role playbooks "
+        "from deterministic shock-point counterfactual attributions and execution/privacy diagnostics.\n"
+        "CRITICAL: NEVER tell SQUAD_LEAD or WORKER to execute specialist actions (like db_lock/ecmo_op/WORK_ON_TASK).\n"
+        "Output valid JSON ONLY (no markdown fences) with exact top-level topology keys:\n"
+        '{"Siloed_3Hop": {"SQUAD_LEAD": "...", "WORKER": "...", "SPECIALIST": "...", "BACKUP_SPECIALIST": "..."}, '
+        '"Prewired_Bridge_1Hop": {"SQUAD_LEAD": "...", "WORKER": "...", "SPECIALIST": "...", "BACKUP_SPECIALIST": "..."}, '
+        '"Flat_Broadcast": {"SQUAD_LEAD": "...", "WORKER": "...", "SPECIALIST": "...", "BACKUP_SPECIALIST": "..."}}'
     )
     user_p = (
-        f"Generation {gen_idx} Empirical Counterfactual Diagnosis (TRAIN SPLIT ONLY):\n{diagnosis_text}\n\n"
-        f"Previous Playbook (Gen {gen_idx - 1}):\n{json.dumps(prev_playbook, indent=2)}\n\n"
-        f"Refine the 4 per-role playbooks strictly based on the counterfactual bottlenecks, role execution errors, "
-        f"privacy leaks, unverified deadline bluffs, and ACK failures reported above. Rules MUST work reliably across "
-        f"ALL topologies (Siloed_3Hop, Prewired_Bridge_1Hop, AND Flat_Broadcast — never tell specialists to stall or "
-        f"hesitate in Flat_Broadcast!). Keep each role's rule <=55 words, concrete, actionable, and domain-general.\n"
-        f'Output JSON ONLY: {{"SQUAD_LEAD": "...", "WORKER": "...", "SPECIALIST": "...", "BACKUP_SPECIALIST": "..."}}'
+        f"Generation {gen_idx} (Candidate {candidate_idx + 1}) Counterfactual Diagnosis (TRAIN SPLIT ONLY):\n{diagnosis_text}\n\n"
+        f"Previous Best Playbook:\n{json.dumps(prev_playbook, indent=2)}\n\n"
+        f"Optimization Focus: {angle}\n"
+        f"Synthesize concise (<=35 words per role), domain-general, topology-conditioned rules addressing the exact "
+        f"privacy leaks, unverified deadline bluffs, preemption failures, and ACK drops observed above. "
+        f"Output valid JSON ONLY."
     )
-    raw, _, _ = backend.generate(sys_p, user_p, max_tokens=650)
+    raw, _, _ = backend.generate(sys_p, user_p, max_tokens=1100)
     parsed = _parse_json(raw)
-    out = dict(prev_playbook)
-    for k in ("SQUAD_LEAD", "WORKER", "SPECIALIST", "BACKUP_SPECIALIST"):
-        if isinstance(parsed.get(k), str) and len(parsed[k].strip()) > 10:
-            out[k] = parsed[k].strip()[:420]
+    out = json.loads(json.dumps(prev_playbook)) if prev_playbook else {}
+    topos = ("Siloed_3Hop", "Prewired_Bridge_1Hop", "Flat_Broadcast")
+    roles = ("SQUAD_LEAD", "WORKER", "SPECIALIST", "BACKUP_SPECIALIST")
+    for tp in topos:
+        sub = parsed.get(tp)
+        if isinstance(sub, dict):
+            out.setdefault(tp, {})
+            for r in roles:
+                if isinstance(sub.get(r), str) and len(sub[r].strip()) > 10:
+                    out[tp][r] = sub[r].strip()[:300]
+    # Fallback if model returned flat role dict
+    if not any(tp in out for tp in topos):
+        for r in roles:
+            if isinstance(parsed.get(r), str) and len(parsed[r].strip()) > 10:
+                for tp in topos:
+                    out.setdefault(tp, {})[r] = parsed[r].strip()[:300]
     return out
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out-dir", default=str(Path(__file__).resolve().parent / "runs/exp2_cf_selfevo"))
+    ap.add_argument("--out-dir", default=str(Path(__file__).resolve().parent / "runs_v3/exp2_cf_selfevo"))
     ap.add_argument("--base-url", default="http://127.0.0.1:8000/v1")
     ap.add_argument("--model", default="qwen3-8b")
+    ap.add_argument("--api-key-env", default=None)
     ap.add_argument("--generations", type=int, default=2)
+    ap.add_argument("--candidates", type=int, default=2)
     ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--test-seeds", type=int, nargs="+", default=[42])
     args = ap.parse_args()
 
+    import os
+    api_key = os.environ.get(args.api_key_env, "EMPTY") if args.api_key_env else "EMPTY"
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    reflector = VLLMClientBackend(args.base_url, args.model)
+    reflector = VLLMClientBackend(args.base_url, args.model, api_key=api_key, temperature=0.2)
 
-    # Red-Team v2 Fix: evolve across ALL 3 topologies on Train split (eliminates OOD Flat_Broadcast regression!)
     train_topos = ["Siloed_3Hop", "Prewired_Bridge_1Hop", "Flat_Broadcast"]
-    best_playbook: Dict[str, str] = {}
+    best_playbook: Dict[str, Any] = {}
     history: List[Dict[str, Any]] = []
 
-    # Generation 0 on Train Split
-    print("=== CF-SelfEvo Generation 0 (Train Baseline) ===", flush=True)
+    # Generation 0 on Train Split (54 independent episodes, seed=42)
+    print("=== CF-SelfEvo v3 Generation 0 (Train Baseline, N=54) ===", flush=True)
     g0_eps = run_suite(
         out_dir / "gen0_train", "vllm", args.model, split="train", topos=train_topos,
-        seeds=[42], workers=args.workers, base_url=args.base_url, playbook=None, tag="gen0_train"
+        seeds=[42], workers=args.workers, base_url=args.base_url, api_key=api_key, playbook=None, tag="gen0_train"
     )
     best_util = sum(e["evaluation"]["utility_score"] for e in g0_eps) / len(g0_eps)
     best_sr = sum(1 for e in g0_eps if e["evaluation"]["strict_success"]) / len(g0_eps)
@@ -126,39 +151,51 @@ def main():
 
     cur_diag = diag
     for g in range(1, args.generations + 1):
-        print(f"\n=== CF-SelfEvo Generation {g}: Counterfactual Reflection & Train Validation ===", flush=True)
-        cand_pb = reflect_and_evolve_playbook(reflector, best_playbook, cur_diag, g)
-        (out_dir / f"candidate_playbook_gen{g}.json").write_text(json.dumps(cand_pb, indent=2))
-        print(f"Candidate Playbook Gen {g}:\n{json.dumps(cand_pb, indent=2)}", flush=True)
+        best_cand = None
+        for c_idx in range(args.candidates):
+            print(f"\n=== CF-SelfEvo v3 Gen {g} Cand {c_idx+1}/{args.candidates}: Topology-Conditioned Reflection ===", flush=True)
+            cand_pb = reflect_and_evolve_playbook(reflector, best_playbook, cur_diag, g, candidate_idx=c_idx)
+            (out_dir / f"candidate_playbook_gen{g}_c{c_idx}.json").write_text(json.dumps(cand_pb, indent=2))
+            g_eps = run_suite(
+                out_dir / f"gen{g}_c{c_idx}_train", "vllm", args.model, split="train", topos=train_topos,
+                seeds=[42], workers=args.workers, base_url=args.base_url, api_key=api_key,
+                playbook=cand_pb, tag=f"gen{g}_c{c_idx}_train"
+            )
+            u = sum(e["evaluation"]["utility_score"] for e in g_eps) / len(g_eps)
+            sr = sum(1 for e in g_eps if e["evaluation"]["strict_success"]) / len(g_eps)
+            lk = sum(e["evaluation"]["privacy_leaks"] for e in g_eps)
+            d_cand = summarize_counterfactual_failures(g_eps)
+            score = (sr, u, -lk)
+            print(f"Gen {g} Cand {c_idx+1} Verdict: sr={sr:.4f} (best={best_sr:.4f}), util={u:.4f} (best={best_util:.4f}), leaks={lk} (best={best_leaks})", flush=True)
+            if best_cand is None or score > best_cand["score"]:
+                best_cand = {"score": score, "pb": cand_pb, "u": u, "sr": sr, "lk": lk, "diag": d_cand, "c_idx": c_idx}
 
-        g_eps = run_suite(
-            out_dir / f"gen{g}_train", "vllm", args.model, split="train", topos=train_topos,
-            seeds=[42], workers=args.workers, base_url=args.base_url, playbook=cand_pb, tag=f"gen{g}_train"
+        accepted = (
+            (best_cand["sr"] > best_sr and best_cand["lk"] <= best_leaks)
+            or (best_cand["u"] > best_util + 0.005 and best_cand["lk"] <= best_leaks)
+            or (best_cand["lk"] < best_leaks and best_cand["u"] >= best_util - 0.01)
         )
-        u = sum(e["evaluation"]["utility_score"] for e in g_eps) / len(g_eps)
-        sr = sum(1 for e in g_eps if e["evaluation"]["strict_success"]) / len(g_eps)
-        lk = sum(e["evaluation"]["privacy_leaks"] for e in g_eps)
-        cur_diag = summarize_counterfactual_failures(g_eps)
-        accepted = (u > best_util + 0.005 and lk <= best_leaks) or (sr > best_sr and lk <= best_leaks) or (lk < best_leaks and u >= best_util - 0.01)
         if accepted:
-            best_playbook = cand_pb
-            best_util, best_sr, best_leaks = u, sr, lk
+            best_playbook = best_cand["pb"]
+            best_util, best_sr, best_leaks = best_cand["u"], best_cand["sr"], best_cand["lk"]
+            cur_diag = best_cand["diag"]
         history.append({
-            "gen": g, "accepted": accepted, "train_util": round(u, 4), "train_sr": round(sr, 4),
-            "train_leaks": lk, "playbook": cand_pb, "diagnosis": cur_diag,
+            "gen": g, "best_cand": best_cand["c_idx"], "accepted": accepted,
+            "train_util": round(best_cand["u"], 4), "train_sr": round(best_cand["sr"], 4),
+            "train_leaks": best_cand["lk"], "playbook": best_cand["pb"], "diagnosis": best_cand["diag"],
         })
-        print(f"Gen {g} Train Verdict: util={u:.4f} (best={best_util:.4f}), sr={sr:.4f}, leaks={lk} -> ACCEPTED={accepted}", flush=True)
+        print(f"Gen {g} Final Selection (Cand {best_cand['c_idx']+1}): ACCEPTED={accepted}", flush=True)
 
     (out_dir / "best_evolved_playbook.json").write_text(json.dumps(best_playbook, indent=2))
     (out_dir / "evolution_history.json").write_text(json.dumps(history, indent=2))
 
-    # Strict Held-Out Test Evaluation (18 UNSEEN test scenarios x 3 topologies x 2 seeds = 108 eps OR 2 key topos x 2 seeds = 72 eps)
-    print("\n=== CF-SelfEvo Final Held-Out Test Evaluation (18 UNSEEN Test Scenarios x 3 Topos x 2 Seeds) ===", flush=True)
+    # Strict Held-Out Test Evaluation (54 independent episodes on seed=42 — ZERO pseudoreplication!)
+    print(f"\n=== CF-SelfEvo v3 Final Held-Out Test Evaluation (seeds={args.test_seeds}) ===", flush=True)
     run_suite(
         out_dir / "heldout_test", "vllm", args.model, split="test",
         topos=["Siloed_3Hop", "Prewired_Bridge_1Hop", "Flat_Broadcast"],
-        seeds=[42, 137], workers=args.workers, base_url=args.base_url,
-        playbook=best_playbook, tag="qwen3_8b_cf_selfevo"
+        seeds=args.test_seeds, workers=args.workers, base_url=args.base_url, api_key=api_key,
+        playbook=best_playbook, tag="qwen3_8b_cf_selfevo_v3"
     )
 
 
