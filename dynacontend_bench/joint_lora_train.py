@@ -494,7 +494,7 @@ def main():
     ap.add_argument("--model-path", default=os.environ.get("QWEN3_4B_PATH", "Qwen/Qwen3-4B"))
     ap.add_argument("--out-dir", default=str(Path(__file__).resolve().parent / "runs_v3/exp3_cf_joint_lora"))
     ap.add_argument("--device", default="cuda:0")
-    ap.add_argument("--exclude-domain", default=None, choices=[None, "IncidentContend", "PrivacyTriage", "AdversarialBroker"])
+    ap.add_argument("--exclude-domain", default=None, choices=[None, "DynamicTask", "DynamicReq", "DynamicAgent"])
     ap.add_argument("--sft-only", action="store_true")
     ap.add_argument("--epochs", type=int, default=1)
     ap.add_argument("--eval-seeds", type=int, nargs="+", default=[42])

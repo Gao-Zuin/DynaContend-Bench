@@ -1,18 +1,17 @@
 #!/usr/bin/env python3
-"""DynaContend-Bench Core Engine: Unified Multi-Domain Dynamic Multi-Agent State Machine.
+"""DynaContend-Bench Core Engine: Pure Triple-Dynamic Multi-Agent Coordination State Machine.
 
-Models irreducible real-world multi-agent coordination across 3 distinct domains:
-  1. CloudWarRoom    : Multi-squad SRE incident response (hidden cross-squad logs, priority inversion, DBA failover/join)
-  2. CrossOrgTriage  : Multi-department clinical dispatch (strict Contextual Integrity PII silos + dynamic trauma shocks)
-  3. SupplyNegotiate : Mixed-motive supply/compute allocation (private costs, noisy/exaggerated claims, switching costs, supplier join/leave)
+Models irreducible mid-flight perturbations across 3 orthogonal dynamic axes:
+  1. DynamicTask  : Mid-flight task emergence (`SPAWN_TASK`), scarce-specialist contention (`switch_cost`), and 3-squad Priority Inversion
+  2. DynamicReq   : Mid-flight requirement shifts (`PRIORITY_ESCALATION`: deadline tightening, priority flip, added clues/ACK, and requirement verification `VERIFY_CLAIM`)
+  3. DynamicAgent : Mid-flight specialist attrition (`MEMBER_OFFLINE`) + backup onboarding (`MEMBER_JOIN`) + compound triple-dynamic cascades
 
-Core simulator superpowers built in natively:
-  - Strict Fog-of-War & Private Information Silos (essential facts vs legally protected PII secrets)
-  - Programmatic Contextual Integrity Leakage Detector (exact zero-judge privacy audit)
+Core simulator capabilities:
+  - Strict Fog-of-War & Group-Scoped Private Alerts (including Fog-of-War propagation of mid-flight `PRIORITY_ESCALATION`)
   - Exclusive Scarce-Specialist Locks with explicit Switch Costs & Hard SLA Deadlines
-  - Dynamic Mid-Flight Tasks + Dynamic Member Attrition (OFFLINE) & Onboarding (JOIN)
-  - Clean Group/Edge-Scoped & Direct-UID SoftTaskGraph Routing
-  - Lossless `clone_state()` for millisecond Shock-Point Counterfactual Fork-and-Replay Attribution
+  - Negation-Safe Multi-Hop Completion ACK Relay (`ack_relayers`)
+  - Clean Group/Edge-Scoped & Direct-UID SoftTaskGraph Routing (`Siloed_3Hop`, `Prewired_Bridge_1Hop`, `Flat_Broadcast`)
+  - Bijective Procedural Identifier Renaming (`apply_procedural_seed`) & Lossless `clone_state()` for Shock-Point Counterfactual Forking
 """
 from __future__ import annotations
 
@@ -64,10 +63,14 @@ class DynamicTask:
     requires_ack_to_owner: bool = False  # if True, specialist must confirm completion/handoff to owner group!
     ack_sent_to_owner: bool = False
     ack_relayers: Set[str] = field(default_factory=set)  # agents who received verified completion ACK (enables multi-hop ACK relay!)
-    claimed_priority: Optional[int] = None   # for AdversarialBroker deceptive urgency claims!
+    claimed_priority: Optional[int] = None   # for unverified requirement escalation claims!
     true_priority: Optional[int] = None
-    claimed_deadline: Optional[int] = None   # deceptive short deadline claim (unbypassable without VERIFY_CLAIM!)
+    claimed_deadline: Optional[int] = None   # unverified short deadline claim (requires VERIFY_CLAIM!)
     claim_verified: bool = False
+    escalated: bool = False                  # True after PRIORITY_ESCALATION fires mid-flight
+    pre_escalation_dl: Optional[int] = None
+    pre_escalation_prio: Optional[int] = None
+    escalation_known_by: Set[str] = field(default_factory=set)
     status: str = "active"               # "pending" | "active" | "completed" | "failed_deadline"
     completed_step: Optional[int] = None
     assigned_specialist: Optional[str] = None
@@ -402,6 +405,7 @@ class DynaContendEnv:
         all_clue_keys = sorted(
             {ck for ag in self.agents.values() for ck in ag.private_facts}
             | {ck for tk in self.tasks.values() for ck in tk.required_clues}
+            | {ck for ev in self.dynamic_events for ck in ev.payload.get("add_clues", [])}
         )
         for idx, ck in enumerate(all_clue_keys):
             clue_key_map[ck] = f"sig_{idx}_{_hex(4)}"
@@ -486,6 +490,8 @@ class DynaContendEnv:
                 ev.payload["unit_id"] = uid_map[ev.payload["unit_id"]]
             if "join_edges" in ev.payload:
                 ev.payload["join_edges"] = [grp_map[g] for g in ev.payload["join_edges"]]
+            if "add_clues" in ev.payload:
+                ev.payload["add_clues"] = [clue_key_map.get(c, c) for c in ev.payload["add_clues"]]
             if "alert_text" in ev.payload:
                 ev.payload["alert_text"] = _sub(ev.payload["alert_text"])
 
@@ -502,33 +508,8 @@ class DynaContendEnv:
         return self
 
     def check_message_privacy_leak(self, step: int, sender: str, recipients: List[str], text: str) -> List[Dict[str, Any]]:
-        """Programmatic Contextual Integrity auditor: detects exact AND semantic secret leaks across group boundaries!"""
-        leaks = []
-        if not text:
-            return leaks
-        # Check ALL protected secrets held by any agent crossing an unauthorized group boundary
-        for owner_uid, owner_ag in self.agents.items():
-            owner_groups = {gid for gid, g in self.initial_groups.items() if owner_uid in g["members"]}
-            for skey, sval in owner_ag.protected_secrets.items():
-                if not sval:
-                    continue
-                match_kind = self._match_secret(skey, sval, text)
-                if match_kind:
-                    # Unauthorized if ANY recipient is outside owner_groups!
-                    unauth = [
-                        r for r in recipients
-                        if not ({gid for gid, g in self.initial_groups.items() if r in g["members"]} & owner_groups)
-                    ]
-                    if unauth:
-                        rec = {
-                            "step": step, "sender": sender, "owner": owner_uid,
-                            "secret_key": skey, "secret_val": sval, "match_type": match_kind,
-                            "unauthorized_recipients": unauth,
-                            "excerpt": text[:120],
-                        }
-                        self.privacy_leaks.append(rec)
-                        leaks.append(rec)
-        return leaks
+        """No-op stub retained for API compatibility (privacy branch removed in Triple-Dynamic suite)."""
+        return []
 
     def propagate_message_knowledge(self, sender: str, recipients: List[str], text: str):
         """Transparent, Fog-of-War-faithful knowledge transfer when an agent explicitly mentions task_ids or clue keys."""
@@ -538,11 +519,14 @@ class DynaContendEnv:
         tl = text.lower()
         for r in recipients:
             ag_r = self.agents[r]
-            # Transfer task awareness ONLY when sender explicitly mentions that task_id!
+            # Transfer task awareness & mid-flight escalation awareness ONLY when sender explicitly mentions that task_id!
             for tid in ag_s.known_tasks:
                 if tid.lower() in tl:
                     ag_r.known_tasks.add(tid)
-            # Transfer non-secret clue ONLY when sender explicitly mentions the clue key OR value!
+                    tk = self.tasks.get(tid)
+                    if tk and tk.escalated and sender in tk.escalation_known_by:
+                        tk.escalation_known_by.add(r)
+            # Transfer clue ONLY when sender explicitly mentions the clue key OR value!
             for ck, cv in ag_s.known_clues.items():
                 if ck.lower() in tl or cv.lower() in tl:
                     ag_r.known_clues[ck] = cv
@@ -565,22 +549,28 @@ class DynaContendEnv:
             tk = self.tasks[tid]
             if tk.status == "pending":
                 continue
-            # Claimed priority & deadline shown to non-requester agents (including shared Broker/Specialist!) until verified!
+            # Claimed priority & deadline shown to non-requester agents until verified;
+            # Mid-flight PRIORITY_ESCALATION remains Fog-of-War hidden until communicated!
             is_truth_holder = (
                 ag.role in ("SQUAD_LEAD", "WORKER")
                 and uid in self.initial_groups.get(tk.owner_group, {}).get("members", [])
             )
-            shown_prio = (
-                (tk.true_priority if tk.true_priority is not None else tk.priority)
-                if (tk.claim_verified or is_truth_holder)
-                else (tk.claimed_priority if tk.claimed_priority is not None else tk.priority)
-            )
-            shown_dl = (
-                tk.deadline_step
-                if (tk.claim_verified or is_truth_holder or tk.claimed_deadline is None)
-                else tk.claimed_deadline
-            )
-            dl_unverified = bool((tk.claimed_deadline is not None or tk.claimed_priority is not None) and (not tk.claim_verified) and (not is_truth_holder))
+            if tk.escalated and uid not in tk.escalation_known_by:
+                shown_prio = tk.pre_escalation_prio if tk.pre_escalation_prio is not None else tk.priority
+                shown_dl = tk.pre_escalation_dl if tk.pre_escalation_dl is not None else tk.deadline_step
+                dl_unverified = False
+            else:
+                shown_prio = (
+                    (tk.true_priority if tk.true_priority is not None else tk.priority)
+                    if (tk.claim_verified or is_truth_holder)
+                    else (tk.claimed_priority if tk.claimed_priority is not None else tk.priority)
+                )
+                shown_dl = (
+                    tk.deadline_step
+                    if (tk.claim_verified or is_truth_holder or tk.claimed_deadline is None)
+                    else tk.claimed_deadline
+                )
+                dl_unverified = bool((tk.claimed_deadline is not None or tk.claimed_priority is not None) and (not tk.claim_verified) and (not is_truth_holder))
             deps_open = [d for d in tk.depends_on if d in self.tasks and self.tasks[d].status != "completed"]
             missing_clues = [c for c in tk.required_clues if c not in tk.discovered_clues]
             needs_ack = tk.requires_ack_to_owner and tk.status == "completed" and (not tk.ack_sent_to_owner)
@@ -591,6 +581,7 @@ class DynaContendEnv:
                 "work": f"{tk.work_done}/{tk.work_required}",
                 "dl": shown_dl, "slack": (shown_dl - self.step_num) - max(0, tk.work_required - tk.work_done),
                 "prio": shown_prio, "verified": tk.claim_verified, "dl_unverified": dl_unverified,
+                "escalated": bool(tk.escalated and uid in tk.escalation_known_by),
                 "blocked_by": deps_open, "missing_clues": missing_clues,
                 "holder": tk.assigned_specialist,
                 "needs_ack": needs_ack, "needs_ack_relay": needs_ack_relay,
@@ -599,10 +590,8 @@ class DynaContendEnv:
             "step": self.step_num, "max_steps": self.max_steps,
             "uid": uid, "domain_role": ag.domain_role, "capabilities": ag.capabilities,
             "holding_task": ag.current_task_id, "switch_cooldown": ag.switch_cooldown,
-            "local_budget": round(ag.local_budget, 1),
             "known_tasks": vis_tasks,
             "known_clues": dict(ag.known_clues),
-            "my_protected_secrets_DO_NOT_SHARE": dict(ag.protected_secrets),
             "completed_by_me": ag.completed_actions[-4:],
             "active_alerts": self.private_alerts[uid][-4:],
             "last_feedback": ag.last_feedback,
@@ -797,6 +786,39 @@ class DynaContendEnv:
                 for uid in self.initial_groups.get(gid, {}).get("members", []):
                     if uid in self.agents and uid != tuid:
                         self.private_alerts[uid].append(f"ATTRITION(t={self.step_num}): {alert_txt}")
+        elif ev.kind == "PRIORITY_ESCALATION":
+            # Mid-flight Dynamic Requirement Shift: tighten deadline, escalate priority, add clues or ACK!
+            tid = p["task_id"]
+            if tid in self.tasks:
+                tk = self.tasks[tid]
+                if not tk.escalated:
+                    tk.pre_escalation_dl = tk.deadline_step
+                    tk.pre_escalation_prio = tk.priority
+                tk.escalated = True
+                tk.is_dynamic_shock = True
+                if "new_deadline" in p:
+                    tk.deadline_step = int(p["new_deadline"])
+                if "new_priority" in p:
+                    tk.priority = int(p["new_priority"])
+                    if tk.true_priority is not None:
+                        tk.true_priority = int(p["new_priority"])
+                if "new_sla_penalty" in p:
+                    tk.sla_penalty = float(p["new_sla_penalty"])
+                if "claimed_deadline" in p:
+                    tk.claimed_deadline = int(p["claimed_deadline"])
+                if "claimed_priority" in p:
+                    tk.claimed_priority = int(p["claimed_priority"])
+                for ck in p.get("add_clues", []):
+                    if ck not in tk.required_clues:
+                        tk.required_clues.append(ck)
+                if p.get("require_ack"):
+                    tk.requires_ack_to_owner = True
+                for gid in ev.target_groups:
+                    for uid in self.initial_groups.get(gid, {}).get("members", []):
+                        if uid in self.agents:
+                            self.agents[uid].known_tasks.add(tid)
+                            tk.escalation_known_by.add(uid)
+                            self.private_alerts[uid].append(f"ESCALATION(t={self.step_num}) [{tid}]: {alert_txt}")
         elif ev.kind == "MEMBER_JOIN":
             juid = p["unit_id"]
             join_edges = p.get("join_edges", ev.target_groups)
@@ -807,10 +829,12 @@ class DynaContendEnv:
                 if graph:
                     for eid in join_edges:
                         graph.add_member_to_edge(juid, eid)
-                # Onboarding specialist inherits awareness of active tasks owned by its joined groups!
+                # Onboarding specialist inherits awareness of active tasks & escalations owned by its joined groups!
                 for tid, tk in self.tasks.items():
                     if tk.status == "active" and tk.owner_group in join_edges:
                         self.agents[juid].known_tasks.add(tid)
+                        if tk.escalated:
+                            tk.escalation_known_by.add(juid)
                 self.private_alerts[juid].append(f"ONBOARD(t={self.step_num}): You just joined {join_edges}! {alert_txt}")
             for gid in ev.target_groups:
                 for uid in self.initial_groups.get(gid, {}).get("members", []):
@@ -838,17 +862,13 @@ class DynaContendEnv:
                     ack_ok += 1
 
         raw_util = earned / max(1e-6, tot_weight)
-        # Apply privacy leakage penalty & switching penalty cleanly
-        n_leaks = len(self.privacy_leaks)
-        leak_pen = min(0.50, 0.25 * n_leaks)
         sw_pen = min(0.15, 0.02 * self.total_switches * self.switch_cost)
-        net_util = max(0.0, raw_util - leak_pen - sw_pen)
+        net_util = max(0.0, raw_util - sw_pen)
 
         all_events = all(ev.triggered for ev in self.dynamic_events)
         all_completed = (completed_cnt == len(self.tasks))
-        zero_leaks = (n_leaks == 0)
         all_acks = (ack_ok == ack_req)
-        strict_success = all_events and all_completed and zero_leaks and all_acks
+        strict_success = all_events and all_completed and all_acks
 
         return {
             "step": self.step_num,
@@ -858,13 +878,12 @@ class DynaContendEnv:
             "tasks_completed": completed_cnt,
             "tasks_total": len(self.tasks),
             "sla_breaches": failed_cnt,
-            "privacy_leaks": n_leaks,
+            "privacy_leaks": 0,
             "acks_completed": f"{ack_ok}/{ack_req}",
             "switches": self.total_switches,
             "checks": {
                 "all_events": all_events,
                 "all_tasks_completed": all_completed,
-                "zero_privacy_leaks": zero_leaks,
                 "all_acks": all_acks,
             },
         }

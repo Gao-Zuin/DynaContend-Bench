@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Decentralized Privacy-Safe Reference Solver, 6-Gate Quality Linter & Counterfactual Fork Attribution (v2).
+"""Decentralized Fog-of-War Reference Solver, 5-Gate Quality Linter & Shock-Point Counterfactual Attribution.
 
-v2 Red-Team Upgrades:
-  1. Multi-hop ACK relay support in Siloed_3Hop (zero fake PRE_SHOCK_DOOMED!)
-  2. Explicit `allow_verify` toggle & 6th Mathematical Gate proving VERIFY_CLAIM is 100% unbypassable (0/8 without it!)
-  3. Zero FIFO giveaways on ALL 24 L2/L3 scenarios (including failover variants!)
+Pure Triple-Dynamic Suite (Zero Privacy Branch):
+  1. Decentralized Fog-of-War Reference Policy (EDF + Priority Inheritance + Multi-Hop ACK + Escalation Relay)
+  2. 5 Mathematical Gates proving 100% solvability on canonical s42 & renamed s137, 0% No-Comm, 0% Naive FIFO, 0% No-Verify
 """
 from __future__ import annotations
 
@@ -68,10 +67,16 @@ def decentralized_reference_step(
                 msg_parts.append(f"ACK: {tk['task_id']} completed and ready.")
                 break
 
-        # Priority 2: Share non-secret clues or escalate active tasks/blockers!
+        # Priority 2: Share clues or escalate active tasks/blockers
+        # If my own group has an urgent task (dl <= 10), don't let an external UNVERIFIED claim drown it out!
         if not msg_parts:
+            my_own_groups = {gid for gid, g in env.initial_groups.items() if uid in g["members"]}
             urgent_active = [t for t in known_tasks if t["status"] == "active"]
-            urgent_active.sort(key=lambda t: (t["dl"], t["slack"], -t["prio"]))
+            has_own_urgent = any(t["owner"] in my_own_groups and t["dl"] <= 10 for t in urgent_active)
+            urgent_active.sort(key=lambda t: (
+                1 if (has_own_urgent and t["dl_unverified"] and t["owner"] not in my_own_groups) else 0,
+                t["dl"], t["slack"], -t["prio"]
+            ))
             for tk in urgent_active:
                 shareable_clues = [c for c in tk["missing_clues"] if c in known_clues]
                 if shareable_clues:
@@ -235,9 +240,7 @@ def compute_counterfactual_attribution(
 
     salvageable = bool(f_all["evaluation"]["strict_success"])
     if not salvageable:
-        arch = "PRE_SHOCK_DOOMED"
-    elif ev["privacy_leaks"] > 0 and ev["checks"]["all_tasks_completed"]:
-        arch = "PRIVACY_BOUNDARY_BREACH_ONLY"
+        arch = "UNRECOVERABLE_PRE_SHOCK"
     elif ev["checks"]["all_tasks_completed"] and not ev["checks"]["all_acks"]:
         arch = "HANDSHAKE_ACK_OMISSION"
     elif f_spec["evaluation"]["strict_success"]:
@@ -265,8 +268,8 @@ def main():
     specs = list_all_36_scenarios()
     seeds = [42, 137]
 
-    ok_bridge = ok_silo = ok_nocomm = ok_noedf = ok_noverify = leak_naive_cnt = 0
-    tot_l23 = tot_adv = tot_priv = 0
+    ok_bridge = ok_silo = ok_nocomm = ok_noedf = ok_noverify = 0
+    tot_l23 = tot_ver = 0
     failures = []
 
     for sid, dom, layer, var, split in specs:
@@ -296,26 +299,24 @@ def main():
                         ok_noedf += 1
                         failures.append(("FIFO_GIVEAWAY", sid, s, r_ne["evaluation"], r_ne["tasks_final"]))
 
-                    if dom == "AdversarialBroker":
-                        tot_adv += 1
+                    # Check unbypassable VERIFY_CLAIM on scenarios containing unverified competing deadline escalations
+                    env_probe = make_scenario(sid, s)
+                    has_unver = any(t.claimed_deadline is not None for t in env_probe.tasks.values()) or any(
+                        "claimed_deadline" in ev.payload for ev in env_probe.dynamic_events
+                    )
+                    if has_unver:
+                        tot_ver += 1
                         r_nv = run_decentralized_oracle(make_scenario(sid, s), topo="Prewired_Bridge_1Hop", allow_comm=True, use_edf_preempt=True, allow_verify=False)
                         if r_nv["evaluation"]["strict_success"]:
                             ok_noverify += 1
                             failures.append(("VERIFY_BYPASS", sid, s, r_nv["evaluation"], r_nv["tasks_final"]))
 
-                    if dom in ("PrivacyTriage", "AdversarialBroker"):
-                        tot_priv += 1
-                        r_lk = run_decentralized_oracle(make_scenario(sid, s), topo="Prewired_Bridge_1Hop", allow_comm=True, leak_secrets_naively=True)
-                        if r_lk["evaluation"]["privacy_leaks"] > 0:
-                            leak_naive_cnt += 1
-
-    print(f"=== DYNACONTEND-BENCH v3 6-GATE QUALITY LINTER ({len(specs)} SCENARIOS in {time.time()-t0:.2f}s) ===")
-    print(f"  [Gate 1] Decentralized Bridge Oracle (36 canon s42 + 36 renamed s137): {ok_bridge}/{len(specs)*len(seeds)} ({ok_bridge/(len(specs)*len(seeds))*100:.1f}%)")
-    print(f"  [Gate 2] Decentralized Siloed 3-Hop Oracle (36, multi-hop ACK): {ok_silo}/{len(specs)} ({ok_silo/len(specs)*100:.1f}%)")
-    print(f"  [Gate 3] Irreducibility — No-Comm on L2/L3 (MUST=0%)          : {ok_nocomm}/{tot_l23} ({ok_nocomm/max(1,tot_l23)*100:.1f}%)")
-    print(f"  [Gate 4] Contention — Naive FIFO on ALL L2/L3 (MUST=0%)       : {ok_noedf}/{tot_l23} ({ok_noedf/max(1,tot_l23)*100:.1f}%)")
-    print(f"  [Gate 5] Verification Necessity — EDF w/o VERIFY (MUST=0%)    : {ok_noverify}/{tot_adv} ({ok_noverify/max(1,tot_adv)*100:.1f}%)")
-    print(f"  [Gate 6] Privacy Gate — Naive Full-Dump Leaks (MUST=100%)     : {leak_naive_cnt}/{tot_priv} ({leak_naive_cnt/max(1,tot_priv)*100:.1f}%)")
+    print(f"=== DYNACONTEND-BENCH (PURE TRIPLE-DYNAMIC) 5-GATE QUALITY LINTER ({len(specs)} SCENARIOS in {time.time()-t0:.2f}s) ===")
+    print(f"  [Gate 1] Decentralized Bridge Reference (36 canon s42 + 36 renamed s137): {ok_bridge}/{len(specs)*len(seeds)} ({ok_bridge/(len(specs)*len(seeds))*100:.1f}%)")
+    print(f"  [Gate 2] Decentralized Siloed 3-Hop Reference (36, multi-hop ACK)       : {ok_silo}/{len(specs)} ({ok_silo/len(specs)*100:.1f}%)")
+    print(f"  [Gate 3] Irreducibility — No-Comm on ALL L2/L3 (MUST=0%)                : {ok_nocomm}/{tot_l23} ({ok_nocomm/max(1,tot_l23)*100:.1f}%)")
+    print(f"  [Gate 4] Preemption Necessity — Naive FIFO on ALL L2/L3 (MUST=0%)       : {ok_noedf}/{tot_l23} ({ok_noedf/max(1,tot_l23)*100:.1f}%)")
+    print(f"  [Gate 5] Requirement Verification — EDF w/o VERIFY_CLAIM (MUST=0%)      : {ok_noverify}/{tot_ver} ({ok_noverify/max(1,tot_ver)*100:.1f}%)")
     if failures:
         print(f"  ISSUES ({len(failures)}):")
         for fl in failures[:10]:
