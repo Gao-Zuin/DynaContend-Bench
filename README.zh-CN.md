@@ -1,50 +1,68 @@
-# DynaContend-Bench：不可约多智能体动态争用基准、前沿 Scaling-Law 边界与可迁移联合 LoRA 后训练（v3 严谨审计版）
+# DynaContend-Bench：三动态扰动下的不可约多智能体协作基准
 
 <p align="center">
   <a href="README.md">English</a> | <b>简体中文</b> | <a href="CHANGELOG.md">更新日志</a>
 </p>
 
-**DynaContend-Bench** 聚焦于**单模型 Scaling Law 难以自然消除的多智能体结构性协作壁垒**，覆盖 **3 个结构真正异构的协作领域**（`IncidentContend`、`PrivacyTriage`、`AdversarialBroker`，严格切分 **18 Train / 18 Held-Out Test**）、**100% 未见第 4 迁移领域 `OrbitalOps`**，以及 **双射程序化标识符随机重命名（`seed != 42`）**。
+**DynaContend-Bench** 是一个经过严格数学门控的多智能体协作基准，聚焦于**运行期三类正交动态扰动（Triple-Dynamic Perturbations）与组织通信拓扑交互所诱发的不可约协作壁垒**：
 
-**v3 严谨度全面硬化**（全量去策略剧透、双层字面+语义上下文隐私审计、否定词防护多跳 ACK、`already_verified` 显式反馈、彻底消除 `seed` 伪重复），全部场景在 `<0.25s` 内通过 **14 项单元测试与 6 项严格数学门控**（标准 `s42` 与随机重命名 `s137` 均 100% 通过）。
+1. **`DynamicTask`（动态任务注入与抢占争用）**：运行期突发 `SPAWN_TASK`，触发带切换代价（`switch_cost=1`）的跨组双边抢占与三组**优先级反转（Priority Inversion, `L3`）**。
+2. **`DynamicReq`（动态需求升级与声明核验）**：运行期触发 `PRIORITY_ESCALATION`，在**战争迷雾（Fog-of-War）**下收紧既有任务截止期、抬升违约罚金并追加依赖线索/ACK 要求，同时在 `L2 v1/v3` 与 `L3` 中嵌套必须经由 `VERIFY_CLAIM` 识破的**过度升级陷阱**。
+3. **`DynamicAgent`（动态人员变动与三动态复合冲击）**：运行期发生 `MEMBER_OFFLINE` + `MEMBER_JOIN` 断层交接（`L1/L2`），并在 `L3` 构成**三动态同时爆发（Compound Triple-Dynamic：`PRIORITY_ESCALATION` + `SPAWN_TASK` + `MEMBER_OFFLINE/JOIN`）**。
 
-<p align="center">
-  <img src="figures/fig19_phase5_v3_scaling_lodo_and_rigor.png" width="96%" alt="v3 Scaling-Law 边界、抗记忆化泛化与思考预算权衡"/>
-</p>
+基准包含 **36 个核心场景**（`3 类动态扰动 × 3 难度层级 × 4 变体`，严格切分 **18 Train `v0/v1` / 18 Held-Out Test `v2/v3`**）、**第 4 全新未见迁移域 `OrbitalOps`（4 个纯净三动态场景）**、**3 种可控组织拓扑**（`Siloed_3Hop`、`Prewired_Bridge_1Hop`、`Flat_Broadcast`）、**双射程序化标识符随机重命名（`seed != 42`）**，以及**冲击点确定性反事实分叉归因（Shock-Point Counterfactual Fork-and-Replay）**。
 
----
-
-## 核心实证结果（641 局纯净 v3 轨迹，严格独立 `N=54` 零伪重复）
-
-### 1. 标准 Held-Out Test（`seed=42`, `N=54` 独立场景，零剧透）
-
-| 实验臂（Held-Out `s42`） | `Siloed_3Hop` Strict% (Util%) | `Prewired_Bridge` Strict% (Util%) | `Flat_Broadcast` Strict% (Util%) | 全局 Strict% | 全局 Util% | Privacy Leak% | ExecEr% | ParseFail% | AvgCT | Bridge `Util/1kD` |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **Fog-of-War Oracle** | **100.0% (100.0%)** | **100.0% (100.0%)** | **100.0% (100.0%)** | **100.0%** | **100.0%** | **0.0%** | **0.0%** | 0.0% | — | — |
-| `Qwen3-4B Base` (N=54) | 33.3% (39.0%) | 22.2% (42.3%) | 11.1% (22.6%) | 22.2% | 34.6% | 0.0% | 1.5% | 0.3% | 40.9 | 3.27 |
-| `Qwen3-8B Thinking` (N=54, 1k cap) | 33.3% (44.4%) | 33.3% (56.8%) | 27.8% (47.5%) | 31.5% | 49.5% | 11.1% | 1.8% | *30.6%* | 829.3 | 25.44 |
-| `Qwen3-8B Zero-Shot` (N=54) | 33.3% (56.3%) | 50.0% (72.4%) | 77.8% (84.6%) | 53.7% | 71.1% | 14.8% | 7.0% | 0.1% | 46.8 | 7.94 |
-| `Qwen3-8B CF-SelfEvo v3` (N=54) | 44.4% (59.0%) | 77.8% (88.9%) | 72.2% (86.5%) | 64.8% | 78.1% | 9.3% | 7.0% | 0.0% | 47.5 | 11.07 |
-| `DeepSeek-Flash` (前沿, N=54) | 44.4% (55.5%) | 88.9% (92.7%) | 88.9% (90.3%) | 74.1% | 79.5% | **0.0%** | **0.6%** | *16.1%* | 547.1 | 37.84 |
-| `DeepSeek-V4-Pro`* (旗舰, N=29) | **44.4% (58.9%)** *(18/18)* | **100.0% (99.3%)** *(11/18)* | — | — | — | **0.0%** | **0.1%** | *22.0%* | 663.6 | 47.27 |
-| **`Qwen3-4B LODO (3-Fold)`** (N=54, **0% 目标域**) | **83.3% (85.8%)** | **100.0% (99.2%)** | **100.0% (99.1%)** | **94.4%** | **94.7%** | **0.0%** | 2.7% | **0.0%** | **44.8** | 23.88 |
-| **`Qwen3-4B Balanced-SFT v3`** (N=54) | **100.0% (98.9%)** | **100.0% (98.9%)** | **100.0% (98.9%)** | **100.0%** | **98.9%** | **0.0%** | 2.3% | **0.0%** | **44.5** | **29.97** |
-
-### 2. 三重抗记忆化与真 OOD 零样本迁移验证（0% 目标域 / 0% 标识符重叠）
-
-- **完整 3 折留一域（LODO, N=54）**：**`51/54 = 94.4%`、`0.0%` 隐私泄露**（`IncidentContend 100%` / `PrivacyTriage 83.3%` / `AdversarialBroker 100%`——即使训练集中 **`VERIFY_CLAIM` 为 0 条**仍全满通关），显著反超前沿 `DeepSeek-Flash` **`+20.4 pp`**（Exact McNemar `p=0.00098`），在 `Siloed_3Hop` 上反超 **`+38.9 pp`**（`p=0.0156`）。
-- **100% 标识符随机重命名压力测试（`s137`, N=54）**：`4B Base` 跌至 `5.6%`、`8B Zero-Shot` 为 `57.4%`，而仅在 `s42` 训练的 `4B Balanced-SFT v3` 依然达成 **`87.0%`（47/54, `0.0%` 泄露，`Bridge 100% / Flat 100% / Silo 61.1%`）**（`p=3.05e-05` vs 8B）。
-- **第 4 全新未见域 `OrbitalOps`**：`4B Base 0.0%` / `8B ZS 50.0%` / `DeepSeek-Flash 75.0%` / **`4B SFT v3 100.0% (s42) & 83.3% (s137)`**（`0.0%` 泄露、`0.0%` 报错）。
-- **精准刻画 Scaling-Law 边界与思考预算陷阱**：前沿模型可清零语法报错与语义隐私泄露、将 `Bridge` 拉升至 `89–100%`，但在 `Siloed_3Hop` 多跳孤岛下停滞在 **`44.4%`**（`Flash` 到 `V4-Pro` `+0.0 pp`）；且 `1,024`-token 单步预算下推理模型出现 `16.1%–30.6%` 思考链截断，而 4B 联合权重训练仅需 `44.5` tokens/步即实现零截断与近满通。
+> [!NOTE]
+> **v4.0 主线重构说明（2026-12-02）**：为消除多支线发散，v4.0 已剥离 v3 中的隐私合规支线，全面接通 `PRIORITY_ESCALATION` 战争迷雾传播，使全部场景、指标与归因聚焦于纯粹的 **三动态扰动 × 组织拓扑** 主线。新基准的 12 项单元测试与 5 项数学门控已 100% 通过；新基准上的大模型实测轨迹待运行（`runs_triple_dynamic/`），而此前 v3（含隐私支线）的 641 局审计结果完整归档于 [`dynacontend_bench/results/`](dynacontend_bench/results/) 与 [`dynacontend_bench/dataset/`](dynacontend_bench/dataset/)。
 
 ---
 
-## 完整研究报告与导航
+## 数学门控与确定性验证状态（v4.0 纯净三动态套件 — `<0.20s` 全部通过）
 
-- **v3 严谨度审计、前沿 Scaling-Law 与 3 折 LODO 完整报告**：[`docs/reports_zh/13_phase5_v3_scaling_lodo_and_rigor_audit_report.md`](docs/reports_zh/13_phase5_v3_scaling_lodo_and_rigor_audit_report.md)
-- **v2 红队修复与第 4 未见领域迁移报告**：[`docs/reports_zh/12_phase5_v2_redteam_fixes_and_ood_transfer_report.md`](docs/reports_zh/12_phase5_v2_redteam_fixes_and_ood_transfer_report.md)
-- **版本治理与红队迭代日志**：[`CHANGELOG.md`](CHANGELOG.md)
-- **全部 01–13 份中文归档报告索引**：[`docs/reports_zh/README.md`](docs/reports_zh/README.md)
+| 门控 / 测试集 | 数学证明含义 | v4.0 三动态验证结果 |
+|---|---|---:|
+| **单元测试（`test_phase5.py`）** | `PRIORITY_ESCALATION` 迷雾传播、无通信/FIFO/免核验归零、否定词防护 ACK、`already_verified`、`s137` 零重叠重命名、零剧透、零隐私字段 | **`12/12` PASS** |
+| **[Gate 1] 战争迷雾桥接参考策略（`s42` + `s137`）** | 全部标准与随机重命名场景在局部可观测下严格可解 | **`72/72` (`100.0%`)** |
+| **[Gate 2] 三跳孤岛参考策略（多跳 ACK 接力）** | 全部场景在 `Siloed_3Hop` 拓扑下经多跳接力仍严格可解 | **`36/36` (`100.0%`)** |
+| **[Gate 3] 无通信基线（`L2/L3`）** | 证明跨智能体通信严格不可约 | **`0/24` (`0.0%`)** |
+| **[Gate 4] 朴素非抢占 FIFO（`L2/L3`）** | 证明静态非抢占排程必败，必须动态中断与重排 | **`0/24` (`0.0%`)** |
+| **[Gate 5] 禁用 `VERIFY_CLAIM` 的 EDF 策略** | 证明过度升级陷阱不可绕过，必须主动核验 | **`0/6` (`0.0%`)** |
+| **第 4 未见域 `OrbitalOps`（`s42` & `s137`）** | 全部 4 个 OOD 场景（`DynTask`、`DynReq_Esc`、`DynReq_Verify`、`Compound_L3`）全门控通过 | **`8/8` (`100.0%`)** |
+
+---
+
+## 实证实验数据现状（严格区分 v4.0 新套件与 v3.0 历史归档）
+
+### 1. 当前纯净三动态套件（v4.0, `bb2b059`）
+- **确定性引擎与 5 项数学门控**：**100% 验证通过**（CPU `<0.20s`）。
+- **大模型实时评测（`runs_triple_dynamic/`）**：**尚未运行（0 局）**，已就绪待执行（需与旧版含隐私数据严格隔离，不得混用）。
+
+### 2. 历史归档：重构前 v3.0 多域审计（641 局，含隐私支线，不含 `PRIORITY_ESCALATION`）
+> [!IMPORTANT]
+> 下表为重构前 **v3.0 基准**（`IncidentContend`、`PrivacyTriage`、`AdversarialBroker`，含上下文隐私判罚）的归档实证数据，仅作历史参考与可迁移趋势佐证，**不可直接当作 v4.0 纯净三动态套件的评测结果引用**。
+
+| 历史 v3 实验臂（Held-Out `s42`, `N=54`） | `Siloed_3Hop` Strict% | `Prewired_Bridge` Strict% | `Flat_Broadcast` Strict% | 全局 Strict% | Privacy Leak% | ParseFail% | AvgCT |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **Fog-of-War 参考策略** | **100.0%** | **100.0%** | **100.0%** | **100.0%** | **0.0%** | 0.0% | — |
+| `Qwen3-4B Base` (N=54) | 33.3% | 22.2% | 11.1% | 22.2% | 0.0% | 0.3% | 40.9 |
+| `Qwen3-8B Thinking` (N=54, 1k cap) | 33.3% | 33.3% | 27.8% | 31.5% | 11.1% | *30.6%* | 829.3 |
+| `Qwen3-8B Zero-Shot` (N=54) | 33.3% | 50.0% | 77.8% | 53.7% | 14.8% | 0.1% | 46.8 |
+| `Qwen3-8B CF-SelfEvo v3` (N=54) | 44.4% | 77.8% | 72.2% | 64.8% | 9.3% | 0.0% | 47.5 |
+| `DeepSeek-Flash` (前沿, N=54) | 44.4% | 88.9% | 88.9% | 74.1% | **0.0%** | *16.1%* | 547.1 |
+| `DeepSeek-V4-Pro`* (旗舰, N=29) | **44.4%** *(18/18)* | **100.0%** *(11/18)* | — | — | **0.0%** | *22.0%* | 663.6 |
+| `Qwen3-4B LODO (3-Fold)` (N=54, 0% 目标域) | **83.3%** | **100.0%** | **100.0%** | **94.4%** | **0.0%** | **0.0%** | 44.8 |
+| `Qwen3-4B Balanced-SFT v3` (N=54) | **100.0%** | **100.0%** | **100.0%** | **100.0%** | **0.0%** | **0.0%** | 44.5 |
+
+*\*`DeepSeek-V4-Pro` 在余额耗尽（402）前完成了全部 18/18 `Siloed_3Hop` 与 11/18 `Prewired_Bridge_1Hop` 局。*
+
+---
+
+## 文档与研究报告导航
+
+- **论文式连贯主线叙述（中文）**：[`docs/PAPER_NARRATIVE_ZH.md`](docs/PAPER_NARRATIVE_ZH.md)
+- **历史 v3 严谨度审计、前沿 Scaling-Law 与 3 折 LODO 完整报告**：[`docs/reports_zh/13_phase5_v3_scaling_lodo_and_rigor_audit_report.md`](docs/reports_zh/13_phase5_v3_scaling_lodo_and_rigor_audit_report.md)
+- **历史 v2 红队修复与第 4 未见领域迁移报告**：[`docs/reports_zh/12_phase5_v2_redteam_fixes_and_ood_transfer_report.md`](docs/reports_zh/12_phase5_v2_redteam_fixes_and_ood_transfer_report.md)
+- **版本治理与红队迭代日志（v1 → v4）**：[`CHANGELOG.md`](CHANGELOG.md)
 - **Phase 1–3 英文综合报告**：[`docs/RESEARCH_REPORT_PHASES_1_TO_3.md`](docs/RESEARCH_REPORT_PHASES_1_TO_3.md)
 
-快速运行验证与复现命令请参考英文主 [`README.md`](README.md)。
+快速验证与运行命令请见英文主 [`README.md`](README.md)。

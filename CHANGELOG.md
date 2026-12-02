@@ -4,6 +4,22 @@ All notable benchmark hardening, statistical audit fixes, and experimental miles
 
 ---
 
+## [v4.0.0] — 2026-12-02 (Pure Triple-Dynamic Spine Refactor)
+
+### Core Architecture & Scenario Spine (`core_engine.py`, `domains.py`, `ood_4th_domain_eval.py`, `oracle_and_verify.py`)
+- **Wired `PRIORITY_ESCALATION` with Fog-of-War Propagation**:
+  - Runtime requirement shocks now mutate `deadline_step`, `priority`, `sla_penalty`, `required_clues`, `require_ack`, and `claimed_deadline` mid-episode.
+  - Escalation visibility is tracked per agent (`escalation_known_by`) so remote peers still observe stale pre-escalation deadlines until informed via message relay or `MEMBER_JOIN` handoff.
+- **Refactored to 3 Pure Orthogonal Dynamic Families (36 Core + 4 OOD Scenarios)**:
+  - Replaced mixed privacy/commercial domains with `DynamicTask` (`SPAWN_TASK` preemption + 3-squad Priority Inversion), `DynamicReq` (`PRIORITY_ESCALATION` + unbypassable `VERIFY_CLAIM` over-escalation traps), and `DynamicAgent` (`MEMBER_OFFLINE`/`MEMBER_JOIN` handoffs + Compound Triple-Dynamic `L3`).
+  - Rewrote 4th OOD transfer domain `OrbitalOps` into 4 pure Triple-Dynamic scenarios (`OrbitalOps_DynTask_L2`, `OrbitalOps_DynReq_Esc_L2`, `OrbitalOps_DynReq_Verify_L2`, `OrbitalOps_Compound_L3`).
+- **Stripped Privacy/PII Confound Branch**:
+  - Removed privacy fields from observations, evaluation scoring, `SYSTEM_PRIMER`, and Gate 6 (retaining a no-op stub for API backward compatibility).
+- **5-Gate Quality Linter & 12 Unit Tests (`100% PASS` in `<0.20s`)**:
+  - Gate 1 Bridge Reference `72/72` (`s42`+`s137`), Gate 2 Siloed Reference `36/36`, Gate 3 No-Comm `0/24`, Gate 4 Naive FIFO `0/24`, Gate 5 EDF w/o `VERIFY_CLAIM` `0/6`, plus `8/8` `OrbitalOps` (`s42`+`s137`) and `12/12` unit tests.
+
+---
+
 ## [v3.0.0] — 2026-12-01 (Rigor, Scaling-Law Resistance & True OOD Generalization Audit)
 
 ### Benchmark & Engine Hardening (`core_engine.py`, `domains.py`, `ood_4th_domain_eval.py`)
