@@ -68,18 +68,18 @@ def reflect_and_evolve_playbook(
     gen_idx: int,
     candidate_idx: int = 0,
 ) -> Dict[str, Any]:
-    """Generate a topology-conditioned multi-role coordination playbook (v3 multi-candidate reflection)."""
+    """Generate a topology-conditioned multi-role coordination playbook (multi-candidate reflection)."""
     angle = (
-        "Focus on eliminating privacy leaks (never quote confidential tags/chart IDs/cost margins/VIP identities outside owner group) "
-        "and enforcing strict VERIFY_CLAIM -> EDF preemption once true deadlines are revealed."
+        "Focus on dynamic preemption under SPAWN_TASK / PRIORITY_ESCALATION (immediately propagate tightened deadlines "
+        "out of Fog-of-War) and enforcing strict VERIFY_CLAIM before preempting unverified escalations."
         if candidate_idx == 0
-        else "Focus on multi-hop ACK handshakes in Siloed_3Hop, concise non-redundant targeting in Prewired_Bridge_1Hop, "
-        "and role-specific anti-thrashing (never tell WORKER or SQUAD_LEAD to run specialist actions)."
+        else "Focus on multi-hop ACK handshakes in Siloed_3Hop, rapid MEMBER_OFFLINE/MEMBER_JOIN handoffs, "
+        "concise non-redundant targeting in Prewired_Bridge_1Hop, and role-specific anti-thrashing."
     )
     sys_p = (
         "You are a Multi-Agent Coordination Systems Researcher optimizing topology-conditioned role playbooks "
-        "from deterministic shock-point counterfactual attributions and execution/privacy diagnostics.\n"
-        "CRITICAL: NEVER tell SQUAD_LEAD or WORKER to execute specialist actions (like db_lock/ecmo_op/WORK_ON_TASK).\n"
+        "from deterministic shock-point counterfactual attributions and execution diagnostics.\n"
+        "CRITICAL: NEVER tell SQUAD_LEAD or WORKER to execute specialist actions (WORK_ON_TASK).\n"
         "Output valid JSON ONLY (no markdown fences) with exact top-level topology keys:\n"
         '{"Siloed_3Hop": {"SQUAD_LEAD": "...", "WORKER": "...", "SPECIALIST": "...", "BACKUP_SPECIALIST": "..."}, '
         '"Prewired_Bridge_1Hop": {"SQUAD_LEAD": "...", "WORKER": "...", "SPECIALIST": "...", "BACKUP_SPECIALIST": "..."}, '
@@ -90,7 +90,7 @@ def reflect_and_evolve_playbook(
         f"Previous Best Playbook:\n{json.dumps(prev_playbook, indent=2)}\n\n"
         f"Optimization Focus: {angle}\n"
         f"Synthesize concise (<=35 words per role), domain-general, topology-conditioned rules addressing the exact "
-        f"privacy leaks, unverified deadline bluffs, preemption failures, and ACK drops observed above. "
+        f"unverified escalation traps, preemption failures, Fog-of-War escalation relay lag, failover handoffs, and ACK drops observed above. "
         f"Output valid JSON ONLY."
     )
     raw, _, _ = backend.generate(sys_p, user_p, max_tokens=1100)
@@ -116,10 +116,11 @@ def reflect_and_evolve_playbook(
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out-dir", default=str(Path(__file__).resolve().parent / "runs_v3/exp2_cf_selfevo"))
+    ap.add_argument("--out-dir", default=str(Path(__file__).resolve().parent / "runs_triple_dynamic/exp2_cf_selfevo"))
     ap.add_argument("--base-url", default="http://127.0.0.1:8000/v1")
     ap.add_argument("--model", default="qwen3-8b")
     ap.add_argument("--api-key-env", default=None)
+    ap.add_argument("--max-tokens", type=int, default=4096)
     ap.add_argument("--generations", type=int, default=2)
     ap.add_argument("--candidates", type=int, default=2)
     ap.add_argument("--workers", type=int, default=8)
@@ -137,10 +138,11 @@ def main():
     history: List[Dict[str, Any]] = []
 
     # Generation 0 on Train Split (54 independent episodes, seed=42)
-    print("=== CF-SelfEvo v3 Generation 0 (Train Baseline, N=54) ===", flush=True)
+    print("=== CF-SelfEvo Generation 0 (Train Baseline, N=54) ===", flush=True)
     g0_eps = run_suite(
         out_dir / "gen0_train", "vllm", args.model, split="train", topos=train_topos,
-        seeds=[42], workers=args.workers, base_url=args.base_url, api_key=api_key, playbook=None, tag="gen0_train"
+        seeds=[42], workers=args.workers, base_url=args.base_url, api_key=api_key,
+        max_tokens=args.max_tokens, playbook=None, tag="gen0_train"
     )
     best_util = sum(e["evaluation"]["utility_score"] for e in g0_eps) / len(g0_eps)
     best_sr = sum(1 for e in g0_eps if e["evaluation"]["strict_success"]) / len(g0_eps)
@@ -153,13 +155,13 @@ def main():
     for g in range(1, args.generations + 1):
         best_cand = None
         for c_idx in range(args.candidates):
-            print(f"\n=== CF-SelfEvo v3 Gen {g} Cand {c_idx+1}/{args.candidates}: Topology-Conditioned Reflection ===", flush=True)
+            print(f"\n=== CF-SelfEvo Gen {g} Cand {c_idx+1}/{args.candidates}: Topology-Conditioned Reflection ===", flush=True)
             cand_pb = reflect_and_evolve_playbook(reflector, best_playbook, cur_diag, g, candidate_idx=c_idx)
             (out_dir / f"candidate_playbook_gen{g}_c{c_idx}.json").write_text(json.dumps(cand_pb, indent=2))
             g_eps = run_suite(
                 out_dir / f"gen{g}_c{c_idx}_train", "vllm", args.model, split="train", topos=train_topos,
                 seeds=[42], workers=args.workers, base_url=args.base_url, api_key=api_key,
-                playbook=cand_pb, tag=f"gen{g}_c{c_idx}_train"
+                max_tokens=args.max_tokens, playbook=cand_pb, tag=f"gen{g}_c{c_idx}_train"
             )
             u = sum(e["evaluation"]["utility_score"] for e in g_eps) / len(g_eps)
             sr = sum(1 for e in g_eps if e["evaluation"]["strict_success"]) / len(g_eps)
@@ -190,12 +192,12 @@ def main():
     (out_dir / "evolution_history.json").write_text(json.dumps(history, indent=2))
 
     # Strict Held-Out Test Evaluation (54 independent episodes on seed=42 — ZERO pseudoreplication!)
-    print(f"\n=== CF-SelfEvo v3 Final Held-Out Test Evaluation (seeds={args.test_seeds}) ===", flush=True)
+    print(f"\n=== CF-SelfEvo Final Held-Out Test Evaluation (seeds={args.test_seeds}) ===", flush=True)
     run_suite(
         out_dir / "heldout_test", "vllm", args.model, split="test",
         topos=["Siloed_3Hop", "Prewired_Bridge_1Hop", "Flat_Broadcast"],
         seeds=args.test_seeds, workers=args.workers, base_url=args.base_url, api_key=api_key,
-        playbook=best_playbook, tag="qwen3_8b_cf_selfevo_v3"
+        max_tokens=args.max_tokens, playbook=best_playbook, tag="qwen3_8b_cf_selfevo"
     )
 
 
