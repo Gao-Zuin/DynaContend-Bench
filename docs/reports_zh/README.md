@@ -20,6 +20,7 @@
 | [11_phase5_dynacontend_selfevo_and_joint_lora_report.md](11_phase5_dynacontend_selfevo_and_joint_lora_report.md) | **Phase 5 v1 `DynaContend-Bench` + `CF-SelfEvo` + `CF-JointLoRA` 初始科研报告** |
 | [12_phase5_v2_redteam_fixes_and_ood_transfer_report.md](12_phase5_v2_redteam_fixes_and_ood_transfer_report.md) | **Phase 5 v2 红队自审逐项修复、6 项严苛门控、378 局异构基准对比、Step 级损失曲线（fig18）与 100% 未见第 4 域 `OrbitalOps` 零样本迁移（4B 91.7% 反超 8B 41.7%）** |
 | [13_phase5_v3_scaling_lodo_and_rigor_audit_report.md](13_phase5_v3_scaling_lodo_and_rigor_audit_report.md) | **Phase 5 v3 严谨度审计、前沿 Scaling-Law 边界、3 折 LODO 与程序化重命名泛化报告**：消除 `seed` 伪重复、语义隐私审计、去剧透警报、`DeepSeek-Flash/V4-Pro` 与 `Qwen3-8B-Thinking` 实测、3 折留一域 LODO（`94.4%`）与 `s137` 100% 随机重命名压测（`87.0%`） |
+| [14_ops_benchmark_retrospective_and_lessons.md](14_ops_benchmark_retrospective_and_lessons.md) | **互联网运维 / 抽象动态争用基准复盘与反思**：总结已验证的 4 大可复用工程底座与 4 条核心科学结论，剖析小规模广播无代价、`WORKER` 空心化与物理不可替代性不足等局部缺陷，提炼面向动态超图主线深化的 4 条修补准则 |
 
 ## 关联完整实验代码、数据与图表
 
